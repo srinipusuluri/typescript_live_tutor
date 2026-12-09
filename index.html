@@ -27,19 +27,155 @@ pre{margin:0;white-space:pre-wrap;overflow:auto;background:#050d19;border:1px so
 .diag{background:#2a1418;border:1px solid #6b2a33;border-radius:11px;padding:11px 13px;margin-top:10px;color:var(--red);font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;display:none}.diag.on{display:block}.diag.ok{background:#10281d;border-color:#245c3d;color:#8ff0b4}
 details summary{cursor:pointer;color:var(--cyan);font-weight:700;font-size:14px}details pre{margin-top:10px;color:#ffd9a0}
 .runner-status{font-size:12px;color:var(--muted);margin-left:auto}.navrow{display:flex;justify-content:space-between;gap:10px;margin:20px 0 30px}.navrow button{min-width:125px}.small{font-size:12px;color:var(--muted);margin-bottom:40px}
+
+.explain{white-space:pre-wrap}
+.tabs{display:grid;gap:6px;margin-bottom:12px}.tabs .lesson-link{border:1px solid #2c4666;background:#112440;font-weight:700}.tabs .lesson-link.active{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{background:#183050;color:#dce9ff;border:1px solid #34557a;padding:7px 12px;font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.tile{background:#0d1a30;border:1px solid #2c4666;border-radius:14px;padding:14px}.tile b{display:block;color:var(--cyan);margin-bottom:4px}.tile span{font-size:13px;color:#cbd9ec}
+.stat{background:#0d1a30;border:1px solid #2c4666;border-radius:14px;padding:14px}.stat strong{display:block;font-size:22px;color:var(--yellow)}.stat span{font-size:12px;color:var(--muted)}
+.card h2{margin:0 0 8px}.card h3{margin-top:22px}.card ul,.card ol{padding-left:22px}.card li{margin:5px 0}
+pre.env{position:relative;margin:10px 0}.copy-btn{position:absolute;top:8px;right:8px;padding:4px 9px;font-size:11px;background:#203653;color:#e7f2ff;border:1px solid #3a5678}
+.path{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:640px;margin:16px auto}.step{border-radius:14px;padding:12px 16px;color:#1f2937;border:2px solid;font-size:14px}.step b{font-size:15px}.arrow{text-align:center;color:#94a3b8;font-size:22px;line-height:1.1}
+.s1{background:#fde68a;border-color:#b45309}.s2{background:#bbf7d0;border-color:#15803d}.s3{background:#a5f3fc;border-color:#0e7490}.s4{background:#c7d2fe;border-color:#4338ca}.s5{background:#e9d5ff;border-color:#7e22ce}.s6{background:#fbcfe8;border-color:#be185d}.s7{background:#fecaca;border-color:#b91c1c}.s8{background:#fed7aa;border-color:#c2410c}
+.quiz-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.qm{padding:8px 14px;background:#203653;color:#e7f2ff;border:1px solid #3a5678}.qm.active{background:linear-gradient(100deg,var(--cyan),#76f0c4);color:#06202a}
+.qbar{height:7px;background:#223652;border-radius:20px;overflow:hidden;margin:12px 0 4px}#quizBar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.meta{font-size:12px;color:var(--muted)}.qq{font-size:18px;font-weight:700;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#0d1a30;color:#e7f2ff;border:1px solid #34557a;padding:12px 14px;font-weight:600}.opt.selected{border-color:var(--cyan)}.opt.correct{background:#0f3a26;border-color:#3fbf7f}.opt.wrong{background:#3a1519;border-color:#d15b6b}
+.hint{border-left:3px solid var(--yellow);background:#2b2a24;padding:9px 13px;border-radius:0 9px 9px 0;margin-top:10px;color:#f5e7bb;font-size:13px}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.result{text-align:center;padding:10px}.score{font-size:46px;font-weight:900;color:var(--cyan)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:300px}}
 </style></head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo">TS</div><div><div class="eyebrow">AI Simplified · TypeScript Foundations</div><h1>TypeScript Zero-to-Practice</h1><p>Understand · edit the code · compile &amp; run in your browser · move forward</p></div></div><div class="pill" id="lessonCount"></div></div><div class="progress-wrap"><div class="track"><div class="bar" id="progress"></div></div><div class="progress-label" id="progressText"></div></div></header>
-<div class="layout"><aside><input class="search" id="search" placeholder="Find a topic…"><div id="nav"></div></aside>
+<div class="layout"><aside><div class="tabs"><button class="lesson-link" id="aboutTab">⭐ About this Portal</button><button class="lesson-link" id="pathTab">🗺️ Learning Path</button><button class="lesson-link" id="envTab">🛠️ Environment Setup</button><button class="lesson-link" id="quizTab">🧠 TypeScript Quiz · 40 Questions</button></div><input class="search" id="search" placeholder="Find a topic…"><div id="nav"></div></aside>
 <main><section class="hero"><span class="tag" id="gtag">Classroom</span><h2 id="title"></h2><p id="subtitle"></p></section>
-<section class="card"><h3>🎯 What this concept is about</h3><div class="explain" id="explanation"></div><div class="note" id="tip"></div></section>
+<div id="lessonContent"><section class="card"><h3>🎯 What this concept is about</h3><div class="explain" id="explanation"></div><div class="note" id="tip"></div></section>
 <section class="card"><div class="code-head"><h3>⌨️ Runnable TypeScript (editable)</h3><span>Ctrl/Cmd + Enter to run</span></div><textarea id="code" spellcheck="false"></textarea><div class="actions"><button class="run" id="run">▶ Compile &amp; run</button><button class="secondary" id="reset">↺ Restore example</button><span class="runner-status" id="status">The TypeScript compiler loads on first run</span></div>
 <div class="output-label">Type checker</div><div class="diag" id="diag"></div>
 <div class="output-label">Live output</div><div class="output" id="output">Press “Compile &amp; run”.</div>
 <details style="margin-top:14px"><summary>Show compiled JavaScript</summary><pre id="js">Run the code to see what TypeScript emits.</pre></details></section>
 <section class="card"><h3>🧠 Remember this</h3><div class="explain" id="remember"></div></section>
-<div class="navrow"><button class="secondary" id="prev">← Previous</button><button class="primary" id="next">Next lesson →</button></div><p class="small">Runs entirely in your browser using the official TypeScript compiler (strict mode, ES2020) loaded from a CDN, so the first run needs internet. The type checker reports real compiler errors; like <code>tsc</code>, TypeScript still emits JavaScript when there are type errors, so the code runs anyway. Node/browser APIs (fs, DOM, import of packages) are not available here.</p>
+<div class="navrow"><button class="secondary" id="prev">← Previous</button><button class="primary" id="next">Next lesson →</button></div><p class="small">Runs entirely in your browser using the official TypeScript compiler (strict mode, ES2020) loaded from a CDN, so the first run needs internet. The type checker reports real compiler errors; like <code>tsc</code>, TypeScript still emits JavaScript when there are type errors, so the code runs anyway. Node/browser APIs (fs, DOM, import of packages) are not available here.</p></div>
+
+<section class="card" id="aboutContent" style="display:none">
+ <h2>⭐ About this Portal</h2>
+ <p class="explain">TypeScript Zero-to-Practice is a complete TypeScript classroom in one page: learn concepts one at a time, edit and run real TypeScript in your browser with live type checking, build projects, prepare for interviews and test your knowledge.</p>
+ <div class="grid2">
+  <div class="tile"><b>📘 Learn</b><span>60 short lessons from basics to generics and advanced types, each with an explanation, tip and runnable code.</span></div>
+  <div class="tile"><b>▶ Run instantly</b><span>The official TypeScript compiler runs in your browser. See type errors and program output side by side.</span></div>
+  <div class="tile"><b>🛠️ Build</b><span>8 hands-on projects: todo manager, bank account, inventory, text analyzer, state machine, async runner, validator and LRU cache.</span></div>
+  <div class="tile"><b>🎤 Interview prep</b><span>18 interview Q&amp;As (basics, intermediate, advanced) with code you can run and change.</span></div>
+  <div class="tile"><b>🧠 Test yourself</b><span>A 40-question quiz with a practice mode (hints and explanations) and an exam mode (scored at the end).</span></div>
+  <div class="tile"><b>🗺️ Follow a path</b><span>A step-by-step learning path with time estimates, plus an environment setup guide for your own computer.</span></div>
+ </div>
+ <div class="note"><b>Good to know:</b> The in-browser runner is for learning TypeScript itself. It has no Node.js, DOM or npm packages. For full projects, set up the environment in the 🛠️ Environment Setup tab and run the code locally.</div>
+ <p class="small">Prepared by Srini Pusuluri · AI Simplified.</p>
+</section>
+
+<section class="card" id="pathContent" style="display:none">
+ <h2>🗺️ TypeScript Learning Path</h2>
+ <p class="small">Follow the steps from top to bottom. Estimates assume about 1–2 hours of study per day; go faster or slower as you need.</p>
+ <div class="path" id="pathDiagram"></div>
+ <p class="small" id="pathTotal"></p>
+ <h3>Why TypeScript?</h3>
+ <ul>
+  <li><b>Fewer bugs:</b> the compiler catches typos, wrong arguments and missing null checks before the code runs.</li>
+  <li><b>Better tooling:</b> autocomplete, safe refactoring and inline documentation in every major editor.</li>
+  <li><b>Scales with teams:</b> types act as living documentation for large codebases.</li>
+  <li><b>It is just JavaScript:</b> any JavaScript is valid TypeScript, so you can adopt it gradually. It is used with React, Angular, Vue, Node.js, Deno and Bun.</li>
+ </ul>
+ <p class="small">TypeScript was created at Microsoft and first released in 2012 (lead designer: Anders Hejlsberg).</p>
+</section>
+
+<section class="card" id="envContent" style="display:none">
+ <h2>🛠️ Environment Setup: where and how to run TypeScript</h2>
+ <p class="explain">An <b>environment</b> is where your code is compiled and run. Pick one option below, follow the steps once, and you can run every lesson on your own computer or in the browser.</p>
+ <div class="chips"><button data-go="env-prep">✅ Prep checklist</button><button data-go="env-play">🌐 Online playgrounds</button><button data-go="env-node">💻 Node.js + tsc</button><button data-go="env-vscode">🧩 VS Code</button><button data-go="env-run">⚡ tsx / Deno / Bun</button><button data-go="env-trouble">🩹 Troubleshooting</button></div>
+
+ <h3 id="env-prep">✅ Preparation checklist</h3>
+ <ol>
+  <li>Install a recent <b>Node.js LTS</b> from nodejs.org (includes npm).</li>
+  <li>Install <b>VS Code</b> (it has TypeScript support built in).</li>
+  <li>Create a project folder and open it in VS Code.</li>
+  <li>Install TypeScript as a dev dependency and create a tsconfig.json.</li>
+  <li>Write code in a .ts file, compile or run it, and fix any type errors.</li>
+ </ol>
+ <p class="small">Check your install:</p>
+<pre class="env">node --version
+npm --version</pre>
+
+ <h3 id="env-play">🌐 Online playgrounds (nothing to install)</h3>
+ <ul>
+  <li><b>TypeScript Playground</b> (typescriptlang.org/play): official, shows compiled JavaScript and errors, lets you switch compiler options.</li>
+  <li><b>StackBlitz</b> or <b>CodeSandbox</b>: full projects with npm packages in the browser.</li>
+  <li><b>This portal:</b> best for learning the language itself.</li>
+ </ul>
+
+ <h3 id="env-node">💻 Node.js + TypeScript compiler</h3>
+<pre class="env">mkdir ts-project &amp;&amp; cd ts-project
+npm init -y
+npm install --save-dev typescript @types/node
+npx tsc --init</pre>
+ <p>Create <b>src/index.ts</b>:</p>
+<pre class="env">const greet = (name: string): string =&gt; "Hello, " + name;
+console.log(greet("TypeScript"));</pre>
+ <p>Compile and run:</p>
+<pre class="env">npx tsc            # compiles to JavaScript
+node dist/index.js # runs the compiled file</pre>
+ <p>Recommended tsconfig.json settings:</p>
+<pre class="env">{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}</pre>
+ <p class="small">Type-check only, without writing files: <code>npx tsc --noEmit</code>. Keep checking while you edit: <code>npx tsc --watch</code>.</p>
+
+ <h3 id="env-vscode">🧩 VS Code tips</h3>
+ <ul>
+  <li>Hover over any variable to see its inferred type.</li>
+  <li>Press <b>F12</b> for go-to-definition and <b>F2</b> to rename a symbol safely across files.</li>
+  <li>Press <b>Ctrl/Cmd + .</b> on an error for quick fixes (for example auto-import).</li>
+  <li>Install the <b>ESLint</b> and <b>Prettier</b> extensions for linting and formatting.</li>
+ </ul>
+
+ <h3 id="env-run">⚡ Run TypeScript directly (no manual compile step)</h3>
+<pre class="env"># tsx: fastest way with Node
+npx tsx src/index.ts
+
+# Deno runs .ts files natively
+deno run src/index.ts
+
+# Bun runs .ts files natively
+bun run src/index.ts</pre>
+ <p class="small">These tools run your code quickly; they do not replace <code>tsc --noEmit</code> for type checking, so keep that in your scripts or CI.</p>
+
+ <h3 id="env-trouble">🩹 Troubleshooting</h3>
+ <ul>
+  <li><b>'tsc' is not recognized:</b> use <code>npx tsc</code>, or install globally with <code>npm i -g typescript</code>.</li>
+  <li><b>Cannot find name 'console' / 'process':</b> install <code>@types/node</code> and make sure "types" or "lib" is not excluding it.</li>
+  <li><b>Cannot find module:</b> check the import path and moduleResolution; install the package and its @types package if needed.</li>
+  <li><b>Errors in code that works in JavaScript:</b> that is the type checker doing its job. Fix the types; avoid silencing with any.</li>
+  <li><b>Editor shows old errors:</b> run "TypeScript: Restart TS Server" from the VS Code command palette.</li>
+ </ul>
+</section>
+
+<section class="card" id="quizContent" style="display:none">
+ <div class="quiz-head"><div><h2>🧠 TypeScript Knowledge Check</h2><div class="meta">40 questions · 5 from each of 8 modules · one point each</div></div><div><button class="qm active" id="practiceMode">Practice mode</button> <button class="qm" id="examMode">Quiz mode</button></div></div>
+ <p class="explain" id="modeDescription">Practice mode: answer one question at a time, reveal hints and get immediate feedback.</p>
+ <div class="qbar"><div id="quizBar"></div></div>
+ <div class="meta" id="quizProgressText"></div>
+ <div id="quizStage"></div>
+ <div class="qnav" id="quizNav"></div>
+</section>
+
 </main></div>
 <script>
 const lessons = [
@@ -803,7 +939,434 @@ console.log(state);`},
   },
   include: ["src"],
 };
-console.log(JSON.stringify(tsconfig, null, 2));`}
+console.log(JSON.stringify(tsconfig, null, 2));`},
+/* 08 PROJECTS */
+{g:"08 · Projects",t:"P1. Todo list manager",e:"A small todo manager that combines classes, union types, interfaces and array methods. It tracks priorities, completion and a summary.",tip:"🏷️ Level: Beginner · 🧩 Concepts: class, union literals, find/filter/map",m:"Small classes with typed methods are the building block of real apps.",c:`type Priority = "low" | "medium" | "high";
+interface Todo { id: number; title: string; priority: Priority; done: boolean }
+
+class TodoList {
+  private todos: Todo[] = [];
+  private nextId = 1;
+
+  add(title: string, priority: Priority = "medium"): Todo {
+    const todo: Todo = { id: this.nextId++, title, priority, done: false };
+    this.todos.push(todo);
+    return todo;
+  }
+  complete(id: number): boolean {
+    const t = this.todos.find((x) => x.id === id);
+    if (!t) return false;
+    t.done = true;
+    return true;
+  }
+  byPriority(p: Priority): Todo[] { return this.todos.filter((t) => t.priority === p); }
+  list(): string[] {
+    return this.todos.map((t) => (t.done ? "[x] " : "[ ] ") + t.title + " (" + t.priority + ")");
+  }
+  summary(): string {
+    return this.todos.filter((t) => t.done).length + "/" + this.todos.length + " done";
+  }
+}
+
+const list = new TodoList();
+list.add("Learn types", "high");
+list.add("Build a project");
+list.add("Take the quiz", "low");
+list.complete(1);
+console.log(list.list());
+console.log(list.byPriority("high").map((t) => t.title));
+console.log(list.summary(), "| missing id:", list.complete(99));`},
+{g:"08 · Projects",t:"P2. Bank account with custom errors",e:"Model a bank account with validation, a transaction history and custom error classes. Shows encapsulation, discriminated unions and safe error handling.",tip:"🏷️ Level: Beginner · 🧩 Concepts: private fields, custom Error, union types",m:"Custom errors make failures explicit and easy to handle.",c:`class InsufficientFundsError extends Error {
+  constructor(public needed: number, public available: number) {
+    super("Need " + needed + " but only " + available + " available");
+    this.name = "InsufficientFundsError";
+  }
+}
+
+type Transaction =
+  | { type: "deposit"; amount: number }
+  | { type: "withdraw"; amount: number };
+
+class Account {
+  private balance = 0;
+  private history: Transaction[] = [];
+  constructor(public readonly owner: string) {}
+
+  deposit(amount: number): void {
+    if (amount <= 0) throw new RangeError("Deposit must be positive");
+    this.balance += amount;
+    this.history.push({ type: "deposit", amount });
+  }
+  withdraw(amount: number): void {
+    if (amount > this.balance) throw new InsufficientFundsError(amount, this.balance);
+    this.balance -= amount;
+    this.history.push({ type: "withdraw", amount });
+  }
+  get total(): number { return this.balance; }
+  statement(): string[] {
+    return this.history.map((t) => (t.type === "deposit" ? "+" : "-") + t.amount);
+  }
+}
+
+const acc = new Account("Maya");
+acc.deposit(100);
+acc.withdraw(30);
+try {
+  acc.withdraw(500);
+} catch (e) {
+  if (e instanceof InsufficientFundsError) console.log(e.name + ": " + e.message);
+}
+console.log(acc.owner, acc.total, acc.statement());`},
+{g:"08 · Projects",t:"P3. Generic inventory",e:"A reusable inventory that works for any item with a sku, quantity and price. Uses generics with constraints, Map for fast lookup and reduce for totals.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: generic class, constraint, Map, reduce",m:"Generics + constraints give reusable code that stays type-safe.",c:`interface Item { sku: string; qty: number; price: number }
+
+class Inventory<T extends Item> {
+  private items = new Map<string, T>();
+
+  add(item: T): void {
+    const existing = this.items.get(item.sku);
+    if (existing) existing.qty += item.qty;
+    else this.items.set(item.sku, { ...item });
+  }
+  remove(sku: string, qty: number): boolean {
+    const item = this.items.get(sku);
+    if (!item || item.qty < qty) return false;
+    item.qty -= qty;
+    return true;
+  }
+  totalValue(): number {
+    return [...this.items.values()].reduce((sum, i) => sum + i.qty * i.price, 0);
+  }
+  lowStock(threshold: number): T[] {
+    return [...this.items.values()].filter((i) => i.qty <= threshold);
+  }
+}
+
+interface Laptop extends Item { brand: string }
+const inv = new Inventory<Laptop>();
+inv.add({ sku: "L1", qty: 5, price: 900, brand: "Acme" });
+inv.add({ sku: "L2", qty: 2, price: 1500, brand: "Zeta" });
+inv.add({ sku: "L1", qty: 3, price: 900, brand: "Acme" });
+console.log("sold 4 of L2:", inv.remove("L2", 4), "| sold 1 of L2:", inv.remove("L2", 1));
+console.log("value:", inv.totalValue());
+console.log("low stock:", inv.lowStock(2).map((i) => i.brand));`},
+{g:"08 · Projects",t:"P4. Text analyzer",e:"Analyze a block of text: word count, most frequent words, longest word and estimated reading time. A practical use of Map, regular expressions and sorting.",tip:"🏷️ Level: Beginner · 🧩 Concepts: regex, Map, sort, return types",m:"Break a task into small typed functions and compose them.",c:`interface Report {
+  words: number;
+  unique: number;
+  longest: string;
+  top: [string, number][];
+  readingSeconds: number;
+}
+
+function analyze(text: string, topN = 3): Report {
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
+  const freq = new Map<string, number>();
+  for (const w of words) freq.set(w, (freq.get(w) ?? 0) + 1);
+
+  const top = [...freq.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, topN);
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a), "");
+  return { words: words.length, unique: freq.size, longest, top, readingSeconds: Math.round((words.length / 200) * 60) };
+}
+
+const sample = "TypeScript adds types to JavaScript. Types catch bugs early, and types make code easier to read.";
+console.log(analyze(sample));`},
+{g:"08 · Projects",t:"P5. Order state machine",e:"Model an order lifecycle where only legal transitions are allowed. The state names and the transition table are fully typed, so an illegal move is caught.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: Record, union literals, type-safe transitions",m:"Typed state machines make invalid states unrepresentable.",c:`type OrderState = "created" | "paid" | "shipped" | "delivered" | "cancelled";
+
+const transitions: Record<OrderState, OrderState[]> = {
+  created: ["paid", "cancelled"],
+  paid: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [],
+  cancelled: [],
+};
+
+class Order {
+  private state: OrderState = "created";
+  private log: string[] = ["created"];
+
+  move(next: OrderState): this {
+    if (!transitions[this.state].includes(next)) {
+      throw new Error("Illegal transition: " + this.state + " -> " + next);
+    }
+    this.state = next;
+    this.log.push(next);
+    return this;
+  }
+  get current(): OrderState { return this.state; }
+  get history(): string { return this.log.join(" > "); }
+}
+
+const order = new Order();
+order.move("paid").move("shipped").move("delivered");
+console.log(order.current, "|", order.history);
+
+try { new Order().move("shipped"); } catch (e) { console.log((e as Error).message); }`},
+{g:"08 · Projects",t:"P6. Async task runner with concurrency limit",e:"Run many async tasks but only a few at a time, collecting results in order. A realistic pattern for API calls and file processing, built with generics and Promise.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generics, async/await, Promise, workers pattern",m:"Control concurrency to avoid overloading servers.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+async function runLimited<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {
+  const results: T[] = new Array(tasks.length);
+  let next = 0;
+  async function worker(id: number): Promise<void> {
+    while (next < tasks.length) {
+      const i = next++;
+      results[i] = await tasks[i]();
+      console.log("worker " + id + " finished task " + i);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, (_, i) => worker(i + 1)));
+  return results;
+}
+
+const tasks = [40, 10, 30, 20, 10].map((ms, i) => async () => {
+  await sleep(ms);
+  return "result-" + i;
+});
+
+const out = await runLimited(tasks, 2);
+console.log(out);`},
+{g:"08 · Projects",t:"P7. Mini validation library",e:"Build a tiny Zod-like library: validators are type predicates, and a combinator infers the TypeScript type from the schema automatically — runtime validation and static types from one definition.",tip:"🏷️ Level: Advanced · 🧩 Concepts: type predicates, mapped types, infer",m:"One schema can give both runtime checks and compile-time types.",c:`type Validator<T> = (v: unknown) => v is T;
+type Infer<V> = V extends Validator<infer T> ? T : never;
+
+const str: Validator<string> = (v): v is string => typeof v === "string";
+const num: Validator<number> = (v): v is number => typeof v === "number";
+const bool: Validator<boolean> = (v): v is boolean => typeof v === "boolean";
+
+function arrayOf<T>(item: Validator<T>): Validator<T[]> {
+  return (v): v is T[] => Array.isArray(v) && v.every(item);
+}
+function obj<S extends Record<string, Validator<any>>>(shape: S): Validator<{ [K in keyof S]: Infer<S[K]> }> {
+  return (v): v is { [K in keyof S]: Infer<S[K]> } =>
+    typeof v === "object" && v !== null &&
+    Object.keys(shape).every((k) => shape[k]((v as Record<string, unknown>)[k]));
+}
+
+const User = obj({ name: str, age: num, tags: arrayOf(str), admin: bool });
+type User = Infer<typeof User>;     // { name: string; age: number; ... }
+
+const input: unknown = JSON.parse('{"name":"Maya","age":16,"tags":["ts"],"admin":false}');
+if (User(input)) {
+  const u: User = input;
+  console.log("valid:", u.name, u.age + 1, u.tags.length);
+}
+console.log("bad input valid?", User({ name: "x" }));`},
+{g:"08 · Projects",t:"P8. Generic LRU cache",e:"An LRU (least recently used) cache evicts the oldest unused entry when it is full. A Map keeps insertion order, which makes a compact, fully generic implementation.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generic class, Map ordering, undefined handling",m:"Understanding data-structure behaviour plus generics = reusable utilities.",c:`class LRUCache<K, V> {
+  private map = new Map<K, V>();
+  constructor(private capacity: number) {}
+
+  get(key: K): V | undefined {
+    if (!this.map.has(key)) return undefined;
+    const value = this.map.get(key) as V;
+    this.map.delete(key);        // refresh: move to the end
+    this.map.set(key, value);
+    return value;
+  }
+  set(key: K, value: V): void {
+    if (this.map.has(key)) this.map.delete(key);
+    else if (this.map.size >= this.capacity) {
+      const oldest = this.map.keys().next().value as K;
+      this.map.delete(oldest);
+      console.log("evicted:", oldest);
+    }
+    this.map.set(key, value);
+  }
+  keys(): K[] { return [...this.map.keys()]; }
+}
+
+const cache = new LRUCache<string, number>(2);
+cache.set("a", 1);
+cache.set("b", 2);
+cache.get("a");          // "a" is now most recent
+cache.set("c", 3);       // evicts "b"
+console.log(cache.keys(), cache.get("b"));`},
+
+/* 09 INTERVIEW */
+{g:"09 · Interview Q&A · Basics",t:"B1. interface vs type",e:"❓ Interview question: What is the difference between interface and type?\n\n✅ Answer: Both describe shapes. Interfaces can be extended with extends and merged by declaring them again (declaration merging); they are best for object shapes and public APIs. Type aliases can name any type — unions, tuples, primitives, mapped and conditional types — but cannot be re-opened. For plain objects they are almost interchangeable.",tip:"🎤 Follow-up: 'Which do you prefer?' Answer: interface for objects/classes, type for unions and computed types — and stay consistent.",m:"interface = extendable/mergeable object shape; type = any type alias.",c:`interface A { x: number }
+interface A { y: number }          // merged with the first A
+const a: A = { x: 1, y: 2 };
+
+type Id = string | number;         // only a type alias can name a union
+type Pair = [string, number];      // ...or a tuple
+console.log(a, "union and tuple need type");`},
+{g:"09 · Interview Q&A · Basics",t:"B2. any vs unknown",e:"❓ Interview question: What is the difference between any and unknown?\n\n✅ Answer: any disables type checking — you can do anything with it and errors slip through. unknown also accepts any value, but you must narrow it (typeof, instanceof, a type guard) before you use it, so it stays type-safe. Prefer unknown for data of uncertain type.",tip:"🎤 Mention that the compiler option noImplicitAny stops accidental any.",m:"unknown is the safe any: assign anything, use only after narrowing.",x:1,c:`let a: any = "hello";
+try { console.log(a.nothing.here); }   // compiles fine...
+catch (e) { console.log("...but crashes at runtime"); }
+
+let u: unknown = "hello";
+// console.log(u.length);           // error: 'u' is of type unknown
+if (typeof u === "string") console.log(u.length);   // OK after narrowing
+const n: number = u;                // error: unknown is not assignable to number`},
+{g:"09 · Interview Q&A · Basics",t:"B3. const, readonly and as const",e:"❓ Interview question: What is the difference between const, readonly and as const?\n\n✅ Answer: const stops a variable from being reassigned (the object it points to can still change). readonly is a compile-time modifier on a property or array that blocks mutation through that reference. as const makes a whole literal deeply readonly with the narrowest literal types.",tip:"🎤 Remember: none of these freeze the object at runtime — use Object.freeze for that.",m:"const = binding; readonly = property; as const = deep literal + readonly.",x:1,c:`const user = { name: "Maya" };
+user.name = "Arun";                 // allowed: const doesn't freeze the object
+
+interface P { readonly id: number }
+const p: P = { id: 1 };
+p.id = 2;                           // error: read-only property
+
+const dirs = ["up", "down"] as const;   // readonly ["up", "down"]
+dirs.push("left");                  // error: readonly tuple`},
+{g:"09 · Interview Q&A · Basics",t:"B4. enum vs union of literals",e:"❓ Interview question: When would you use an enum vs a union of string literals?\n\n✅ Answer: A string-literal union (type Dir = 'up' | 'down') adds no runtime code, works well with JSON and is easy to use. An enum creates a real runtime object, supports reverse mapping (numeric enums) and a named namespace. Many teams prefer unions or as const objects; use enums when you need the runtime object or interop with existing code.",tip:"🎤 Mention const enum and why it can be problematic with isolatedModules.",m:"Literal unions are lighter; enums exist at runtime.",c:`enum Role { Admin = "ADMIN", User = "USER" }       // emits a runtime object
+type Level = "debug" | "info" | "error";            // erased at compile time
+
+const r: Role = Role.Admin;
+const l: Level = "info";
+console.log(r, l, Object.values(Role));`},
+{g:"09 · Interview Q&A · Basics",t:"B5. Optional chaining & nullish coalescing",e:"❓ Interview question: What do ?. and ?? do, and how is ?? different from ||?\n\n✅ Answer: ?. short-circuits to undefined if the value before it is null or undefined. ?? returns the right side only when the left is null or undefined. || returns the right side for any falsy value (0, '', false), which can be a bug.",tip:"🎤 Classic bug: count || 10 turns 0 into 10; count ?? 10 keeps 0.",m:"Use ?? for defaults; || treats 0 and '' as missing.",c:`const settings: { volume?: number; user?: { name?: string } } = { volume: 0 };
+
+console.log(settings.volume || 50);      // 50  (0 is falsy: probably a bug)
+console.log(settings.volume ?? 50);      // 0   (only null/undefined fall back)
+console.log(settings.user?.name);        // undefined, no crash
+console.log(settings.user?.name ?? "anonymous");`},
+{g:"09 · Interview Q&A · Basics",t:"B6. Structural typing",e:"❓ Interview question: What is structural typing?\n\n✅ Answer: TypeScript compares types by their shape, not their names. If an object has all the required properties with compatible types it is assignable, even if it was never declared as that type. This is sometimes called 'duck typing' checked at compile time. (Fresh object literals also get excess property checks.)",tip:"🎤 Contrast with nominal typing in Java/C#, where the declared name must match.",m:"If it has the right shape, it fits.",x:1,c:`interface Point { x: number; y: number }
+function show(p: Point) { console.log(p.x + "," + p.y); }
+
+const three = { x: 1, y: 2, z: 3 };
+show(three);                         // OK: extra property z is fine for a variable
+show({ x: 1, y: 2, z: 3 });          // error: excess property check on fresh literal
+
+class Coord { constructor(public x: number, public y: number) {} }
+show(new Coord(5, 6));               // OK: same shape, different name`},
+{g:"09 · Interview Q&A · Intermediate",t:"I1. Generic constraints",e:"❓ Interview question: How do generic constraints work, and why use them?\n\n✅ Answer: T extends X limits what a type parameter can be, so inside the function you can safely use X's members. Without a constraint T is treated as unknown-like and you can do almost nothing with it.",tip:"🎤 Show keyof: K extends keyof T ties a key to its object.",m:"Constraints give generics both flexibility and the members you need.",x:1,c:`function logLength<T extends { length: number }>(x: T): T {
+  console.log("length:", x.length);
+  return x;
+}
+logLength("hello");
+logLength([1, 2, 3]);
+logLength(42);                       // error: number has no length
+
+function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {
+  return items.map((i) => i[key]);
+}
+console.log(pluck([{ id: 1 }, { id: 2 }], "id"));`},
+{g:"09 · Interview Q&A · Intermediate",t:"I2. Discriminated unions & narrowing",e:"❓ Interview question: What is a discriminated union and why is it useful?\n\n✅ Answer: A union whose members share a literal-typed property (the discriminant, like kind or type). Checking that property narrows the object to one member, so each branch sees the correct fields. It models states and results safely and pairs with never for exhaustive checks.",tip:"🎤 Compare with enums + optional fields, which allow invalid combinations.",m:"One tag property = automatic narrowing.",c:`type Result<T> =
+  | { status: "ok"; data: T }
+  | { status: "error"; message: string }
+  | { status: "loading" };
+
+function render(r: Result<string[]>): string {
+  switch (r.status) {
+    case "ok": return r.data.length + " items";
+    case "error": return "Failed: " + r.message;
+    case "loading": return "Loading...";
+  }
+}
+console.log(render({ status: "ok", data: ["a", "b"] }));
+console.log(render({ status: "error", message: "timeout" }));
+console.log(render({ status: "loading" }));`},
+{g:"09 · Interview Q&A · Intermediate",t:"I3. Common utility types",e:"❓ Interview question: Name some built-in utility types and when you use them.\n\n✅ Answer: Partial<T> (all optional, e.g. update payloads), Required<T>, Readonly<T>, Pick<T,K> and Omit<T,K> (derive subsets), Record<K,V> (lookup tables), ReturnType<F> and Parameters<F> (derive from functions), NonNullable<T>, and Awaited<T>.",tip:"🎤 Offer to implement Partial yourself with a mapped type: { [K in keyof T]?: T[K] }.",m:"Utility types derive new types from existing ones.",c:`interface User { id: number; name: string; email: string; password: string }
+
+type Draft = Partial<User>;
+type Safe = Omit<User, "password">;
+type Id = Pick<User, "id">;
+type Lookup = Record<string, User>;
+type Maybe = NonNullable<string | null | undefined>;
+
+const d: Draft = { name: "Maya" };
+const s: Safe = { id: 1, name: "Maya", email: "m@e.com" };
+const i: Id = { id: 1 };
+const m: Maybe = "text";
+const lookup: Lookup = {};
+console.log(d, s, i, m, Object.keys(lookup).length);
+
+type MyPartial<T> = { [K in keyof T]?: T[K] };   // build your own
+const mp: MyPartial<User> = { id: 3 };
+console.log(mp);`},
+{g:"09 · Interview Q&A · Intermediate",t:"I4. Union vs intersection",e:"❓ Interview question: Explain union (|) vs intersection (&) types.\n\n✅ Answer: A union is 'one of' — the value is A or B, so only members common to both are usable until narrowed. An intersection is 'all of' — the value has everything from A and B. Intersecting incompatible primitives gives never.",tip:"🎤 Intuition: union widens the set of allowed values, intersection narrows it (but combines properties).",m:"| = either; & = both.",x:1,c:`type A = { a: number };
+type B = { b: string };
+
+const both: A & B = { a: 1, b: "x" };          // must have both
+const either: A | B = { a: 1 };                 // one of them is enough
+console.log(both, either);
+
+console.log(either.a);                          // error: 'a' is not on every member
+type Impossible = string & number;              // never
+const nope: Impossible = "x";                   // error`},
+{g:"09 · Interview Q&A · Intermediate",t:"I5. Type assertion vs type guard",e:"❓ Interview question: What is the difference between a type assertion (as) and a type guard?\n\n✅ Answer: as only tells the compiler to treat a value as a type — there is no runtime check, so a wrong assertion causes bugs. A type guard (typeof, instanceof, in, or a user predicate 'x is T') actually checks at runtime, and the compiler narrows based on the check. Prefer guards for untrusted data.",tip:"🎤 Also mention satisfies: it validates a type without changing the inferred type.",m:"as = trust me; guard = prove it.",c:`const data: unknown = JSON.parse('{"id": "oops"}');
+
+const unsafe = data as { id: number };
+console.log(typeof unsafe.id, "<- compiler believed number!");
+
+function isIdObject(v: unknown): v is { id: number } {
+  return typeof v === "object" && v !== null && typeof (v as { id?: unknown }).id === "number";
+}
+console.log(isIdObject(data) ? "valid" : "rejected by the guard");`},
+{g:"09 · Interview Q&A · Intermediate",t:"I6. Function overloads vs union parameters",e:"❓ Interview question: When do you use overloads instead of a union parameter?\n\n✅ Answer: Use a union when the return type does not depend on the input. Use overloads when each input shape maps to a different return type, so callers get the precise type. Only the overload signatures are visible; the implementation signature is hidden.",tip:"🎤 Often a generic with a conditional type is an alternative to overloads.",m:"Overloads preserve input→output relationships.",c:`function parse(input: string): number;
+function parse(input: string[]): number[];
+function parse(input: string | string[]): number | number[] {
+  return Array.isArray(input) ? input.map(Number) : Number(input);
+}
+
+const one = parse("42");            // number
+const many = parse(["1", "2"]);     // number[]
+console.log(one + 1, many.map((n) => n * 2));`},
+{g:"09 · Interview Q&A · Advanced",t:"A1. Conditional types & infer",e:"❓ Interview question: What are conditional types and what does infer do?\n\n✅ Answer: T extends U ? X : Y picks a type based on a relationship. They are distributive over unions. infer lets you capture a part of the matched type in the true branch — for example the element type of an array or the resolved value of a Promise. ReturnType and Awaited are built this way.",tip:"🎤 Mention distribution: ToArray<string | number> becomes string[] | number[].",m:"Conditional types are if/else for types; infer extracts pieces.",c:`type ElementType<T> = T extends (infer U)[] ? U : T;
+type Resolved<T> = T extends Promise<infer R> ? R : T;
+type MyReturn<F> = F extends (...args: any[]) => infer R ? R : never;
+
+const e: ElementType<string[]> = "x";
+const r: Resolved<Promise<number>> = 1;
+const m: MyReturn<() => boolean> = true;
+
+type ToArray<T> = T extends unknown ? T[] : never;     // distributive
+const arr: ToArray<string | number> = [1, 2];
+console.log(e, r, m, arr);`},
+{g:"09 · Interview Q&A · Advanced",t:"A2. Mapped types & key remapping",e:"❓ Interview question: How do mapped types work? Can you rename keys?\n\n✅ Answer: { [K in keyof T]: ... } loops over keys to build a new type; modifiers can be added or removed (?, readonly, -?, -readonly). With 'as' you can remap or filter keys, using template literal types to rename them.",tip:"🎤 Filtering: map a key to never in the 'as' clause to drop it.",m:"Mapped types transform every key; 'as' renames or removes them.",c:`type Getters<T> = { [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K] };
+type OnlyStrings<T> = { [K in keyof T as T[K] extends string ? K : never]: T[K] };
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+
+interface User { readonly id: number; name: string; email: string }
+
+const g: Getters<User> = { getId: () => 1, getName: () => "Maya", getEmail: () => "m@e.com" };
+const s: OnlyStrings<User> = { name: "Maya", email: "m@e.com" };
+const m: Mutable<User> = { id: 1, name: "x", email: "y" };
+m.id = 2;
+console.log(g.getName(), s, m.id);`},
+{g:"09 · Interview Q&A · Advanced",t:"A3. Branded (nominal) types",e:"❓ Interview question: TypeScript is structural — how can you make two string types incompatible, like UserId and OrderId?\n\n✅ Answer: Use a brand: intersect the base type with a unique phantom property, e.g. string & { __brand: 'UserId' }. The brand exists only at compile time, so you create values through a small constructor function. It prevents mixing up IDs.",tip:"🎤 Zero runtime cost: the brand is erased.",m:"Brands give structural TypeScript nominal behaviour.",x:1,c:`type Brand<T, B extends string> = T & { readonly __brand: B };
+type UserId = Brand<string, "UserId">;
+type OrderId = Brand<string, "OrderId">;
+
+const userId = (s: string) => s as UserId;
+const orderId = (s: string) => s as OrderId;
+
+function loadUser(id: UserId) { console.log("loading user", id); }
+
+loadUser(userId("u-1"));
+loadUser(orderId("o-9"));        // error: OrderId is not assignable to UserId
+loadUser("u-2");                 // error: plain string is not a UserId`},
+{g:"09 · Interview Q&A · Advanced",t:"A4. Declaration merging",e:"❓ Interview question: What is declaration merging?\n\n✅ Answer: When you declare an interface (or namespace, or enum) several times with the same name, TypeScript merges them into one. It is how you augment existing types — for example adding fields to a library's interface or to Express's Request — through module augmentation.",tip:"🎤 type aliases cannot merge: a duplicate name is an error.",m:"Same-named interfaces combine; useful for extending third-party types.",c:`interface Config { host: string }
+interface Config { port: number }          // merged
+interface Config { debug?: boolean }       // merged again
+
+const cfg: Config = { host: "localhost", port: 8080 };
+console.log(cfg);
+
+// In real projects you augment a library type like this:
+//   declare module "express" { interface Request { userId?: string } }`},
+{g:"09 · Interview Q&A · Advanced",t:"A5. Recursive & deep types",e:"❓ Interview question: How would you write DeepReadonly<T> or DeepPartial<T>?\n\n✅ Answer: Use a mapped type that applies itself recursively to object properties, stopping at primitives and functions. TypeScript supports recursive type aliases, so the type refers to itself in the mapped property.",tip:"🎤 Mention the compiler's recursion depth limits for extremely deep types.",m:"Recursive mapped types transform nested structures.",x:1,c:`type DeepReadonly<T> = T extends (infer U)[]
+  ? ReadonlyArray<DeepReadonly<U>>
+  : T extends object
+    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+    : T;
+
+interface Settings { ui: { theme: string; sizes: number[] }; version: number }
+const s: DeepReadonly<Settings> = { ui: { theme: "dark", sizes: [1, 2] }, version: 1 };
+
+console.log(s.ui.theme);
+s.ui.theme = "light";            // error: read-only
+s.ui.sizes.push(3);              // error: readonly array`},
+{g:"09 · Interview Q&A · Advanced",t:"A6. Variance & strictFunctionTypes",e:"❓ Interview question: What are covariance and contravariance in TypeScript?\n\n✅ Answer: Covariance: a more specific type can be used where a general one is expected (a Dog[] where Animal[] is expected for reading). Contravariance: function parameters work in reverse — a function that accepts Animal can be used where a function accepting Dog is expected, but not the other way round. With strictFunctionTypes the compiler enforces this for function-type parameters.",tip:"🎤 Method-style declarations stay bivariant for compatibility; property-style function types are checked strictly.",m:"Return types are covariant; parameter types are contravariant.",x:1,c:`class Animal { name = "animal" }
+class Dog extends Animal { bark() { return "woof"; } }
+
+type Handler<T> = (value: T) => void;
+
+const handleAnimal: Handler<Animal> = (a) => console.log(a.name);
+const handleDog: Handler<Dog> = (d) => console.log(d.bark());
+
+const ok: Handler<Dog> = handleAnimal;        // OK: accepts more than needed
+const bad: Handler<Animal> = handleDog;       // error: needs a Dog, may get any Animal
+
+ok(new Dog());`}
+
 ];
 let current=0, ts=null, loading=null;
 const TS_VER="5.6.3", CDN="https://cdn.jsdelivr.net/npm/typescript@"+TS_VER+"/lib/";
@@ -822,7 +1385,15 @@ function renderNav(filter=""){
   b.onclick=()=>show(i);nav.lastElementChild.appendChild(b);
  });
 }
+const PANELS=["lessonContent","aboutContent","pathContent","envContent","quizContent"];
+const TABS={about:"aboutTab",path:"pathTab",env:"envTab",quiz:"quizTab"};
+function openPanel(name){
+ PANELS.forEach(p=>$(p).style.display=p===name?"block":"none");
+ Object.values(TABS).forEach(t=>$(t).classList.remove("active"));
+}
+function titleFor(t,sub,label){$("gtag").textContent=label;$("title").textContent=t;$("subtitle").textContent=sub;$("progressText").textContent=label;$("progress").style.width="0%";renderNav($("search").value);window.scrollTo({top:0});}
 function show(i){
+ openPanel("lessonContent");
  current=Math.max(0,Math.min(lessons.length-1,i));const l=lessons[current];
  $("gtag").textContent=l.g;$("title").textContent=l.t;
  $("subtitle").textContent=`Lesson ${current+1} of ${lessons.length}. Read, edit the code, run it, then continue.`;
@@ -830,8 +1401,104 @@ function show(i){
  $("code").value=l.c;$("output").textContent="Press “Compile & run”.";$("remember").textContent=l.m;
  $("diag").className="diag";$("diag").textContent="";$("js").textContent="Run the code to see what TypeScript emits.";
  $("progress").style.width=((current+1)/lessons.length*100)+"%";$("progressText").textContent=`Lesson ${current+1} of ${lessons.length}`;
- $("prev").disabled=current===0;$("next").textContent=current===lessons.length-1?"🎉 Back to start":"Next lesson →";
+ $("prev").disabled=current===0;$("next").textContent=current===lessons.length-1?"🧠 Take the quiz":"Next lesson →";
  renderNav($("search").value);window.scrollTo({top:0});
+}
+function showAbout(){openPanel("aboutContent");$("aboutTab").classList.add("active");titleFor("About this Portal","Your complete TypeScript classroom: learn, run, build, prepare and practice.","About");}
+function showEnv(){openPanel("envContent");$("envTab").classList.add("active");titleFor("Environment Setup","Run TypeScript in the browser, with Node.js and tsc, in VS Code, or with tsx, Deno and Bun.","Environment setup");}
+function lessonRange(test){const idx=[];lessons.forEach((l,i)=>{if(test(l.g))idx.push(i+1)});return idx.length?(idx[0]===idx[idx.length-1]?"lesson "+idx[0]:"lessons "+idx[0]+"–"+idx[idx.length-1]):"";}
+function showPath(){
+ openPanel("pathContent");$("pathTab").classList.add("active");
+ const steps=[
+  {n:"1 · Environment",ref:"🛠️ Environment Setup tab",d:1,c:"s1"},
+  {n:"2 · Basics & functions",ref:"Modules 01–02, "+lessonRange(g=>/^0[12] ·/.test(g)),d:5,c:"s2"},
+  {n:"3 · Object types & classes",ref:"Modules 03–04, "+lessonRange(g=>/^0[34] ·/.test(g)),d:8,c:"s3"},
+  {n:"4 · Generics & advanced types",ref:"Modules 05–06, "+lessonRange(g=>/^0[56] ·/.test(g)),d:8,c:"s4"},
+  {n:"5 · Async & practical TypeScript",ref:"Module 07, "+lessonRange(g=>g.startsWith("07 ·")),d:4,c:"s5"},
+  {n:"6 · Projects",ref:"Module 08, "+lessonRange(g=>g.startsWith("08 ·")),d:7,c:"s6"},
+  {n:"7 · Quiz",ref:"🧠 TypeScript Quiz (40 questions)",d:1,c:"s7"},
+  {n:"8 · Interview prep",ref:"Module 09 (18 Q&A), "+lessonRange(g=>g.startsWith("09 ·"))+" + quiz review",d:4,c:"s8"}];
+ $("pathDiagram").innerHTML=steps.map(x=>`<div class="step ${x.c}"><b>${x.n}</b><br>(${x.ref})<br>⏱ ${x.d} day${x.d>1?"s":""}</div>`).join('<div class="arrow">↓</div>');
+ const tot=steps.reduce((a,x)=>a+x.d,0);$("pathTotal").textContent=`Total: about ${tot} days (≈ ${Math.round(tot/7)} weeks).`;
+ titleFor("TypeScript Learning Path","A step-by-step route from setup to interview preparation.","Learning path");
+}
+/* ---------- QUIZ ---------- */
+const quizQuestions=[
+["Basics","What does the TypeScript compiler produce from .ts files?",["Machine code","Plain JavaScript","Python bytecode","HTML"],1,"The compiler checks types, strips them, and emits JavaScript."],
+["Basics","Which is the correct way to annotate a number variable?",["let n = number 5;","let n: number = 5;","number n = 5;","let n <number> = 5;"],1,"Annotations use a colon after the name."],
+["Basics","Which type is the safe alternative to any?",["object","unknown","void","never"],1,"unknown accepts any value but forces you to narrow before use."],
+["Basics","What does the never type represent?",["An empty string","A value that can never occur","null","A deleted variable"],1,"never is for unreachable code and functions that always throw."],
+["Basics","What does a tuple type like [string, number] describe?",["A variable-length array of anything","A fixed-length array with typed positions","A Set","An object with two keys"],1,"Tuples fix both the length and the type at each position."],
+["Functions","What does the ? in function f(a: number, b?: string) mean?",["b is required","b is optional","b is a number","b is private"],1,"An optional parameter may be omitted; its type includes undefined."],
+["Functions","What is the return type of a function with no return statement, written explicitly?",["null","never","void","unknown"],2,"void means the function returns nothing useful."],
+["Functions","How do you type a callback that takes a string and returns nothing?",["(s: string) => void","function(string): void","callback<string>","void(string)"],0,"A function type is written (params) => returnType."],
+["Functions","What does a rest parameter ...nums: number[] do?",["Spreads an array","Collects extra arguments into an array","Makes args optional","Creates a tuple"],1,"Rest gathers remaining arguments into one array."],
+["Functions","What are function overloads?",["Running a function twice","Multiple call signatures sharing one implementation","Functions with more than 5 params","Async functions"],1,"You list several signatures, then write one implementation."],
+["Object types","Which keyword makes a property impossible to reassign (at compile time)?",["const","static","readonly","final"],2,"readonly blocks assignment after initialisation."],
+["Object types","What is a union type?",["A value that is one of several types","A value that is all of several types","A merged class","A generic constraint"],0,"A | B means the value is A or B."],
+["Object types","What do you get from the intersection type A & B?",["Either A or B","A type with the members of both A and B","Only shared members","never always"],1,"An intersection combines all properties."],
+["Object types","What makes a union a 'discriminated union'?",["A shared literal property like kind","Using generics","Using enums only","Using any"],0,"Checking the shared literal tag narrows to one member."],
+["Object types","Which function signature is a type guard?",["function f(x): boolean","function f(x: unknown): x is string","function f(x): never","function f(x): void"],1,"The 'x is T' predicate makes the compiler narrow x."],
+["Classes","What does the private modifier do?",["Hides the member from the compiler's view of other classes","Makes it static","Makes it async","Makes it optional"],0,"private members are only accessible inside the class (compile-time)."],
+["Classes","What does constructor(public name: string) do?",["Nothing special","Declares and assigns a name property","Makes name static","Makes name optional"],1,"Parameter properties declare and assign in one step."],
+["Classes","Which keyword forces a class to follow an interface contract?",["extends","implements","inherits","satisfies"],1,"class X implements Y checks X has all members of Y."],
+["Classes","What can you NOT do with an abstract class?",["Extend it","Add concrete methods","Instantiate it with new","Add properties"],2,"Abstract classes must be subclassed; they cannot be instantiated."],
+["Classes","What is the purpose of the override keyword?",["Make a method static","Mark an intentional method replacement and catch typos","Hide a method","Make a method async"],1,"With noImplicitOverride the compiler checks the base class has it."],
+["Generics","What does function id<T>(x: T): T show?",["A fixed number type","A type parameter chosen at call time","A class","A decorator"],1,"T is a placeholder inferred or supplied by the caller."],
+["Generics","What does T extends { length: number } do?",["Adds a length","Restricts T to types with a numeric length","Makes T an array","Makes T optional"],1,"A constraint limits which types are accepted."],
+["Generics","What does keyof T produce?",["The values of T","A union of T's property names","The class name","An array of keys"],1,"keyof { a: 1; b: 2 } is 'a' | 'b'."],
+["Generics","What does Stack<number> mean for a generic class Stack<T>?",["T is replaced by number","Stack extends number","Stack is a function","Stack is a union"],0,"The type argument fixes T for that usage."],
+["Generics","What is a generic default, as in <T = string>?",["A required type","A fallback when T is not provided","A constraint","A decorator"],1,"The default is used if nothing is given or inferred."],
+["Utility types","What does Partial<T> do?",["Makes all properties optional","Makes all properties required","Removes null","Makes all readonly"],0,"Every property of T becomes optional."],
+["Utility types","What does Omit<User, 'password'> produce?",["User with only password","User without the password property","A union","never"],1,"Omit removes the listed keys."],
+["Utility types","What is Record<'a' | 'b', number>?",["{ a: number; b: number }","number[]","{ a | b: number }","Map<string, number>"],0,"Record maps each key in the union to the value type."],
+["Utility types","What does ReturnType<typeof fn> give you?",["The parameter types","The return type of fn","The name of fn","void"],1,"It extracts the function's return type."],
+["Utility types","What does 'as const' do to an object literal?",["Makes it deeply readonly with literal types","Converts it to a class","Makes it a Map","Deletes the type"],0,"It narrows values to literals and marks them readonly."],
+["Async & practical","What type does an async function that returns a string actually return?",["string","Promise<string>","void","Awaited<string>"],1,"async functions always wrap the result in a Promise."],
+["Async & practical","In strict mode, what is the type of the error in catch (err)?",["Error","any","unknown","string"],2,"Since useUnknownInCatchVariables, caught values are unknown."],
+["Async & practical","What does Promise.all do?",["Runs tasks one after another","Waits for all promises and returns an array of results","Returns the first result","Cancels promises"],1,"It resolves with all results, or rejects if any rejects."],
+["Async & practical","Which operator provides a default only for null or undefined?",["||","&&","??","?:"],2,"?? does not replace falsy values like 0 or empty string."],
+["Async & practical","Types are erased at runtime. What should you do with data from an API?",["Trust it","Validate it (e.g. with a type guard or schema)","Cast with any","Ignore it"],1,"Compile-time types do not check real runtime data."],
+["Tooling","Which tsconfig option turns on all the strict type checks?",["strict","safe","pedantic","check"],0,"\"strict\": true is the recommended baseline."],
+["Tooling","Which command generates a tsconfig.json?",["tsc --init","tsc --new","npm tsconfig","ts create"],0,"npx tsc --init creates a starter config."],
+["Tooling","Which command type-checks a project without emitting files?",["tsc --noEmit","tsc --lint","tsc --dry","tsc --check"],0,"--noEmit runs the type checker only."],
+["Tooling","What does the satisfies operator do?",["Casts a value","Checks a value against a type while keeping its inferred type","Creates a class","Imports a module"],1,"It validates without widening the inferred type."],
+["Tooling","What are .d.ts files for?",["Describing types of JavaScript code","Running tests","Storing data","Bundling"],0,"Declaration files provide types for JS libraries."]
+];
+
+const QN=quizQuestions.length;
+let quizMode="practice",quizIndex=0,quizAnswers={},quizSubmitted=false,quizHintOpen=false;
+function showQuiz(){openPanel("quizContent");$("quizTab").classList.add("active");titleFor("TypeScript Quiz","Check what you learned. Practice mode teaches; quiz mode scores you.","Quiz");renderQuiz();}
+function setQuizMode(m){quizMode=m;quizIndex=0;quizAnswers={};quizSubmitted=false;quizHintOpen=false;
+ $("practiceMode").classList.toggle("active",m==="practice");$("examMode").classList.toggle("active",m==="quiz");
+ $("modeDescription").textContent=m==="practice"?"Practice mode: answer one question at a time, reveal hints and get immediate feedback.":"Quiz mode: answer all questions, then submit to see your score. Hints and explanations are hidden.";renderQuiz();}
+function renderQuiz(){
+ const q=quizQuestions[quizIndex],chosen=quizAnswers[quizIndex],answered=Object.keys(quizAnswers).length;
+ $("quizBar").style.width=(answered/QN*100)+"%";
+ const stage=$("quizStage"),nav=$("quizNav");
+ if(quizSubmitted){
+  const score=quizQuestions.reduce((n,x,i)=>n+(quizAnswers[i]===x[3]?1:0),0),pct=Math.round(score/QN*100);
+  stage.innerHTML=`<div class="result"><div style="font-size:42px">🏆🎉</div><h2>Quiz complete</h2><div class="score">${score} / ${QN}</div><h3>${pct}% score</h3><p>${pct>=90?"Outstanding! You have an excellent grasp of TypeScript.":pct>=75?"Great job! You have a strong TypeScript foundation.":pct>=60?"Well done! Keep practicing to sharpen your skills.":"Good effort! Review the lessons and try again."}</p></div>`;
+  nav.innerHTML='<button class="secondary" id="qRestart">↺ Restart</button> <button class="secondary" id="qReview">🔍 Review in practice mode</button>';
+  $("qRestart").onclick=()=>setQuizMode(quizMode);$("qReview").onclick=()=>{setQuizMode("practice");};
+  $("quizProgressText").textContent="Quiz completed";$("quizBar").style.width="100%";return;
+ }
+ $("quizProgressText").textContent=`Question ${quizIndex+1} of ${QN} · ${q[0]}`;
+ const practice=quizMode==="practice",reveal=practice&&chosen!==undefined;
+ let h=`<div class="qq"></div>`;
+ stage.innerHTML=h;stage.firstChild.textContent=q[1];
+ q[2].forEach((o,i)=>{const b=document.createElement("button");b.className="opt"+(chosen===i?" selected":"")+(reveal&&i===q[3]?" correct":"")+(reveal&&chosen===i&&i!==q[3]?" wrong":"");
+  b.textContent=String.fromCharCode(65+i)+". "+o;b.disabled=reveal;b.onclick=()=>{if(quizSubmitted||(practice&&chosen!==undefined))return;quizAnswers[quizIndex]=i;quizHintOpen=false;renderQuiz();};stage.appendChild(b);});
+ if(practice){
+  const hb=document.createElement("button");hb.className="secondary";hb.textContent=quizHintOpen?"Hide hint":"💡 Show hint";hb.onclick=()=>{quizHintOpen=!quizHintOpen;renderQuiz();};stage.appendChild(hb);
+  if(quizHintOpen){const d=document.createElement("div");d.className="hint";d.textContent="Hint: "+q[4];stage.appendChild(d);}
+  if(chosen!==undefined){const d=document.createElement("div");d.className="hint";d.textContent=(chosen===q[3]?"✓ Correct! ":"Not quite. ")+q[4]+" Correct answer: "+q[2][q[3]];stage.appendChild(d);}
+ }else stage.insertAdjacentHTML("beforeend",`<div class="meta" style="margin-top:10px">Answered ${answered} of ${QN}. Hints are hidden in quiz mode.</div>`);
+ nav.innerHTML="";
+ const add=(t,fn,dis,cls)=>{const b=document.createElement("button");b.textContent=t;b.className=cls||"secondary";b.disabled=!!dis;b.onclick=fn;nav.appendChild(b);};
+ add("← Previous",()=>{quizIndex--;quizHintOpen=false;renderQuiz();},quizIndex===0);
+ if(quizIndex<QN-1)add("Next question →",()=>{quizIndex++;quizHintOpen=false;renderQuiz();},false,"primary");
+ if(!practice||quizIndex===QN-1)add(practice?"Finish & score":"Submit quiz",()=>{const miss=QN-Object.keys(quizAnswers).length;if(miss&&!confirm("You have "+miss+" unanswered question(s). Submit anyway?"))return;quizSubmitted=true;renderQuiz();},false,"run");
 }
 async function loadLib(name){
  const file="lib."+name+".d.ts";if(libs.has(file))return;
@@ -905,10 +1572,15 @@ $("run").onclick=async()=>{
  finally{btn.disabled=false;}
 };
 $("reset").onclick=()=>{$("code").value=lessons[current].c;$("output").textContent="Press “Compile & run”.";$("diag").className="diag";};
-$("prev").onclick=()=>show(current-1);$("next").onclick=()=>show(current===lessons.length-1?0:current+1);
+$("prev").onclick=()=>show(current-1);$("next").onclick=()=>{if(current===lessons.length-1)showQuiz();else show(current+1);};
 $("search").addEventListener("input",e=>renderNav(e.target.value));
 $("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target;t.setRangeText("  ",t.selectionStart,t.selectionEnd,"end");}
  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){$("run").click();}});
 $("lessonCount").textContent=lessons.length+" guided lessons";
+$("aboutTab").onclick=showAbout;$("pathTab").onclick=showPath;$("envTab").onclick=showEnv;$("quizTab").onclick=showQuiz;
+$("practiceMode").onclick=()=>setQuizMode("practice");$("examMode").onclick=()=>setQuizMode("quiz");
+document.querySelectorAll("#envContent .chips button").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});
+document.querySelectorAll("#envContent pre.env").forEach(pre=>{const txt=pre.textContent;const b=document.createElement("button");b.className="copy-btn";b.textContent="Copy";
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(txt);b.textContent="Copied ✓";}catch(e){b.textContent="Press Ctrl+C";}setTimeout(()=>b.textContent="Copy",1800);};pre.insertBefore(b,pre.firstChild);});
 show(0);
 </script></body></html>
