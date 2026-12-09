@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript Zero-to-Practice | Interactive Classroom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%233178c6'/%3E%3Ctext x='50' y='76' font-size='56' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ETS%3C/text%3E%3C/svg%3E">
+<style>
+:root{--text:#eef5ff;--muted:#a8bad2;--cyan:#35e0df;--purple:#9c78ff;--yellow:#ffd66b;--red:#ff8a8a;--line:#29415f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2854 0,transparent 32%),linear-gradient(135deg,#071123,#0b1730 55%,#111431);color:var(--text);font:15px/1.55 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px clamp(18px,4vw,56px) 18px;border-bottom:1px solid var(--line);background:#081225e6;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:13px;align-items:center}.logo{font-size:18px;font-weight:900;background:#3178c6;color:#fff;border-radius:12px;padding:12px 11px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.brand h1{font-size:clamp(19px,3vw,27px);margin:1px 0}.brand p{margin:0;color:var(--muted);font-size:12px}.pill{border:1px solid #34557a;border-radius:99px;padding:8px 13px;color:var(--cyan);font-size:12px}
+.progress-wrap{margin-top:14px;display:flex;align-items:center;gap:12px}.track{height:7px;background:#223652;border-radius:20px;flex:1;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.25s}.progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1500px;margin:auto;padding:24px clamp(14px,3vw,42px)}
+aside{align-self:start;position:sticky;top:135px;max-height:calc(100vh - 155px);overflow:auto;background:#0e1c33;border:1px solid var(--line);border-radius:18px;padding:16px}
+.search{width:100%;background:#09162a;border:1px solid var(--line);padding:11px 12px;border-radius:10px;color:var(--text);outline:none;margin-bottom:10px}
+.group{margin:14px 0}.group h3{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);margin:0 0 7px;padding:0 7px}
+.lesson-link{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;color:#b9c8dc;text-align:left;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:13px}
+.lesson-link:hover{background:#1a2e4d;color:white}.lesson-link.active{background:linear-gradient(90deg,#233e63,#282653);color:white;border:1px solid #45618b}.num{font-size:10px;color:#7f9bbd;min-width:22px}
+main{min-width:0}.hero{padding:22px 24px;border-radius:20px;background:linear-gradient(120deg,#163b58,#30245e);border:1px solid #45608b;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"TS";position:absolute;right:28px;top:-30px;font-size:150px;font-weight:900;color:#ffffff0b}.hero h2{font-size:clamp(24px,3vw,36px);margin:4px 0}.hero p{max-width:720px;color:#d4e4f7;margin:6px 0}.tag{display:inline-block;color:#07172a;background:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1px;border-radius:20px;padding:4px 9px;text-transform:uppercase}
+.card{background:linear-gradient(145deg,#11213a,#0d1a30);border:1px solid var(--line);border-radius:17px;padding:21px;margin:15px 0}.card h3{margin:0 0 9px;font-size:17px}.explain{color:#d9e5f5}.note{border-left:3px solid var(--yellow);padding:9px 13px;background:#2b2a24;border-radius:0 9px 9px 0;color:#f5e7bb;margin-top:12px;font-size:13px}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.code-head span{font-size:12px;color:var(--muted)}
+textarea#code{width:100%;min-height:240px;resize:vertical;white-space:pre;overflow:auto;background:#050d19;border:1px solid #243b59;border-radius:12px;padding:15px;color:#bce7d4;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none}
+textarea#code:focus{border-color:var(--cyan)}
+pre{margin:0;white-space:pre-wrap;overflow:auto;background:#050d19;border:1px solid #243b59;border-radius:12px;padding:15px;color:#e6c8ff;font:13px/1.6 ui-monospace,monospace}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:750}.primary{background:linear-gradient(100deg,var(--cyan),#76f0c4);color:#06202a}.secondary{background:#203653;color:#e7f2ff;border:1px solid #3a5678}.run{background:linear-gradient(100deg,#a78bfa,#6d8cff);color:#10102a}button:disabled{opacity:.5;cursor:wait}
+.output{background:#06101e;border:1px dashed #36516f;border-radius:11px;padding:13px;margin-top:6px;min-height:55px;color:#b5f5d1;font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow:auto}.output-label{font-size:10px;letter-spacing:1.3px;color:var(--cyan);font-weight:800;margin:13px 0 5px;text-transform:uppercase}
+.diag{background:#2a1418;border:1px solid #6b2a33;border-radius:11px;padding:11px 13px;margin-top:10px;color:var(--red);font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;display:none}.diag.on{display:block}.diag.ok{background:#10281d;border-color:#245c3d;color:#8ff0b4}
+details summary{cursor:pointer;color:var(--cyan);font-weight:700;font-size:14px}details pre{margin-top:10px;color:#ffd9a0}
+.runner-status{font-size:12px;color:var(--muted);margin-left:auto}.navrow{display:flex;justify-content:space-between;gap:10px;margin:20px 0 30px}.navrow button{min-width:125px}.small{font-size:12px;color:var(--muted);margin-bottom:40px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:300px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">TS</div><div><div class="eyebrow">AI Simplified · TypeScript Foundations</div><h1>TypeScript Zero-to-Practice</h1><p>Understand · edit the code · compile &amp; run in your browser · move forward</p></div></div><div class="pill" id="lessonCount"></div></div><div class="progress-wrap"><div class="track"><div class="bar" id="progress"></div></div><div class="progress-label" id="progressText"></div></div></header>
+<div class="layout"><aside><input class="search" id="search" placeholder="Find a topic…"><div id="nav"></div></aside>
+<main><section class="hero"><span class="tag" id="gtag">Classroom</span><h2 id="title"></h2><p id="subtitle"></p></section>
+<section class="card"><h3>🎯 What this concept is about</h3><div class="explain" id="explanation"></div><div class="note" id="tip"></div></section>
+<section class="card"><div class="code-head"><h3>⌨️ Runnable TypeScript (editable)</h3><span>Ctrl/Cmd + Enter to run</span></div><textarea id="code" spellcheck="false"></textarea><div class="actions"><button class="run" id="run">▶ Compile &amp; run</button><button class="secondary" id="reset">↺ Restore example</button><span class="runner-status" id="status">The TypeScript compiler loads on first run</span></div>
+<div class="output-label">Type checker</div><div class="diag" id="diag"></div>
+<div class="output-label">Live output</div><div class="output" id="output">Press “Compile &amp; run”.</div>
+<details style="margin-top:14px"><summary>Show compiled JavaScript</summary><pre id="js">Run the code to see what TypeScript emits.</pre></details></section>
+<section class="card"><h3>🧠 Remember this</h3><div class="explain" id="remember"></div></section>
+<div class="navrow"><button class="secondary" id="prev">← Previous</button><button class="primary" id="next">Next lesson →</button></div><p class="small">Runs entirely in your browser using the official TypeScript compiler (strict mode, ES2020) loaded from a CDN, so the first run needs internet. The type checker reports real compiler errors; like <code>tsc</code>, TypeScript still emits JavaScript when there are type errors, so the code runs anyway. Node/browser APIs (fs, DOM, import of packages) are not available here.</p>
+</main></div>
+<script>
+const lessons = [
+/* 01 BASICS */
+{g:"01 · Basics",t:"Hello, TypeScript",e:"TypeScript is JavaScript with a static type system. You write .ts code, the compiler checks the types, then removes them and outputs plain JavaScript that runs anywhere JavaScript runs.",tip:"Open 'Show compiled JavaScript' below the output to see the type annotation disappear.",m:"TypeScript = JavaScript + types, checked before the code runs.",c:`const message: string = "Hello, TypeScript!";
+console.log(message);
+console.log(message.toUpperCase());
+console.log("length:", message.length);`},
+{g:"01 · Basics",t:"let, const and var",e:"const creates a binding that cannot be reassigned; let creates one that can. Prefer const by default and let when the value must change. Avoid var — it has confusing function scope.",tip:"Note that const objects can still be mutated; only the binding is fixed.",m:"Default to const; use let only when you reassign.",c:`const pi = 3.14159;
+let counter = 0;
+counter += 1;
+console.log(pi, counter);
+
+const user = { name: "Maya" };
+user.name = "Arun";   // allowed: the object is mutable
+console.log(user);`},
+{g:"01 · Basics",t:"Primitive types",e:"The basic types are string, number, boolean, bigint, symbol, null and undefined. TypeScript lowercase names refer to the primitive types — avoid the wrapper types String, Number and Boolean.",tip:"All JavaScript numbers are floating-point, so there is no separate int type.",m:"Use lowercase: string, number, boolean.",c:`const name: string = "Maya";
+const age: number = 16;
+const price: number = 19.99;
+const isStudent: boolean = true;
+const big: bigint = 9007199254740993n;
+const nothing: null = null;
+const notSet: undefined = undefined;
+
+console.log(typeof name, typeof age, typeof isStudent, typeof big);
+console.log(nothing, notSet);`},
+{g:"01 · Basics",t:"Type annotations & inference",e:"You can write a type after a colon (annotation), but TypeScript can often work it out from the value (inference). Annotate function parameters and public APIs; let inference handle obvious local variables.",tip:"Hover in a real editor to see inferred types. Here we use a helper that proves them at compile time.",m:"Annotate boundaries, infer the rest.",c:`let city = "Paris";          // inferred: string
+let year = 2026;             // inferred: number
+let flags = [true, false];   // inferred: boolean[]
+
+let explicit: number = 10;   // explicit annotation
+console.log(city, year, flags, explicit);
+
+// city = 42;   // <- would be an error: number is not assignable to string`},
+{g:"01 · Basics",t:"Type errors: safety before running",e:"The big benefit: mistakes are caught while you type, not when users hit them. Run this example — the compiler reports the problems in the red Type checker box, but the JavaScript still runs.",tip:"Fix each error by correcting the value or the type, then run again.",m:"A compile-time error is much cheaper than a production bug.",x:1,c:`let age: number = 25;
+age = "twenty-five";          // error: string is not a number
+
+const user = { name: "Maya", age: 16 };
+console.log(user.email);      // error: property 'email' does not exist
+
+function double(n: number) { return n * 2; }
+console.log(double("5"));     // error: argument type mismatch`},
+{g:"01 · Basics",t:"Arrays",e:"Arrays hold lists of values of one type. Write the type as number[] or Array<number>. Methods like push, map and filter are all type-checked.",tip:"readonly string[] prevents mutation methods like push.",m:"Use T[] for arrays; readonly T[] when they must not change.",c:`const scores: number[] = [90, 82, 75];
+scores.push(100);
+
+const names: Array<string> = ["Maya", "Arun"];
+const frozen: readonly number[] = [1, 2, 3];
+
+console.log(scores, names.length, frozen);
+console.log("first:", scores[0], "last:", scores[scores.length - 1]);`},
+{g:"01 · Basics",t:"Tuples",e:"A tuple is an array with a fixed length where each position has its own type. Great for returning several values together, like a coordinate or a [value, error] pair.",tip:"Labels (name, age) are documentation only but make tuples readable.",m:"Tuple = fixed-length array with per-position types.",c:`const point: [number, number] = [10, 20];
+const person: [name: string, age: number] = ["Maya", 16];
+
+const [x, y] = point;          // destructuring
+console.log(x, y, person[0], person[1]);
+
+function minMax(nums: number[]): [number, number] {
+  return [Math.min(...nums), Math.max(...nums)];
+}
+console.log(minMax([4, 9, 1, 7]));`},
+{g:"01 · Basics",t:"Enums",e:"An enum names a set of related constants. Numeric enums count up from 0; string enums use explicit values. A plain object with as const (and a union type) is a popular lightweight alternative.",tip:"String enums are easier to debug because logs show readable values.",m:"Enums or union-of-literals both model a fixed set of choices.",c:`enum Direction { Up, Down, Left, Right }       // 0,1,2,3
+enum Status { Active = "ACTIVE", Inactive = "INACTIVE" }
+
+console.log(Direction.Left, Direction[2], Status.Active);
+
+const Color = { Red: "red", Blue: "blue" } as const;
+type Color = typeof Color[keyof typeof Color];   // "red" | "blue"
+const c: Color = "red";
+console.log(c);`},
+{g:"01 · Basics",t:"any, unknown, void and never",e:"any switches type checking off — avoid it. unknown is the safe alternative: you must narrow it before use. void means a function returns nothing. never means a value that cannot exist (a function that always throws).",tip:"Prefer unknown over any for data of uncertain shape.",m:"unknown = safe 'could be anything'; any = unsafe escape hatch.",c:`let risky: any = "hello";
+risky = 42;                       // anything goes (unsafe)
+
+let safe: unknown = "hello";
+if (typeof safe === "string") {
+  console.log(safe.toUpperCase()); // allowed after narrowing
+}
+
+function log(msg: string): void { console.log("LOG:", msg); }
+function fail(msg: string): never { throw new Error(msg); }
+
+log("void returns nothing");
+try { fail("boom"); } catch (e) { console.log("caught:", (e as Error).message); }`},
+{g:"01 · Basics",t:"Type assertions",e:"A type assertion (value as Type) tells the compiler 'trust me, I know the type'. It does not change the value at runtime, so use it sparingly and only when you really know more than the compiler.",tip:"Prefer narrowing or validation over assertions when possible.",m:"as is a promise to the compiler, not a runtime conversion.",c:`const raw: unknown = "typescript";
+const text = raw as string;
+console.log(text.length);
+
+const data = JSON.parse('{"id": 7, "title": "Learn TS"}') as { id: number; title: string };
+console.log(data.id, data.title);
+
+const el = { value: "42" } as { value: string };
+console.log(Number(el.value) + 1);`},
+{g:"01 · Basics",t:"null, undefined and strict mode",e:"With strictNullChecks (part of strict mode), null and undefined are not silently allowed in other types. You must say so with a union such as string | null, then check before using.",tip:"Optional chaining ?. and nullish coalescing ?? make these checks short.",m:"Strict mode prevents the infamous 'cannot read property of undefined'.",c:`function greet(name: string | null): string {
+  if (name === null) return "Hello, guest!";
+  return "Hello, " + name.toUpperCase() + "!";
+}
+console.log(greet("maya"));
+console.log(greet(null));
+
+const config: { port?: number } = {};
+console.log(config.port ?? 3000);       // default if null/undefined
+console.log(config.port?.toFixed(1));   // undefined, no crash`},
+
+/* 02 FUNCTIONS */
+{g:"02 · Functions",t:"Typed functions",e:"Annotate each parameter and, ideally, the return type. The compiler then checks every call: right number of arguments, right types, and that you return what you promised.",tip:"The return type can be inferred, but writing it catches accidental changes.",m:"Parameters and return values both get types.",c:`function add(a: number, b: number): number {
+  return a + b;
+}
+const multiply = (a: number, b: number): number => a * b;
+
+console.log(add(2, 3));
+console.log(multiply(4, 5));
+
+function describe(name: string, age: number): string {
+  return name + " is " + age + " years old";
+}
+console.log(describe("Maya", 16));`},
+{g:"02 · Functions",t:"Optional & default parameters",e:"Add ? to make a parameter optional (its type then includes undefined), or give it a default value. Optional parameters must come after required ones.",tip:"A default value makes the parameter optional automatically.",m:"param?: T is T | undefined; param = value is a default.",c:`function greet(name: string, greeting?: string): string {
+  return (greeting ?? "Hello") + ", " + name + "!";
+}
+function power(base: number, exp: number = 2): number {
+  return base ** exp;
+}
+
+console.log(greet("Maya"));
+console.log(greet("Arun", "Welcome"));
+console.log(power(5), power(2, 10));`},
+{g:"02 · Functions",t:"Rest parameters & spread",e:"A rest parameter (...nums) collects extra arguments into an array. The spread operator does the reverse: it expands an array into separate arguments or elements.",tip:"A rest parameter must be last and typed as an array.",m:"Rest packs arguments; spread unpacks them.",c:`function sum(...nums: number[]): number {
+  return nums.reduce((total, n) => total + n, 0);
+}
+console.log(sum(1, 2, 3, 4));
+
+const parts = [10, 20, 30];
+console.log(sum(...parts));
+
+const merged = [...parts, 40, 50];
+console.log(merged);`},
+{g:"02 · Functions",t:"Function types & callbacks",e:"You can describe the shape of a function: (a: number) => string. This lets you type callbacks, higher-order functions and values that hold functions.",tip:"Parameter names in a function type are just documentation.",m:"Type a function as (params) => returnType.",c:`type Transform = (value: number) => number;
+
+const double: Transform = (n) => n * 2;
+const square: Transform = (n) => n * n;
+
+function applyAll(values: number[], fn: Transform): number[] {
+  return values.map(fn);
+}
+console.log(applyAll([1, 2, 3], double));
+console.log(applyAll([1, 2, 3], square));
+
+function onDone(callback: (result: string) => void) { callback("finished"); }
+onDone((r) => console.log("callback got:", r));`},
+{g:"02 · Functions",t:"Function overloads",e:"Overloads let one function accept different argument shapes and return correspondingly different types. You write several signatures followed by one implementation.",tip:"Only the overload signatures are visible to callers, not the implementation.",m:"Overloads = multiple call signatures, one body.",c:`function format(value: string): string;
+function format(value: number): string;
+function format(value: string[]): string;
+function format(value: string | number | string[]): string {
+  if (typeof value === "string") return value.trim();
+  if (typeof value === "number") return value.toFixed(2);
+  return value.join(", ");
+}
+
+console.log(format("  hi  "));
+console.log(format(3.14159));
+console.log(format(["a", "b", "c"]));`},
+{g:"02 · Functions",t:"Closures & typed factories",e:"A function can return another function that remembers variables from where it was created (a closure). TypeScript infers and checks the types of both.",tip:"Closures are the basis of private state in JavaScript.",m:"Inner functions keep access to the outer function's variables.",c:`function makeCounter(start: number = 0): () => number {
+  let count = start;
+  return () => ++count;
+}
+const next = makeCounter(10);
+console.log(next(), next(), next());
+
+function multiplier(factor: number) {
+  return (n: number) => n * factor;
+}
+const triple = multiplier(3);
+console.log(triple(7));`},
+
+/* 03 OBJECT TYPES */
+{g:"03 · Object types",t:"Interfaces",e:"An interface describes the shape of an object: its property names and types. Any object with that shape is accepted — TypeScript uses structural typing, not names.",tip:"If it has the right properties, it fits — no 'implements' needed for plain objects.",m:"Interfaces define contracts for object shapes.",c:`interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+function show(user: User): string {
+  return "#" + user.id + " " + user.name + " <" + user.email + ">";
+}
+
+const u: User = { id: 1, name: "Maya", email: "maya@example.com" };
+console.log(show(u));`},
+{g:"03 · Object types",t:"Type aliases",e:"A type alias gives any type a name — objects, unions, tuples, functions. Interfaces and aliases overlap for objects; aliases are more flexible, interfaces can be extended and merged.",tip:"Rule of thumb: interface for object shapes you may extend, type for everything else.",m:"type Name = anything.",c:`type ID = string | number;
+type Point = { x: number; y: number };
+type Pair<T> = [T, T];
+
+const id: ID = "abc-123";
+const p: Point = { x: 3, y: 4 };
+const names: Pair<string> = ["Maya", "Arun"];
+
+console.log(id, p, names);
+console.log("distance from origin:", Math.sqrt(p.x ** 2 + p.y ** 2));`},
+{g:"03 · Object types",t:"Optional & readonly properties",e:"Mark a property optional with ? and immutable with readonly. The compiler blocks assignment to readonly properties after creation.",tip:"readonly is compile-time only; it does not freeze the object at runtime.",m:"? means may be missing; readonly means do not reassign.",x:1,c:`interface Product {
+  readonly id: number;
+  name: string;
+  description?: string;
+}
+
+const item: Product = { id: 1, name: "Laptop" };
+item.name = "Gaming Laptop";   // OK
+item.id = 2;                   // error: read-only property
+
+console.log(item.description ?? "No description");`},
+{g:"03 · Object types",t:"Index signatures",e:"When you don't know property names in advance (like a dictionary), use an index signature: [key: string]: ValueType. Every property must then match the value type.",tip:"For fixed key sets, prefer Record or an interface.",m:"Index signature = dictionary of unknown keys.",c:`interface Scores {
+  [student: string]: number;
+}
+const scores: Scores = { Maya: 92, Arun: 85 };
+scores["Lee"] = 78;
+
+for (const name in scores) {
+  console.log(name, "->", scores[name]);
+}
+console.log("Total students:", Object.keys(scores).length);`},
+{g:"03 · Object types",t:"Extending & intersection types",e:"Build bigger types from smaller ones. Interfaces use extends; type aliases use & (intersection). The result must satisfy all parts.",tip:"Intersection (&) combines; union (|) chooses.",m:"extends / & compose types.",c:`interface Person { name: string; age: number }
+interface Employee extends Person { company: string }
+
+type Timestamped = { createdAt: Date };
+type Post = { title: string } & Timestamped;
+
+const e: Employee = { name: "Maya", age: 30, company: "Acme" };
+const post: Post = { title: "Hi", createdAt: new Date(0) };
+console.log(e);
+console.log(post.title, post.createdAt.toISOString());`},
+{g:"03 · Object types",t:"Union types",e:"A union (A | B) means a value may be either type. You can only use what is common to both until you narrow it with a check.",tip:"Unions model 'either this or that' honestly.",m:"A | B = one of several types.",c:`type ID = string | number;
+
+function printId(id: ID) {
+  if (typeof id === "string") {
+    console.log("string id:", id.toUpperCase());
+  } else {
+    console.log("number id:", id.toFixed(0));
+  }
+}
+printId("abc");
+printId(42);
+
+const values: (string | number)[] = [1, "two", 3];
+console.log(values);`},
+{g:"03 · Object types",t:"Literal types",e:"A literal type is one exact value: 'left', 42 or true. Combined in a union they make precise option lists that autocomplete and are checked by the compiler.",tip:"Great replacement for loosely typed strings.",m:"Literal unions restrict a value to specific options.",x:1,c:`type Direction = "up" | "down" | "left" | "right";
+type DiceRoll = 1 | 2 | 3 | 4 | 5 | 6;
+
+function move(dir: Direction) { console.log("moving", dir); }
+move("left");
+move("sideways");          // error: not a valid Direction
+
+const roll: DiceRoll = 4;
+console.log(roll);`},
+{g:"03 · Object types",t:"Discriminated unions",e:"Give each variant a shared literal property (the discriminator, e.g. kind). Checking that property narrows the whole object to exactly one variant — a clean way to model states and results.",tip:"This is the TypeScript idiom for 'sum types' / enums with data.",m:"Check the tag, get the right shape automatically.",c:`type Shape =
+  | { kind: "circle"; radius: number }
+  | { kind: "square"; side: number }
+  | { kind: "rect"; width: number; height: number };
+
+function area(s: Shape): number {
+  switch (s.kind) {
+    case "circle": return Math.PI * s.radius ** 2;
+    case "square": return s.side ** 2;
+    case "rect":   return s.width * s.height;
+  }
+}
+console.log(area({ kind: "circle", radius: 2 }).toFixed(2));
+console.log(area({ kind: "square", side: 3 }));
+console.log(area({ kind: "rect", width: 2, height: 5 }));`},
+{g:"03 · Object types",t:"Type narrowing",e:"Narrowing refines a broad type to a specific one using checks: typeof, instanceof, the in operator, equality and truthiness. The compiler follows your logic.",tip:"Narrowing is why unions are practical.",m:"Check a value and TypeScript updates its type inside the branch.",c:`function info(x: string | number | Date | string[] | null) {
+  if (x === null) return "nothing";
+  if (typeof x === "string") return "string of " + x.length;
+  if (typeof x === "number") return "number " + x.toFixed(1);
+  if (x instanceof Date) return "date " + x.getFullYear();
+  return "array with " + x.length + " items";
+}
+console.log(info("hello"));
+console.log(info(3.14159));
+console.log(info(new Date(0)));
+console.log(info(["a", "b"]));
+console.log(info(null));
+
+type Cat = { meow(): void }; type Dog = { bark(): void };
+function speak(p: Cat | Dog) { if ("meow" in p) p.meow(); else p.bark(); }
+speak({ meow: () => console.log("meow!") });`},
+{g:"03 · Object types",t:"Custom type guards",e:"A function whose return type is 'value is Type' is a type guard: when it returns true, TypeScript narrows the argument. Use them to validate unknown data from APIs.",tip:"The compiler trusts your guard, so make the runtime check thorough.",m:"x is T links a runtime check to a compile-time type.",c:`interface User { id: number; name: string }
+
+function isUser(value: unknown): value is User {
+  return typeof value === "object" && value !== null &&
+    typeof (value as User).id === "number" &&
+    typeof (value as User).name === "string";
+}
+
+const inputs: unknown[] = [{ id: 1, name: "Maya" }, { id: "x" }, null, "hi"];
+for (const input of inputs) {
+  if (isUser(input)) console.log("valid user:", input.name);
+  else console.log("not a user");
+}`},
+{g:"03 · Object types",t:"Exhaustive checks with never",e:"If you handle every case of a union, the leftover type is never. Assign the value to a never variable in the default branch: if you later add a new variant and forget it, the compiler errors.",tip:"Add a new Shape kind and run — you will see an error pointing at the gap.",m:"never turns missed cases into compile errors.",c:`type Light = "red" | "yellow" | "green";
+
+function assertNever(x: never): never {
+  throw new Error("Unhandled case: " + x);
+}
+
+function action(l: Light): string {
+  switch (l) {
+    case "red": return "stop";
+    case "yellow": return "slow down";
+    case "green": return "go";
+    default: return assertNever(l);
+  }
+}
+console.log(action("red"), "|", action("green"));
+// Try adding "blue" to Light: the compiler will flag assertNever(l).`},
+
+/* 04 CLASSES */
+{g:"04 · Classes",t:"Classes",e:"A class is a blueprint for objects with properties and methods. TypeScript requires you to declare the properties and checks every use. The constructor runs when you create an instance with new.",tip:"Properties must be initialised in the constructor (strict mode checks this).",m:"A class bundles data and behaviour.",c:`class Student {
+  name: string;
+  grades: number[] = [];
+
+  constructor(name: string) {
+    this.name = name;
+  }
+  addGrade(g: number): void { this.grades.push(g); }
+  average(): number {
+    return this.grades.reduce((a, b) => a + b, 0) / this.grades.length;
+  }
+}
+
+const s = new Student("Maya");
+s.addGrade(90); s.addGrade(80);
+console.log(s.name, "average:", s.average());`},
+{g:"04 · Classes",t:"public, private & protected",e:"Access modifiers control who can touch a member. public (default) is open; private is only the class; protected also allows subclasses. TypeScript also supports truly private #fields at runtime.",tip:"private is compile-time only; #field is enforced by JavaScript itself.",m:"Hide internals, expose a clear interface.",x:1,c:`class BankAccount {
+  private balance = 0;
+  #pin = "1234";                // real runtime privacy
+
+  deposit(n: number) { if (n > 0) this.balance += n; }
+  getBalance() { return this.balance; }
+  checkPin(p: string) { return p === this.#pin; }
+}
+
+const acc = new BankAccount();
+acc.deposit(100);
+console.log(acc.getBalance(), acc.checkPin("1234"));
+console.log(acc.balance);        // error: 'balance' is private`},
+{g:"04 · Classes",t:"Parameter properties",e:"Adding a modifier to a constructor parameter declares and assigns the property in one step. It removes lots of boilerplate.",tip:"public name: string in the constructor = declare + assign.",m:"Constructor shorthand for fields.",c:`class Point {
+  constructor(
+    public readonly x: number,
+    public readonly y: number,
+    private label: string = "pt",
+  ) {}
+
+  toString(): string { return this.label + "(" + this.x + ", " + this.y + ")"; }
+}
+
+const p = new Point(3, 4);
+console.log(p.x, p.y);
+console.log(String(p));`},
+{g:"04 · Classes",t:"Getters, setters & static members",e:"Getters and setters run code when a property is read or written. static members belong to the class itself rather than to instances.",tip:"Setters are a good place to validate values.",m:"get/set for computed or validated properties; static for class-level data.",c:`class Temperature {
+  static instances = 0;
+  private _celsius = 0;
+
+  constructor(c: number) { this.celsius = c; Temperature.instances++; }
+
+  get celsius(): number { return this._celsius; }
+  set celsius(v: number) {
+    if (v < -273.15) throw new Error("below absolute zero");
+    this._celsius = v;
+  }
+  get fahrenheit(): number { return this._celsius * 9 / 5 + 32; }
+  static fromF(f: number) { return new Temperature((f - 32) * 5 / 9); }
+}
+
+const t = new Temperature(25);
+console.log(t.celsius, t.fahrenheit);
+console.log(Temperature.fromF(212).celsius, Temperature.instances);`},
+{g:"04 · Classes",t:"Inheritance",e:"A subclass extends a parent class to reuse and specialise behaviour. Call super() in the constructor and use override to make intentional method replacements explicit.",tip:"Prefer composition when the relationship isn't truly 'is-a'.",m:"extends reuses; override specialises.",c:`class Animal {
+  constructor(protected name: string) {}
+  speak(): string { return this.name + " makes a sound"; }
+}
+class Dog extends Animal {
+  constructor(name: string, private tricks: string[] = []) { super(name); }
+  override speak(): string { return this.name + " barks"; }
+  showTricks() { return this.tricks.join(", "); }
+}
+
+const d = new Dog("Rex", ["sit", "roll"]);
+console.log(d.speak());
+console.log(d.showTricks());
+console.log(d instanceof Animal);`},
+{g:"04 · Classes",t:"Abstract classes",e:"An abstract class cannot be instantiated directly; it defines members that subclasses must implement while sharing common code.",tip:"Use abstract classes when subclasses share real code; interfaces when only a contract is needed.",m:"abstract = a partial blueprint that must be completed.",c:`abstract class Shape {
+  abstract area(): number;
+  describe(): string { return this.constructor.name + " with area " + this.area().toFixed(2); }
+}
+class Circle extends Shape {
+  constructor(private r: number) { super(); }
+  area() { return Math.PI * this.r ** 2; }
+}
+class Rect extends Shape {
+  constructor(private w: number, private h: number) { super(); }
+  area() { return this.w * this.h; }
+}
+
+for (const s of [new Circle(1), new Rect(2, 3)]) console.log(s.describe());`},
+{g:"04 · Classes",t:"Implementing interfaces",e:"A class can promise to follow an interface with implements. The compiler verifies that all members exist with the right types, enabling polymorphism through the interface.",tip:"A class can implement many interfaces but extend only one class.",m:"implements = the class must satisfy this contract.",c:`interface Logger { log(message: string): void }
+interface Closable { close(): void }
+
+class ConsoleLogger implements Logger, Closable {
+  log(message: string) { console.log("[console] " + message); }
+  close() { console.log("logger closed"); }
+}
+class PrefixLogger implements Logger {
+  constructor(private prefix: string) {}
+  log(message: string) { console.log(this.prefix + ": " + message); }
+}
+
+const loggers: Logger[] = [new ConsoleLogger(), new PrefixLogger("APP")];
+loggers.forEach((l) => l.log("hello"));`},
+
+/* 05 GENERICS */
+{g:"05 · Generics",t:"Generic functions",e:"Generics are type parameters — placeholders for a type chosen at the call site. They let one function work with many types while keeping full type safety (unlike any).",tip:"T is conventional, but any name works. TypeScript usually infers T for you.",m:"function f<T>(x: T): T keeps the relationship between input and output types.",c:`function identity<T>(value: T): T { return value; }
+const a = identity("hello");   // T inferred as string
+const b = identity(42);        // T inferred as number
+console.log(a.toUpperCase(), b.toFixed(1));
+
+function first<T>(items: T[]): T | undefined { return items[0]; }
+console.log(first([10, 20, 30]));
+console.log(first(["x", "y"]));
+console.log(first([]));`},
+{g:"05 · Generics",t:"Generic interfaces & types",e:"Interfaces and type aliases can take type parameters too, so a single definition describes many concrete shapes, like API responses or containers.",tip:"Think of generics as function arguments, but for types.",m:"Parameterise types you reuse with different data.",c:`interface ApiResponse<T> {
+  ok: boolean;
+  data: T;
+}
+interface User { id: number; name: string }
+interface Product { sku: string; price: number }
+
+const u: ApiResponse<User> = { ok: true, data: { id: 1, name: "Maya" } };
+const p: ApiResponse<Product[]> = { ok: true, data: [{ sku: "A1", price: 9.5 }] };
+console.log(u.data.name, p.data[0].price);
+
+type Box<T> = { value: T };
+const box: Box<number> = { value: 7 };
+console.log(box);`},
+{g:"05 · Generics",t:"Generic constraints",e:"Use extends to limit which types a type parameter accepts. The compiler then lets you use the properties guaranteed by the constraint.",tip:"T extends { length: number } accepts strings, arrays and anything with length.",m:"T extends X = any T that is at least an X.",x:1,c:`function longest<T extends { length: number }>(a: T, b: T): T {
+  return a.length >= b.length ? a : b;
+}
+console.log(longest("apple", "fig"));
+console.log(longest([1, 2, 3], [4, 5]));
+console.log(longest(10, 20));    // error: number has no 'length'`},
+{g:"05 · Generics",t:"keyof & safe property access",e:"keyof T gives the union of an object's key names. Combined with generics it lets you write a function that reads a property and returns exactly that property's type.",tip:"K extends keyof T ties the key to the object.",m:"keyof + generics = type-safe property access.",x:1,c:`function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+const user = { id: 1, name: "Maya", active: true };
+
+const n = getProp(user, "name");      // string
+const a = getProp(user, "active");    // boolean
+console.log(n.toUpperCase(), a);
+console.log(getProp(user, "email"));  // error: not a key of user`},
+{g:"05 · Generics",t:"Generic classes",e:"Classes can be generic too. A Stack<T> or Queue<T> works for any element type while preventing you from mixing types.",tip:"Each instance fixes T when created: new Stack<number>().",m:"Generic classes make reusable typed containers.",c:`class Stack<T> {
+  private items: T[] = [];
+  push(item: T): void { this.items.push(item); }
+  pop(): T | undefined { return this.items.pop(); }
+  peek(): T | undefined { return this.items[this.items.length - 1]; }
+  get size(): number { return this.items.length; }
+}
+
+const nums = new Stack<number>();
+nums.push(1); nums.push(2); nums.push(3);
+console.log(nums.pop(), nums.peek(), nums.size);
+
+const words = new Stack<string>();
+words.push("a");
+console.log(words.pop(), words.pop());`},
+{g:"05 · Generics",t:"Default type parameters",e:"A type parameter can have a default, used when none is given or inferred — useful for flexible but convenient APIs.",tip:"Like default function arguments, but for types.",m:"<T = DefaultType> gives a fallback.",c:`interface Result<T = string, E = Error> {
+  value?: T;
+  error?: E;
+}
+const r1: Result = { value: "ok" };                 // string, Error
+const r2: Result<number> = { value: 42 };           // number, Error
+const r3: Result<number, string> = { error: "bad" };
+
+console.log(r1, r2, r3);
+
+function wrap<T = number>(v?: T) { return { v }; }
+console.log(wrap(), wrap("hi"));`},
+
+/* 06 UTILITY */
+{g:"06 · Utility & advanced types",t:"Partial, Required & Readonly",e:"Built-in utility types transform an existing type. Partial<T> makes every property optional, Required<T> makes them all required, Readonly<T> makes them all read-only.",tip:"Partial is perfect for update functions that accept only the fields that changed.",m:"Utility types save you from rewriting similar types.",c:`interface User { id: number; name: string; email?: string }
+
+function update(user: User, changes: Partial<User>): User {
+  return { ...user, ...changes };
+}
+const u: User = { id: 1, name: "Maya" };
+console.log(update(u, { email: "m@example.com" }));
+
+const full: Required<User> = { id: 2, name: "Arun", email: "a@example.com" };
+const locked: Readonly<User> = { id: 3, name: "Lee" };
+console.log(full, locked);`},
+{g:"06 · Utility & advanced types",t:"Pick & Omit",e:"Pick<T, Keys> builds a type with only the listed properties; Omit<T, Keys> builds one with those properties removed. Use them to derive types such as public views of a model.",tip:"Great for hiding sensitive fields like passwords.",m:"Pick selects keys; Omit excludes keys.",c:`interface User { id: number; name: string; email: string; password: string }
+
+type PublicUser = Omit<User, "password">;
+type UserPreview = Pick<User, "id" | "name">;
+
+const pub: PublicUser = { id: 1, name: "Maya", email: "m@e.com" };
+const prev: UserPreview = { id: 1, name: "Maya" };
+console.log(pub, prev);`},
+{g:"06 · Utility & advanced types",t:"Record",e:"Record<Keys, Value> builds an object type whose keys come from a union and whose values share one type. It guarantees you provide an entry for every key.",tip:"Forget a key and the compiler tells you.",m:"Record<K, V> = typed lookup table.",c:`type Role = "admin" | "editor" | "viewer";
+
+const permissions: Record<Role, string[]> = {
+  admin: ["read", "write", "delete"],
+  editor: ["read", "write"],
+  viewer: ["read"],
+};
+console.log(permissions.editor);
+
+const ages: Record<string, number> = { Maya: 16, Arun: 18 };
+console.log(Object.entries(ages));`},
+{g:"06 · Utility & advanced types",t:"ReturnType, Parameters & Awaited",e:"These utilities extract types from functions: ReturnType gives the return type, Parameters gives the argument tuple, and Awaited unwraps a Promise's result type.",tip:"Great for typing things derived from existing functions without duplication.",m:"Derive types from code instead of repeating them.",c:`function createUser(name: string, age: number) {
+  return { id: Math.random(), name, age };
+}
+type NewUser = ReturnType<typeof createUser>;
+type CreateArgs = Parameters<typeof createUser>;
+
+const args: CreateArgs = ["Maya", 16];
+const user: NewUser = createUser(...args);
+console.log(user.name, user.age);
+
+async function load() { return { ok: true }; }
+type Loaded = Awaited<ReturnType<typeof load>>;   // { ok: boolean }
+const l: Loaded = { ok: true };
+console.log(l);`},
+{g:"06 · Utility & advanced types",t:"Mapped types",e:"A mapped type creates a new type by looping over the keys of another: { [K in keyof T]: ... }. Partial, Readonly and Record are all built this way.",tip:"Add ? or readonly, or remove them with -? and -readonly.",m:"Mapped types transform every property of a type.",c:`type Nullable<T> = { [K in keyof T]: T[K] | null };
+type Getters<T> = { [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K] };
+
+interface User { name: string; age: number }
+
+const n: Nullable<User> = { name: null, age: 30 };
+console.log(n);
+
+const g: Getters<User> = { getName: () => "Maya", getAge: () => 16 };
+console.log(g.getName(), g.getAge());`},
+{g:"06 · Utility & advanced types",t:"Conditional types & infer",e:"A conditional type chooses between two types based on a check: T extends U ? X : Y. The infer keyword captures part of a type so you can reuse it, e.g. an array's element type.",tip:"Conditional types are checked at compile time and vanish in JavaScript.",m:"Types can contain if/else logic.",c:`type IsString<T> = T extends string ? "yes" : "no";
+const a: IsString<string> = "yes";
+const b: IsString<number> = "no";
+
+type ElementOf<T> = T extends (infer U)[] ? U : never;
+type N = ElementOf<number[]>;       // number
+const x: N = 5;
+
+type Unwrap<T> = T extends Promise<infer R> ? R : T;
+const y: Unwrap<Promise<string>> = "resolved";
+console.log(a, b, x, y);`},
+{g:"06 · Utility & advanced types",t:"Template literal types",e:"Template literal types build string types from other string types, e.g. event names like 'onClick' or route patterns. They multiply unions automatically.",tip:"Combine with Capitalize, Uppercase and Lowercase helpers.",m:"String types can be computed too.",x:1,c:`type Side = "top" | "bottom";
+type Align = "left" | "right";
+type Position = \`\${Side}-\${Align}\`;   // 4 combinations
+
+const p: Position = "top-left";
+console.log(p);
+const bad: Position = "middle-left";   // error: not a valid Position
+
+type EventName<T extends string> = \`on\${Capitalize<T>}\`;
+const handler: EventName<"click"> = "onClick";
+console.log(handler);`},
+{g:"06 · Utility & advanced types",t:"as const & satisfies",e:"as const makes a value deeply readonly with literal types. satisfies checks a value against a type without widening it, so you keep the precise inferred type and still get validation.",tip:"Use satisfies for config objects: validation without losing autocomplete.",m:"as const = exact literals; satisfies = validate but keep specifics.",c:`const routes = ["home", "about", "contact"] as const;
+type Route = typeof routes[number];         // "home" | "about" | "contact"
+const r: Route = "about";
+console.log(r, routes.length);
+
+type Palette = Record<string, string | number[]>;
+const colors = {
+  red: [255, 0, 0],
+  green: "#00ff00",
+} satisfies Palette;
+
+console.log(colors.red.map((v) => v / 255));   // still known as number[]
+console.log(colors.green.toUpperCase());       // still known as string`},
+{g:"06 · Utility & advanced types",t:"typeof & indexed access types",e:"typeof in a type position captures the type of an existing value. Indexed access T[K] looks up a property's type. Together they derive types from real data.",tip:"Single source of truth: change the value, the type follows.",m:"Derive types from values with typeof and T[K].",c:`const config = {
+  host: "localhost",
+  port: 8080,
+  tags: ["a", "b"],
+};
+type Config = typeof config;
+type Port = Config["port"];            // number
+type Tag = Config["tags"][number];     // string
+
+const p: Port = 3000;
+const t: Tag = "x";
+console.log(p, t);
+
+type KeyNames = keyof Config;          // "host" | "port" | "tags"
+const k: KeyNames = "host";
+console.log(k);`},
+
+/* 07 PRACTICAL */
+{g:"07 · Async & practical",t:"Promises",e:"A Promise represents a value that will arrive later. Promise<T> tells TypeScript what type the promise resolves to, and then() and catch() are typed accordingly.",tip:"Promise<void> resolves with nothing.",m:"Promise<T> = a future value of type T.",c:`function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+function fetchScore(name: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => (name ? resolve(name.length * 10) : reject(new Error("no name"))), 50);
+  });
+}
+
+fetchScore("Maya")
+  .then((s) => console.log("score:", s))
+  .catch((e: Error) => console.log("error:", e.message))
+  .finally(() => console.log("done"));`},
+{g:"07 · Async & practical",t:"async / await",e:"async functions always return a Promise; await pauses until a promise settles. The code reads top to bottom like synchronous code while remaining non-blocking.",tip:"Use Promise.all to run independent tasks in parallel.",m:"async returns Promise<T>; await unwraps it.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+async function getUser(id: number): Promise<{ id: number; name: string }> {
+  await sleep(30);
+  return { id, name: "User" + id };
+}
+
+async function main() {
+  const one = await getUser(1);
+  console.log("sequential:", one);
+
+  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);
+  console.log("parallel:", a.name, b.name, c.name);
+}
+await main();   // top-level await is supported here`},
+{g:"07 · Async & practical",t:"Error handling",e:"In a catch block the error is of type unknown (in strict mode), so you narrow it before use. Custom error classes make failures easy to identify.",tip:"Never assume a caught value is an Error — anything can be thrown.",m:"Narrow unknown errors with instanceof.",c:`class ValidationError extends Error {
+  constructor(public field: string, message: string) {
+    super(message);
+    this.name = "ValidationError";
+  }
+}
+
+function validateAge(age: number): number {
+  if (age < 0) throw new ValidationError("age", "must be positive");
+  return age;
+}
+
+for (const input of [25, -5]) {
+  try {
+    console.log("valid:", validateAge(input));
+  } catch (err) {
+    if (err instanceof ValidationError) console.log(err.name + " on " + err.field + ": " + err.message);
+    else throw err;
+  } finally {
+    console.log("checked", input);
+  }
+}`},
+{g:"07 · Async & practical",t:"Map and Set",e:"Map holds key-value pairs where keys can be any type; Set holds unique values. Both are generic and keep insertion order.",tip:"Prefer Map over plain objects for dictionaries with arbitrary keys.",m:"Map<K,V> and Set<T> are typed collections.",c:`const ages = new Map<string, number>();
+ages.set("Maya", 16).set("Arun", 18);
+console.log(ages.get("Maya"), ages.has("Lee"), ages.size);
+for (const [name, age] of ages) console.log(name, age);
+
+const unique = new Set<number>([1, 2, 2, 3, 3, 3]);
+unique.add(4);
+console.log([...unique], unique.size);
+
+const a = new Set([1, 2, 3]), b = new Set([2, 3, 4]);
+console.log("intersection:", [...a].filter((x) => b.has(x)));`},
+{g:"07 · Async & practical",t:"Typed array methods",e:"map, filter, reduce, find, some, every and sort are fully generic, so the result types follow your callbacks. This is where TypeScript's inference really shines.",tip:"Use a type predicate in filter to narrow out undefined values.",m:"Chains of array methods keep their types.",c:`interface Order { id: number; total: number; paid: boolean }
+const orders: Order[] = [
+  { id: 1, total: 30, paid: true },
+  { id: 2, total: 55, paid: false },
+  { id: 3, total: 20, paid: true },
+];
+
+const totals = orders.map((o) => o.total);                  // number[]
+const paid = orders.filter((o) => o.paid);                  // Order[]
+const revenue = paid.reduce((sum, o) => sum + o.total, 0);  // number
+const big = orders.find((o) => o.total > 50);               // Order | undefined
+console.log(totals, revenue, big?.id);
+
+const maybe: (string | undefined)[] = ["a", undefined, "b"];
+const defined = maybe.filter((x): x is string => x !== undefined);
+console.log(defined);`},
+{g:"07 · Async & practical",t:"Destructuring, spread & optional chaining",e:"Modern syntax keeps code short: destructuring pulls values out of objects and arrays, spread copies and merges, ?. safely navigates possibly-missing properties and ?? supplies defaults.",tip:"Spread makes a shallow copy; nested objects are still shared.",m:"Destructure, spread, ?. and ?? — all fully typed.",c:`interface Profile { name: string; address?: { city: string; zip?: string } }
+const p: Profile = { name: "Maya", address: { city: "Paris" } };
+
+const { name, address: { city } = { city: "?" } } = p;
+console.log(name, city);
+
+const updated = { ...p, name: "Maya L." };
+console.log(updated.name, p.name);
+
+console.log(p.address?.zip ?? "no zip");
+const q: Profile = { name: "Arun" };
+console.log(q.address?.city ?? "unknown city");`},
+{g:"07 · Async & practical",t:"Runtime validation with type guards",e:"Types disappear at runtime, so data from APIs, files or users must be validated. Write a small parser that turns unknown data into a typed value or a clear error.",tip:"Libraries like Zod automate exactly this pattern.",m:"Types are compile-time only — validate untrusted input.",c:`interface Todo { id: number; title: string; done: boolean }
+
+type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+
+function parseTodo(input: unknown): Parsed<Todo> {
+  if (typeof input !== "object" || input === null) return { ok: false, error: "not an object" };
+  const o = input as Record<string, unknown>;
+  if (typeof o.id !== "number") return { ok: false, error: "id must be a number" };
+  if (typeof o.title !== "string") return { ok: false, error: "title must be a string" };
+  if (typeof o.done !== "boolean") return { ok: false, error: "done must be a boolean" };
+  return { ok: true, value: { id: o.id, title: o.title, done: o.done } };
+}
+
+const samples: unknown[] = [JSON.parse('{"id":1,"title":"Learn TS","done":false}'), { id: "x" }, 42];
+for (const s of samples) {
+  const r = parseTodo(s);
+  console.log(r.ok ? "OK: " + r.value.title : "ERROR: " + r.error);
+}`},
+{g:"07 · Async & practical",t:"Mini project: typed event emitter",e:"Combine generics, mapped types and keyof to build an event emitter where each event name has its own payload type. Listening for or emitting the wrong event or payload is a compile error.",tip:"This is the pattern behind many typed libraries.",m:"Generics + keyof = APIs that are impossible to misuse.",c:`type Handler<T> = (payload: T) => void;
+
+class Emitter<Events extends object> {
+  private handlers: { [K in keyof Events]?: Handler<Events[K]>[] } = {};
+
+  on<K extends keyof Events>(event: K, fn: Handler<Events[K]>): void {
+    (this.handlers[event] ??= []).push(fn);
+  }
+  emit<K extends keyof Events>(event: K, payload: Events[K]): void {
+    this.handlers[event]?.forEach((fn) => fn(payload));
+  }
+}
+
+interface AppEvents {
+  login: { user: string };
+  logout: undefined;
+  error: Error;
+}
+
+const bus = new Emitter<AppEvents>();
+bus.on("login", (p) => console.log("welcome", p.user.toUpperCase()));
+bus.on("error", (e) => console.log("failed:", e.message));
+bus.emit("login", { user: "maya" });
+bus.emit("error", new Error("network down"));`},
+{g:"07 · Async & practical",t:"Mini project: typed todo store",e:"A small state container: an immutable list, actions modelled as a discriminated union, and a reducer function. This is the same structure used by Redux-style libraries.",tip:"Add a new action type and let the compiler show you where to handle it.",m:"Discriminated unions + pure functions = predictable state.",c:`interface Todo { id: number; title: string; done: boolean }
+
+type Action =
+  | { type: "add"; title: string }
+  | { type: "toggle"; id: number }
+  | { type: "remove"; id: number };
+
+function reducer(state: readonly Todo[], action: Action): readonly Todo[] {
+  switch (action.type) {
+    case "add":
+      return [...state, { id: state.length + 1, title: action.title, done: false }];
+    case "toggle":
+      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));
+    case "remove":
+      return state.filter((t) => t.id !== action.id);
+  }
+}
+
+let state: readonly Todo[] = [];
+const actions: Action[] = [
+  { type: "add", title: "Learn generics" },
+  { type: "add", title: "Build a project" },
+  { type: "toggle", id: 1 },
+  { type: "remove", id: 2 },
+];
+for (const a of actions) state = reducer(state, a);
+console.log(state);`},
+{g:"07 · Async & practical",t:"tsconfig.json essentials",e:"tsconfig.json tells the compiler how strictly to check and what JavaScript to emit. Always enable strict. This lesson prints a sensible starting config you can copy into a real project (run tsc --init to generate one).",tip:"In a real project: npm i -D typescript, then npx tsc --init and npx tsc to compile.",m:"strict: true is the most important setting.",c:`const tsconfig = {
+  compilerOptions: {
+    target: "ES2020",           // JavaScript version to emit
+    module: "ESNext",           // module system
+    moduleResolution: "Bundler",
+    strict: true,               // all strict checks (recommended)
+    noUncheckedIndexedAccess: true,
+    noImplicitOverride: true,
+    esModuleInterop: true,
+    skipLibCheck: true,
+    outDir: "dist",
+    rootDir: "src",
+  },
+  include: ["src"],
+};
+console.log(JSON.stringify(tsconfig, null, 2));`}
+];
+let current=0, ts=null, loading=null;
+const TS_VER="5.6.3", CDN="https://cdn.jsdelivr.net/npm/typescript@"+TS_VER+"/lib/";
+const libs=new Map();
+const SHIM=`declare const console: { log(...a: unknown[]): void; error(...a: unknown[]): void; warn(...a: unknown[]): void; info(...a: unknown[]): void; table(d: unknown): void };
+declare function setTimeout(h: (...a: any[]) => void, ms?: number, ...args: any[]): number;
+declare function clearTimeout(id: number): void;`;
+const $=id=>document.getElementById(id);
+function renderNav(filter=""){
+ const nav=$("nav");nav.innerHTML="";let last="";
+ lessons.forEach((l,i)=>{
+  if(filter && !(l.t+" "+l.g).toLowerCase().includes(filter.toLowerCase())) return;
+  if(l.g!==last){const g=document.createElement("div");g.className="group";g.innerHTML=`<h3>${l.g}</h3>`;nav.appendChild(g);last=l.g;}
+  const b=document.createElement("button");b.className="lesson-link"+(i===current?" active":"");
+  b.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")}</span><span></span>`;b.lastChild.textContent=l.t;
+  b.onclick=()=>show(i);nav.lastElementChild.appendChild(b);
+ });
+}
+function show(i){
+ current=Math.max(0,Math.min(lessons.length-1,i));const l=lessons[current];
+ $("gtag").textContent=l.g;$("title").textContent=l.t;
+ $("subtitle").textContent=`Lesson ${current+1} of ${lessons.length}. Read, edit the code, run it, then continue.`;
+ $("explanation").textContent=l.e;$("tip").textContent="💡 Tip: "+l.tip;
+ $("code").value=l.c;$("output").textContent="Press “Compile & run”.";$("remember").textContent=l.m;
+ $("diag").className="diag";$("diag").textContent="";$("js").textContent="Run the code to see what TypeScript emits.";
+ $("progress").style.width=((current+1)/lessons.length*100)+"%";$("progressText").textContent=`Lesson ${current+1} of ${lessons.length}`;
+ $("prev").disabled=current===0;$("next").textContent=current===lessons.length-1?"🎉 Back to start":"Next lesson →";
+ renderNav($("search").value);window.scrollTo({top:0});
+}
+async function loadLib(name){
+ const file="lib."+name+".d.ts";if(libs.has(file))return;
+ const r=await fetch(CDN+file);if(!r.ok)throw Error("lib fetch failed: "+file);
+ const text=await r.text();libs.set(file,text);
+ const refs=[...text.matchAll(/\/\/\/\s*<reference\s+lib="([^"]+)"/g)].map(m=>m[1]);
+ await Promise.all(refs.map(loadLib));
+}
+async function getTS(){
+ if(ts)return ts;if(loading)return loading;
+ $("status").textContent="Loading TypeScript compiler…";
+ loading=(async()=>{
+  if(!window.ts){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/typescript@"+TS_VER+"/lib/typescript.min.js";s.onload=res;s.onerror=()=>rej(Error("Could not load the TypeScript compiler. Check your internet connection."));document.head.appendChild(s);});}
+  ts=window.ts;
+  try{await loadLib("es2020");}catch(e){console.warn(e);}
+  return ts;})();
+ try{return await loading;}catch(e){loading=null;throw e;}
+}
+function typeCheck(src){
+ const opts={target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,strict:true,noEmit:true,lib:["lib.es2020.d.ts"],skipLibCheck:true,types:[]};
+ if(!libs.has("lib.es2020.d.ts"))return null;      // compiler libs unavailable: skip checking
+ const files={"main.ts":src+"\nexport {};","shim.d.ts":SHIM};
+ const base=n=>n.split("/").pop();
+ const host={
+  getSourceFile:(n,lv)=>{const b=base(n);const t=files[b]??libs.get(b);return t===undefined?undefined:ts.createSourceFile(b,t,lv);},
+  getDefaultLibFileName:()=>"lib.es2020.d.ts",getDefaultLibLocation:()=>"",
+  writeFile:()=>{},getCurrentDirectory:()=>"",getDirectories:()=>[],
+  fileExists:n=>base(n) in files||libs.has(base(n)),readFile:n=>files[base(n)]??libs.get(base(n)),
+  getCanonicalFileName:n=>n,useCaseSensitiveFileNames:()=>true,getNewLine:()=>"\n"};
+ const prog=ts.createProgram(["main.ts","shim.d.ts"],opts,host);
+ return [...prog.getSyntacticDiagnostics(),...prog.getSemanticDiagnostics()].filter(d=>!d.file||d.file.fileName==="main.ts")
+  .map(d=>{let loc="";if(d.file&&d.start!==undefined){const p=d.file.getLineAndCharacterOfPosition(d.start);loc="Line "+(p.line+1)+":"+(p.character+1)+"  ";}
+   return loc+"TS"+d.code+": "+ts.flattenDiagnosticMessageText(d.messageText,"\n");});
+}
+function fmt(v,depth=0){
+ if(typeof v==="string")return depth?JSON.stringify(v).replace(/^"|"$/g,"'"):v;
+ if(v===undefined)return "undefined";if(v===null)return "null";
+ if(typeof v==="bigint")return v+"n";if(typeof v==="function")return "[Function"+(v.name?": "+v.name:"")+"]";
+ if(typeof v==="symbol")return v.toString();
+ if(v instanceof Error)return depth?"["+v.name+": "+v.message+"]":v.name+": "+v.message;
+ if(v instanceof Date)return v.toISOString();
+ if(typeof v!=="object")return String(v);
+ if(depth>3)return "[...]";
+ if(v instanceof Map)return "Map("+v.size+") {"+[...v].map(([k,x])=>" "+fmt(k,depth+1)+" => "+fmt(x,depth+1)).join(",")+" }";
+ if(v instanceof Set)return "Set("+v.size+") {"+[...v].map(x=>" "+fmt(x,depth+1)).join(",")+" }";
+ if(Array.isArray(v)){const s=v.map(x=>fmt(x,depth+1));const one="["+(s.length?" "+s.join(", ")+" ":"")+"]";return one.length<=72?one:"[\n"+s.map(x=>"  ".repeat(depth+1)+x).join(",\n")+"\n"+"  ".repeat(depth)+"]";}
+ const keys=Object.keys(v);const s=keys.map(k=>k+": "+fmt(v[k],depth+1));
+ const one="{"+(s.length?" "+s.join(", ")+" ":"")+"}";
+ return one.length<=72?one:"{\n"+s.map(x=>"  ".repeat(depth+1)+x).join(",\n")+"\n"+"  ".repeat(depth)+"}";
+}
+$("run").onclick=async()=>{
+ const btn=$("run");btn.disabled=true;$("output").textContent="Starting…";
+ const diag=$("diag");diag.className="diag";let out="";
+ try{
+  await getTS();const src=$("code").value;
+  $("status").textContent="Type-checking…";
+  const errs=typeCheck(src);
+  if(errs===null){diag.className="diag on";diag.textContent="Type definitions could not be loaded, so type checking was skipped.";}
+  else if(errs.length){diag.className="diag on";diag.textContent=errs.length+" type error"+(errs.length>1?"s":"")+" found (TypeScript still emits JavaScript):\n\n"+errs.join("\n\n");}
+  else{diag.className="diag on ok";diag.textContent="✓ No type errors.";}
+  const wrapped="const __main = async () => {\n"+src+"\n};";
+  const js=ts.transpileModule(wrapped,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None}}).outputText;
+  $("js").textContent=ts.transpileModule(src,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None}}).outputText||"(empty)";
+  const log=(...a)=>{out+=a.map(x=>fmt(x)).join(" ")+"\n";};
+  const con={log,info:log,warn:(...a)=>log("⚠",...a),error:(...a)=>log("✖",...a),table:d=>log(d)};
+  $("status").textContent="Running…";
+  const timer=new Promise((_,rej)=>setTimeout(()=>rej(Error("Timed out after 10 seconds")),10000));
+  await Promise.race([new Function("console",js+"\nreturn __main();")(con),timer]);
+  $("output").textContent=out.trimEnd()||"(Code ran with no printed output.)";$("status").textContent="Done";
+ }catch(e){$("output").textContent=(out?out+"\n":"")+"Runtime error:\n"+(e&&e.message||e);$("status").textContent="Check the code and try again";}
+ finally{btn.disabled=false;}
+};
+$("reset").onclick=()=>{$("code").value=lessons[current].c;$("output").textContent="Press “Compile & run”.";$("diag").className="diag";};
+$("prev").onclick=()=>show(current-1);$("next").onclick=()=>show(current===lessons.length-1?0:current+1);
+$("search").addEventListener("input",e=>renderNav(e.target.value));
+$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target;t.setRangeText("  ",t.selectionStart,t.selectionEnd,"end");}
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){$("run").click();}});
+$("lessonCount").textContent=lessons.length+" guided lessons";
+show(0);
+</script></body></html>
