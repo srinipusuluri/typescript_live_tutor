@@ -1368,7 +1368,7 @@ const bad: Handler<Animal> = handleDog;       // error: needs a Dog, may get any
 ok(new Dog());`}
 
 ];
-let current=0, ts=null, loading=null;
+let current=0, tsReady=false, loading=null;
 const TS_VER="5.6.3", CDN="https://cdn.jsdelivr.net/npm/typescript@"+TS_VER+"/lib/";
 const libs=new Map();
 const SHIM=`declare const console: { log(...a: unknown[]): void; error(...a: unknown[]): void; warn(...a: unknown[]): void; info(...a: unknown[]): void; table(d: unknown): void };
@@ -1508,13 +1508,13 @@ async function loadLib(name){
  await Promise.all(refs.map(loadLib));
 }
 async function getTS(){
- if(ts)return ts;if(loading)return loading;
+ if(tsReady)return window.ts;if(loading)return loading;
  $("status").textContent="Loading TypeScript compiler…";
  loading=(async()=>{
   if(!window.ts){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/typescript@"+TS_VER+"/lib/typescript.min.js";s.onload=res;s.onerror=()=>rej(Error("Could not load the TypeScript compiler. Check your internet connection."));document.head.appendChild(s);});}
-  ts=window.ts;
+  if(!window.ts)throw Error("TypeScript compiler failed to initialise.");
   try{await loadLib("es2020");}catch(e){console.warn(e);}
-  return ts;})();
+  tsReady=true;return window.ts;})();
  try{return await loading;}catch(e){loading=null;throw e;}
 }
 function typeCheck(src){
