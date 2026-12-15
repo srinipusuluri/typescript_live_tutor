@@ -12,32 +12,32 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-interface Todo { id: number; title: string; done: boolean }
+interface Todo { id: number; title: string; done: boolean }  // the shape of one todo
 
-type Action =
-  | { type: "add"; title: string }
-  | { type: "toggle"; id: number }
-  | { type: "remove"; id: number };
+type Action =                                             // every action the store understands
+  | { type: "add"; title: string }                        // add a todo with this title
+  | { type: "toggle"; id: number }                        // toggle the todo with this id
+  | { type: "remove"; id: number };                       // remove the todo with this id
 
-function reducer(state: readonly Todo[], action: Action): readonly Todo[] {
-  switch (action.type) {
-    case "add":
-      return [...state, { id: state.length + 1, title: action.title, done: false }];
-    case "toggle":
-      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));
-    case "remove":
-      return state.filter((t) => t.id !== action.id);
+function reducer(state: readonly Todo[], action: Action): readonly Todo[] {  // a pure function: old state + action = new state
+  switch (action.type) {                                  // choose the branch from the action type
+    case "add":                                           // add: append a new todo
+      return [...state, { id: state.length + 1, title: action.title, done: false }];  // new array, so the old state is not changed
+    case "toggle":                                        // toggle: flip done for the matching todo
+      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));  // copy the matching todo with done reversed
+    case "remove":                                        // remove: drop the matching todo
+      return state.filter((t) => t.id !== action.id);     // keep every todo except the removed one
   }
 }
 
-let state: readonly Todo[] = [];
-const actions: Action[] = [
-  { type: "add", title: "Learn generics" },
-  { type: "add", title: "Build a project" },
-  { type: "toggle", id: 1 },
-  { type: "remove", id: 2 },
+let state: readonly Todo[] = [];                          // start with an empty list
+const actions: Action[] = [                               // a list of actions to apply in order
+  { type: "add", title: "Learn generics" },               // add the first todo
+  { type: "add", title: "Build a project" },              // add the second todo
+  { type: "toggle", id: 1 },                              // mark todo 1 as done
+  { type: "remove", id: 2 },                              // remove todo 2
 ];
-for (const a of actions) state = reducer(state, a);
-console.log(state);
+for (const a of actions) state = reducer(state, a);       // apply each action to the state
+console.log(state);                                       // print the final list
 
 export {};  // makes this file a module so names do not clash with other lessons

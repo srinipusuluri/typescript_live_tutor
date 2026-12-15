@@ -19,17 +19,17 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-class Animal { name = "animal" }
-class Dog extends Animal { bark() { return "woof"; } }
+class Animal { name = "animal" }                          // a base class with a name
+class Dog extends Animal { bark() { return "woof"; } }    // a subclass with an extra method
 
-type Handler<T> = (value: T) => void;
+type Handler<T> = (value: T) => void;                     // a function type that accepts a value of type T
 
-const handleAnimal: Handler<Animal> = (a) => console.log(a.name);
-const handleDog: Handler<Dog> = (d) => console.log(d.bark());
+const handleAnimal: Handler<Animal> = (a) => console.log(a.name);  // a handler that only uses Animal features
+const handleDog: Handler<Dog> = (d) => console.log(d.bark());  // a handler that needs a Dog (it calls bark)
 
 const ok: Handler<Dog> = handleAnimal;        // OK: accepts more than needed
 const bad: Handler<Animal> = handleDog;       // error: needs a Dog, may get any Animal
 
-ok(new Dog());
+ok(new Dog());                                            // handleAnimal safely receives a Dog
 
 export {};  // makes this file a module so names do not clash with other lessons

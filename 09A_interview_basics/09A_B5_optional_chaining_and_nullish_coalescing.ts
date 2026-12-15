@@ -17,11 +17,11 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const settings: { volume?: number; user?: { name?: string } } = { volume: 0 };
+const settings: { volume?: number; user?: { name?: string } } = { volume: 0 };  // volume is 0 here, which is a real value
 
 console.log(settings.volume || 50);      // 50  (0 is falsy: probably a bug)
 console.log(settings.volume ?? 50);      // 0   (only null/undefined fall back)
 console.log(settings.user?.name);        // undefined, no crash
-console.log(settings.user?.name ?? "anonymous");
+console.log(settings.user?.name ?? "anonymous");          // use ?. and then ?? to give a default name
 
 export {};  // makes this file a module so names do not clash with other lessons

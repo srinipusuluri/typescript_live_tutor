@@ -19,17 +19,17 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-function logLength<T extends { length: number }>(x: T): T {
-  console.log("length:", x.length);
-  return x;
+function logLength<T extends { length: number }>(x: T): T {  // T must have a numeric length property
+  console.log("length:", x.length);                       // length is safe to read because of the constraint
+  return x;                                               // return the same value with its original type
 }
-logLength("hello");
-logLength([1, 2, 3]);
+logLength("hello");                                       // strings have a length
+logLength([1, 2, 3]);                                     // arrays have a length
 logLength(42);                       // error: number has no length
 
-function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {
-  return items.map((i) => i[key]);
+function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {  // K must be a key of T, so the result type is exact
+  return items.map((i) => i[key]);                        // collect that property from every item
 }
-console.log(pluck([{ id: 1 }, { id: 2 }], "id"));
+console.log(pluck([{ id: 1 }, { id: 2 }], "id"));         // prints [1, 2]
 
 export {};  // makes this file a module so names do not clash with other lessons

@@ -19,14 +19,14 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-interface Point { x: number; y: number }
-function show(p: Point) { console.log(p.x + "," + p.y); }
+interface Point { x: number; y: number }                  // the shape a point must have
+function show(p: Point) { console.log(p.x + "," + p.y); }  // accepts anything that has numeric x and y
 
-const three = { x: 1, y: 2, z: 3 };
+const three = { x: 1, y: 2, z: 3 };                       // a variable with an extra property z
 show(three);                         // OK: extra property z is fine for a variable
 show({ x: 1, y: 2, z: 3 });          // error: excess property check on fresh literal
 
-class Coord { constructor(public x: number, public y: number) {} }
+class Coord { constructor(public x: number, public y: number) {} }  // a class with the same x and y members
 show(new Coord(5, 6));               // OK: same shape, different name
 
 export {};  // makes this file a module so names do not clash with other lessons

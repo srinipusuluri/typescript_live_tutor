@@ -17,28 +17,28 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));  // helper: a Promise that resolves after ms milliseconds
 
-async function runLimited<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {
-  const results: T[] = new Array(tasks.length);
-  let next = 0;
-  async function worker(id: number): Promise<void> {
-    while (next < tasks.length) {
-      const i = next++;
-      results[i] = await tasks[i]();
-      console.log("worker " + id + " finished task " + i);
+async function runLimited<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {  // run all tasks, but only `limit` of them at the same time
+  const results: T[] = new Array(tasks.length);           // an array to keep results in the original task order
+  let next = 0;                                           // index of the next task to start
+  async function worker(id: number): Promise<void> {      // a worker keeps taking tasks until none are left
+    while (next < tasks.length) {                         // repeat while there are tasks left
+      const i = next++;                                   // take the next task number
+      results[i] = await tasks[i]();                      // run the task and save its result in the right slot
+      console.log("worker " + id + " finished task " + i);  // show which worker finished which task
     }
   }
-  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, (_, i) => worker(i + 1)));
-  return results;
+  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, (_, i) => worker(i + 1)));  // start the workers and wait until all are done
+  return results;                                         // return the results in order
 }
 
-const tasks = [40, 10, 30, 20, 10].map((ms, i) => async () => {
-  await sleep(ms);
-  return "result-" + i;
+const tasks = [40, 10, 30, 20, 10].map((ms, i) => async () => {  // five tasks that wait 40, 10, 30, 20 and 10 ms
+  await sleep(ms);                                        // simulate work by waiting
+  return "result-" + i;                                   // each task returns a result label
 });
 
-const out = await runLimited(tasks, 2);
-console.log(out);
+const out = await runLimited(tasks, 2);                   // run them with at most 2 at a time
+console.log(out);                                         // print the results in task order
 
 export {};  // makes this file a module so names do not clash with other lessons

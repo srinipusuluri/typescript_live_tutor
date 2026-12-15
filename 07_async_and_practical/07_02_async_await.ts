@@ -13,19 +13,19 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));  // helper: a Promise that resolves after ms milliseconds
 
-async function getUser(id: number): Promise<{ id: number; name: string }> {
-  await sleep(30);
-  return { id, name: "User" + id };
+async function getUser(id: number): Promise<{ id: number; name: string }> {  // an async function always returns a Promise
+  await sleep(30);                                        // pause here for 30 ms without blocking other code
+  return { id, name: "User" + id };                       // the returned value becomes the Promise result
 }
 
-async function main() {
-  const one = await getUser(1);
-  console.log("sequential:", one);
+async function main() {                                   // another async function that uses await
+  const one = await getUser(1);                           // wait for one result before continuing
+  console.log("sequential:", one);                        // print the single user
 
-  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);
-  console.log("parallel:", a.name, b.name, c.name);
+  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);  // run three calls at the same time and wait for all of them
+  console.log("parallel:", a.name, b.name, c.name);       // print the three names
 }
 await main();   // top-level await is supported here
 

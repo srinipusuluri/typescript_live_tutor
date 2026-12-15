@@ -17,12 +17,12 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type A = { a: number };
-type B = { b: string };
+type A = { a: number };     // type A has a number
+type B = { b: string };     // type B has a string
 
 const both: A & B = { a: 1, b: "x" };          // must have both
 const either: A | B = { a: 1 };                 // one of them is enough
-console.log(both, either);
+console.log(both, either);  // print both objects
 
 console.log(either.a);                          // error: 'a' is not on every member
 type Impossible = string & number;              // never

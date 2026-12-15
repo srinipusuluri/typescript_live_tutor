@@ -15,17 +15,17 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-interface Profile { name: string; address?: { city: string; zip?: string } }
-const p: Profile = { name: "Maya", address: { city: "Paris" } };
+interface Profile { name: string; address?: { city: string; zip?: string } }  // address and zip are optional properties
+const p: Profile = { name: "Maya", address: { city: "Paris" } };  // no zip is given
 
-const { name, address: { city } = { city: "?" } } = p;
-console.log(name, city);
+const { name, address: { city } = { city: "?" } } = p;    // destructure name and city, with a default when address is missing
+console.log(name, city);                                  // print the two extracted values
 
-const updated = { ...p, name: "Maya L." };
-console.log(updated.name, p.name);
+const updated = { ...p, name: "Maya L." };                // copy p and override the name
+console.log(updated.name, p.name);                        // the copy changed, the original did not
 
-console.log(p.address?.zip ?? "no zip");
-const q: Profile = { name: "Arun" };
-console.log(q.address?.city ?? "unknown city");
+console.log(p.address?.zip ?? "no zip");                  // optional chaining plus a default: prints "no zip"
+const q: Profile = { name: "Arun" };                      // a profile without an address
+console.log(q.address?.city ?? "unknown city");           // address is undefined, so the default text is used
 
 export {};  // makes this file a module so names do not clash with other lessons

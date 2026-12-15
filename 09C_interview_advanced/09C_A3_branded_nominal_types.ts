@@ -19,16 +19,16 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type Brand<T, B extends string> = T & { readonly __brand: B };
-type UserId = Brand<string, "UserId">;
-type OrderId = Brand<string, "OrderId">;
+type Brand<T, B extends string> = T & { readonly __brand: B };  // a brand: a string that also carries a hidden label
+type UserId = Brand<string, "UserId">;                    // a string that counts as a user id
+type OrderId = Brand<string, "OrderId">;                  // a string that counts as an order id
 
-const userId = (s: string) => s as UserId;
-const orderId = (s: string) => s as OrderId;
+const userId = (s: string) => s as UserId;                // helper that labels a string as a UserId
+const orderId = (s: string) => s as OrderId;              // helper that labels a string as an OrderId
 
-function loadUser(id: UserId) { console.log("loading user", id); }
+function loadUser(id: UserId) { console.log("loading user", id); }  // only accepts a UserId
 
-loadUser(userId("u-1"));
+loadUser(userId("u-1"));                                  // OK: the value was branded as a UserId
 loadUser(orderId("o-9"));        // error: OrderId is not assignable to UserId
 loadUser("u-2");                 // error: plain string is not a UserId
 

@@ -16,14 +16,14 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const data: unknown = JSON.parse('{"id": "oops"}');
+const data: unknown = JSON.parse('{"id": "oops"}');       // JSON.parse returns data we know nothing about
 
-const unsafe = data as { id: number };
-console.log(typeof unsafe.id, "<- compiler believed number!");
+const unsafe = data as { id: number };                    // an assertion only tells the compiler to trust us
+console.log(typeof unsafe.id, "<- compiler believed number!");  // prints string: the compiler was wrong
 
-function isIdObject(v: unknown): v is { id: number } {
-  return typeof v === "object" && v !== null && typeof (v as { id?: unknown }).id === "number";
+function isIdObject(v: unknown): v is { id: number } {    // a type guard actually checks the value at runtime
+  return typeof v === "object" && v !== null && typeof (v as { id?: unknown }).id === "number";  // an object with a numeric id passes; anything else fails
 }
-console.log(isIdObject(data) ? "valid" : "rejected by the guard");
+console.log(isIdObject(data) ? "valid" : "rejected by the guard");  // prints "rejected by the guard" for the bad data
 
 export {};  // makes this file a module so names do not clash with other lessons

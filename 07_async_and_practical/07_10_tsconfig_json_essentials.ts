@@ -28,21 +28,21 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const tsconfig = {
-  compilerOptions: {
+const tsconfig = {                               // a tsconfig.json written as a plain object
+  compilerOptions: {                             // the compiler options
     target: "ES2020",           // JavaScript version to emit
     module: "ESNext",           // module system
-    moduleResolution: "Bundler",
+    moduleResolution: "Bundler",                 // how imports are looked up
     strict: true,               // all strict checks (recommended)
-    noUncheckedIndexedAccess: true,
-    noImplicitOverride: true,
-    esModuleInterop: true,
-    skipLibCheck: true,
-    outDir: "dist",
-    rootDir: "src",
+    noUncheckedIndexedAccess: true,              // array[index] may be undefined, so check it
+    noImplicitOverride: true,                    // require the override keyword when overriding
+    esModuleInterop: true,                       // smoother imports of CommonJS packages
+    skipLibCheck: true,                          // skip type checks inside .d.ts files
+    outDir: "dist",                              // folder for the compiled JavaScript
+    rootDir: "src",                              // folder that holds the source files
   },
-  include: ["src"],
+  include: ["src"],                              // which files to compile
 };
-console.log(JSON.stringify(tsconfig, null, 2));
+console.log(JSON.stringify(tsconfig, null, 2));  // print it as formatted JSON
 
 export {};  // makes this file a module so names do not clash with other lessons

@@ -15,12 +15,12 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-interface A { x: number }
+interface A { x: number }                     // first declaration of interface A
 interface A { y: number }          // merged with the first A
-const a: A = { x: 1, y: 2 };
+const a: A = { x: 1, y: 2 };                  // A now has both x and y
 
 type Id = string | number;         // only a type alias can name a union
 type Pair = [string, number];      // ...or a tuple
-console.log(a, "union and tuple need type");
+console.log(a, "union and tuple need type");  // print the object; only type can name a union or a tuple
 
 export {};  // makes this file a module so names do not clash with other lessons

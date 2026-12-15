@@ -14,16 +14,16 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type ElementType<T> = T extends (infer U)[] ? U : T;
-type Resolved<T> = T extends Promise<infer R> ? R : T;
-type MyReturn<F> = F extends (...args: any[]) => infer R ? R : never;
+type ElementType<T> = T extends (infer U)[] ? U : T;      // if T is an array, give its element type
+type Resolved<T> = T extends Promise<infer R> ? R : T;    // if T is a Promise, give the value it resolves to
+type MyReturn<F> = F extends (...args: any[]) => infer R ? R : never;  // give the return type of a function type
 
-const e: ElementType<string[]> = "x";
-const r: Resolved<Promise<number>> = 1;
-const m: MyReturn<() => boolean> = true;
+const e: ElementType<string[]> = "x";                     // string[] gives string
+const r: Resolved<Promise<number>> = 1;                   // Promise<number> gives number
+const m: MyReturn<() => boolean> = true;                  // a function returning boolean gives boolean
 
 type ToArray<T> = T extends unknown ? T[] : never;     // distributive
-const arr: ToArray<string | number> = [1, 2];
-console.log(e, r, m, arr);
+const arr: ToArray<string | number> = [1, 2];             // a union is spread: string[] | number[]
+console.log(e, r, m, arr);                                // print all four values
 
 export {};  // makes this file a module so names do not clash with other lessons

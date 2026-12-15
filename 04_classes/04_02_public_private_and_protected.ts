@@ -16,7 +16,7 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-class BankAccount {
+class BankAccount {  // a class with a TypeScript-private and a #private field
   private balance = 0;                   // TypeScript-only privacy
   #pin = "1234";                // real runtime privacy
 

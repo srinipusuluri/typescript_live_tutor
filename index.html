@@ -19,7 +19,12 @@ aside{align-self:start;position:sticky;top:135px;max-height:calc(100vh - 155px);
 main{min-width:0}.hero{padding:22px 24px;border-radius:20px;background:linear-gradient(120deg,#163b58,#30245e);border:1px solid #45608b;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"TS";position:absolute;right:28px;top:-30px;font-size:150px;font-weight:900;color:#ffffff0b}.hero h2{font-size:clamp(24px,3vw,36px);margin:4px 0}.hero p{max-width:720px;color:#d4e4f7;margin:6px 0}.tag{display:inline-block;color:#07172a;background:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1px;border-radius:20px;padding:4px 9px;text-transform:uppercase}
 .card{background:linear-gradient(145deg,#11213a,#0d1a30);border:1px solid var(--line);border-radius:17px;padding:21px;margin:15px 0}.card h3{margin:0 0 9px;font-size:17px}.explain{color:#d9e5f5}.note{border-left:3px solid var(--yellow);padding:9px 13px;background:#2b2a24;border-radius:0 9px 9px 0;color:#f5e7bb;margin-top:12px;font-size:13px}
 .code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.code-head span{font-size:12px;color:var(--muted)}
-textarea#code{width:100%;min-height:240px;resize:vertical;white-space:pre;overflow:auto;background:#050d19;border:1px solid #243b59;border-radius:12px;padding:15px;color:#bce7d4;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none}
+textarea#code{display:block;position:relative;z-index:1;width:100%;min-height:240px;resize:vertical;white-space:pre;overflow:auto;background:transparent;border:1px solid #243b59;border-radius:12px;padding:15px;color:transparent;caret-color:#bce7d4;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;outline:none;box-sizing:border-box}
+textarea#code::selection{background:rgba(111,211,255,.35);color:transparent}
+.codewrap{position:relative}
+pre#hl{position:absolute;inset:0;margin:0;overflow:hidden;white-space:pre;pointer-events:none;background:#050d19;border:1px solid #243b59;border-radius:12px;padding:15px;color:#bce7d4;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;box-sizing:border-box}
+pre#hl .comment{color:#c4b5fd;font-style:italic}
+.code-legend{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px;font-size:11px;color:var(--muted)}.code-legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:8px;height:8px;border-radius:50%;display:inline-block}
 textarea#code:focus{border-color:var(--cyan)}
 pre{margin:0;white-space:pre-wrap;overflow:auto;background:#050d19;border:1px solid #243b59;border-radius:12px;padding:15px;color:#e6c8ff;font:13px/1.6 ui-monospace,monospace}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;font-weight:750}.primary{background:linear-gradient(100deg,var(--cyan),#76f0c4);color:#06202a}.secondary{background:#203653;color:#e7f2ff;border:1px solid #3a5678}.run{background:linear-gradient(100deg,#a78bfa,#6d8cff);color:#10102a}button:disabled{opacity:.5;cursor:wait}
@@ -50,7 +55,7 @@ pre.env{position:relative;margin:10px 0}.copy-btn{position:absolute;top:8px;righ
 <div class="layout"><aside><div class="tabs"><button class="lesson-link" id="aboutTab">⭐ About this Portal</button><button class="lesson-link" id="pathTab">🗺️ Learning Path</button><button class="lesson-link" id="envTab">🛠️ Environment Setup</button><button class="lesson-link" id="quizTab">🧠 TypeScript Quiz · 40 Questions</button></div><input class="search" id="search" placeholder="Find a topic…"><div id="nav"></div></aside>
 <main><section class="hero"><span class="tag" id="gtag">Classroom</span><h2 id="title"></h2><p id="subtitle"></p></section>
 <div id="lessonContent"><section class="card"><h3>🎯 What this concept is about</h3><div class="explain" id="explanation"></div><div class="note" id="tip"></div></section>
-<section class="card"><div class="code-head"><h3>⌨️ Runnable TypeScript (editable)</h3><span>Ctrl/Cmd + Enter to run</span></div><textarea id="code" spellcheck="false"></textarea><div class="actions"><button class="run" id="run">▶ Compile &amp; run</button><button class="secondary" id="reset">↺ Restore example</button><button class="secondary" id="ghBtn" title="Open this lesson's source code on GitHub">🐙 View code on GitHub</button><button class="secondary" id="ghHow" title="How to run this lesson locally, in VS Code or online">▶ How to run it</button><span class="runner-status" id="status">The TypeScript compiler loads on first run</span></div>
+<section class="card"><div class="code-head"><h3>⌨️ Runnable TypeScript (editable)</h3><span>Ctrl/Cmd + Enter to run</span></div><div class="code-legend"><span><i class="swatch" style="background:#bce7d4"></i>Code</span><span><i class="swatch" style="background:#c4b5fd"></i>Comments (// and /* */)</span></div><div class="codewrap"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off"></textarea></div><div class="actions"><button class="run" id="run">▶ Compile &amp; run</button><button class="secondary" id="reset">↺ Restore example</button><button class="secondary" id="ghBtn" title="Open this lesson's source code on GitHub">🐙 View code on GitHub</button><button class="secondary" id="ghHow" title="How to run this lesson locally, in VS Code or online">▶ How to run it</button><span class="runner-status" id="status">The TypeScript compiler loads on first run</span></div>
 <div class="output-label">Type checker</div><div class="diag" id="diag"></div>
 <div class="output-label">Live output</div><div class="output" id="output">Press “Compile &amp; run”.</div>
 <details style="margin-top:14px"><summary>Show compiled JavaScript</summary><pre id="js">Run the code to see what TypeScript emits.</pre></details></section>
@@ -504,7 +509,7 @@ console.log(action("red"), "|", action("green"));  // prints stop | go
 const s = new Student("Maya");                 // create an instance
 s.addGrade(90); s.addGrade(80);                // add two grades
 console.log(s.name, "average:", s.average());  // prints an average of 85`},
-{g:"04 · Classes",t:"public, private & protected",e:"Access modifiers control who can touch a member. public (default) is open; private is only the class; protected also allows subclasses. TypeScript also supports truly private #fields at runtime.",tip:"private is compile-time only; #field is enforced by JavaScript itself.",m:"Hide internals, expose a clear interface.",x:1,c:`class BankAccount {
+{g:"04 · Classes",t:"public, private & protected",e:"Access modifiers control who can touch a member. public (default) is open; private is only the class; protected also allows subclasses. TypeScript also supports truly private #fields at runtime.",tip:"private is compile-time only; #field is enforced by JavaScript itself.",m:"Hide internals, expose a clear interface.",x:1,c:`class BankAccount {  // a class with a TypeScript-private and a #private field
   private balance = 0;                   // TypeScript-only privacy
   #pin = "1234";                // real runtime privacy
 
@@ -530,7 +535,7 @@ console.log(acc.balance);        // error: 'balance' is private`},
 const p = new Point(3, 4);         // label defaults to "pt"
 console.log(p.x, p.y);             // prints 3 4
 console.log(String(p));            // String() calls toString`},
-{g:"04 · Classes",t:"Getters, setters & static members",e:"Getters and setters run code when a property is read or written. static members belong to the class itself rather than to instances.",tip:"Setters are a good place to validate values.",m:"get/set for computed or validated properties; static for class-level data.",c:`class Temperature {
+{g:"04 · Classes",t:"Getters, setters & static members",e:"Getters and setters run code when a property is read or written. static members belong to the class itself rather than to instances.",tip:"Setters are a good place to validate values.",m:"get/set for computed or validated properties; static for class-level data.",c:`class Temperature {  // a class with a static member, a getter and a setter
   static instances = 0;                // shared by the whole class
   private _celsius = 0;                // backing field for celsius
 
@@ -766,441 +771,441 @@ const k: KeyNames = "host";   // must be a property name of config
 console.log(k);               // prints host`},
 
 /* 07 PRACTICAL */
-{g:"07 · Async & practical",t:"Promises",e:"A Promise represents a value that will arrive later. Promise<T> tells TypeScript what type the promise resolves to, and then() and catch() are typed accordingly.",tip:"Promise<void> resolves with nothing.",m:"Promise<T> = a future value of type T.",c:`function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+{g:"07 · Async & practical",t:"Promises",e:"A Promise represents a value that will arrive later. Promise<T> tells TypeScript what type the promise resolves to, and then() and catch() are typed accordingly.",tip:"Promise<void> resolves with nothing.",m:"Promise<T> = a future value of type T.",c:`function delay(ms: number): Promise<void> {               // returns a Promise that resolves after ms milliseconds
+  return new Promise((resolve) => setTimeout(resolve, ms));  // wrap setTimeout inside a Promise
 }
-function fetchScore(name: string): Promise<number> {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => (name ? resolve(name.length * 10) : reject(new Error("no name"))), 50);
+function fetchScore(name: string): Promise<number> {      // resolves with a score, or rejects when no name is given
+  return new Promise((resolve, reject) => {               // the executor receives resolve and reject callbacks
+    setTimeout(() => (name ? resolve(name.length * 10) : reject(new Error("no name"))), 50);  // after 50 ms: resolve with a score, or reject with an Error
   });
 }
 
-fetchScore("Maya")
-  .then((s) => console.log("score:", s))
-  .catch((e: Error) => console.log("error:", e.message))
-  .finally(() => console.log("done"));`},
-{g:"07 · Async & practical",t:"async / await",e:"async functions always return a Promise; await pauses until a promise settles. The code reads top to bottom like synchronous code while remaining non-blocking.",tip:"Use Promise.all to run independent tasks in parallel.",m:"async returns Promise<T>; await unwraps it.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+fetchScore("Maya")                                        // start the asynchronous call
+  .then((s) => console.log("score:", s))                  // runs when the promise resolves
+  .catch((e: Error) => console.log("error:", e.message))  // runs when the promise rejects
+  .finally(() => console.log("done"));                    // runs either way, last`},
+{g:"07 · Async & practical",t:"async / await",e:"async functions always return a Promise; await pauses until a promise settles. The code reads top to bottom like synchronous code while remaining non-blocking.",tip:"Use Promise.all to run independent tasks in parallel.",m:"async returns Promise<T>; await unwraps it.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));  // helper: a Promise that resolves after ms milliseconds
 
-async function getUser(id: number): Promise<{ id: number; name: string }> {
-  await sleep(30);
-  return { id, name: "User" + id };
+async function getUser(id: number): Promise<{ id: number; name: string }> {  // an async function always returns a Promise
+  await sleep(30);                                        // pause here for 30 ms without blocking other code
+  return { id, name: "User" + id };                       // the returned value becomes the Promise result
 }
 
-async function main() {
-  const one = await getUser(1);
-  console.log("sequential:", one);
+async function main() {                                   // another async function that uses await
+  const one = await getUser(1);                           // wait for one result before continuing
+  console.log("sequential:", one);                        // print the single user
 
-  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);
-  console.log("parallel:", a.name, b.name, c.name);
+  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);  // run three calls at the same time and wait for all of them
+  console.log("parallel:", a.name, b.name, c.name);       // print the three names
 }
 await main();   // top-level await is supported here`},
-{g:"07 · Async & practical",t:"Error handling",e:"In a catch block the error is of type unknown (in strict mode), so you narrow it before use. Custom error classes make failures easy to identify.",tip:"Never assume a caught value is an Error — anything can be thrown.",m:"Narrow unknown errors with instanceof.",c:`class ValidationError extends Error {
-  constructor(public field: string, message: string) {
-    super(message);
-    this.name = "ValidationError";
+{g:"07 · Async & practical",t:"Error handling",e:"In a catch block the error is of type unknown (in strict mode), so you narrow it before use. Custom error classes make failures easy to identify.",tip:"Never assume a caught value is an Error — anything can be thrown.",m:"Narrow unknown errors with instanceof.",c:`class ValidationError extends Error {                     // a custom error type for bad input
+  constructor(public field: string, message: string) {    // 'public field' creates and fills the field automatically
+    super(message);                                       // call the Error constructor with the message
+    this.name = "ValidationError";                        // set a readable error name
   }
 }
 
-function validateAge(age: number): number {
-  if (age < 0) throw new ValidationError("age", "must be positive");
-  return age;
+function validateAge(age: number): number {               // returns the age or throws if it is negative
+  if (age < 0) throw new ValidationError("age", "must be positive");  // throw a ValidationError for invalid input
+  return age;                                             // valid input is returned unchanged
 }
 
-for (const input of [25, -5]) {
-  try {
-    console.log("valid:", validateAge(input));
-  } catch (err) {
-    if (err instanceof ValidationError) console.log(err.name + " on " + err.field + ": " + err.message);
-    else throw err;
-  } finally {
-    console.log("checked", input);
+for (const input of [25, -5]) {                           // check two ages: one good, one bad
+  try {                                                   // code that might throw goes in try
+    console.log("valid:", validateAge(input));            // prints only when no error was thrown
+  } catch (err) {                                         // runs when something in try throws
+    if (err instanceof ValidationError) console.log(err.name + " on " + err.field + ": " + err.message);  // narrow the caught error to our own type
+    else throw err;                                       // any other kind of error is thrown again
+  } finally {                                             // always runs, whether there was an error or not
+    console.log("checked", input);                        // prints once for every input
   }
 }`},
-{g:"07 · Async & practical",t:"Map and Set",e:"Map holds key-value pairs where keys can be any type; Set holds unique values. Both are generic and keep insertion order.",tip:"Prefer Map over plain objects for dictionaries with arbitrary keys.",m:"Map<K,V> and Set<T> are typed collections.",c:`const ages = new Map<string, number>();
-ages.set("Maya", 16).set("Arun", 18);
-console.log(ages.get("Maya"), ages.has("Lee"), ages.size);
-for (const [name, age] of ages) console.log(name, age);
+{g:"07 · Async & practical",t:"Map and Set",e:"Map holds key-value pairs where keys can be any type; Set holds unique values. Both are generic and keep insertion order.",tip:"Prefer Map over plain objects for dictionaries with arbitrary keys.",m:"Map<K,V> and Set<T> are typed collections.",c:`const ages = new Map<string, number>();                   // a Map from name (string) to age (number)
+ages.set("Maya", 16).set("Arun", 18);                     // set() returns the Map, so calls can be chained
+console.log(ages.get("Maya"), ages.has("Lee"), ages.size);  // read a value, test for a key, count the entries
+for (const [name, age] of ages) console.log(name, age);   // loop over the [key, value] pairs
 
-const unique = new Set<number>([1, 2, 2, 3, 3, 3]);
-unique.add(4);
-console.log([...unique], unique.size);
+const unique = new Set<number>([1, 2, 2, 3, 3, 3]);       // a Set keeps only unique values
+unique.add(4);                                            // add one more value
+console.log([...unique], unique.size);                    // spread the Set into an array; size counts unique items
 
-const a = new Set([1, 2, 3]), b = new Set([2, 3, 4]);
-console.log("intersection:", [...a].filter((x) => b.has(x)));`},
-{g:"07 · Async & practical",t:"Typed array methods",e:"map, filter, reduce, find, some, every and sort are fully generic, so the result types follow your callbacks. This is where TypeScript's inference really shines.",tip:"Use a type predicate in filter to narrow out undefined values.",m:"Chains of array methods keep their types.",c:`interface Order { id: number; total: number; paid: boolean }
-const orders: Order[] = [
-  { id: 1, total: 30, paid: true },
-  { id: 2, total: 55, paid: false },
-  { id: 3, total: 20, paid: true },
+const a = new Set([1, 2, 3]), b = new Set([2, 3, 4]);     // two sets of numbers
+console.log("intersection:", [...a].filter((x) => b.has(x)));  // keep the values that appear in both sets`},
+{g:"07 · Async & practical",t:"Typed array methods",e:"map, filter, reduce, find, some, every and sort are fully generic, so the result types follow your callbacks. This is where TypeScript's inference really shines.",tip:"Use a type predicate in filter to narrow out undefined values.",m:"Chains of array methods keep their types.",c:`interface Order { id: number; total: number; paid: boolean }  // the shape of one order
+const orders: Order[] = [                                 // an array of Order objects
+  { id: 1, total: 30, paid: true },                       // a paid order
+  { id: 2, total: 55, paid: false },                      // an unpaid order
+  { id: 3, total: 20, paid: true },                       // another paid order
 ];
 
 const totals = orders.map((o) => o.total);                  // number[]
 const paid = orders.filter((o) => o.paid);                  // Order[]
 const revenue = paid.reduce((sum, o) => sum + o.total, 0);  // number
 const big = orders.find((o) => o.total > 50);               // Order | undefined
-console.log(totals, revenue, big?.id);
+console.log(totals, revenue, big?.id);                    // print the totals, the revenue and the id of the big order (if any)
 
-const maybe: (string | undefined)[] = ["a", undefined, "b"];
-const defined = maybe.filter((x): x is string => x !== undefined);
-console.log(defined);`},
-{g:"07 · Async & practical",t:"Destructuring, spread & optional chaining",e:"Modern syntax keeps code short: destructuring pulls values out of objects and arrays, spread copies and merges, ?. safely navigates possibly-missing properties and ?? supplies defaults.",tip:"Spread makes a shallow copy; nested objects are still shared.",m:"Destructure, spread, ?. and ?? — all fully typed.",c:`interface Profile { name: string; address?: { city: string; zip?: string } }
-const p: Profile = { name: "Maya", address: { city: "Paris" } };
+const maybe: (string | undefined)[] = ["a", undefined, "b"];  // an array that may contain undefined values
+const defined = maybe.filter((x): x is string => x !== undefined);  // type guard: keep only the strings
+console.log(defined);                                     // prints the strings only, typed as string[]`},
+{g:"07 · Async & practical",t:"Destructuring, spread & optional chaining",e:"Modern syntax keeps code short: destructuring pulls values out of objects and arrays, spread copies and merges, ?. safely navigates possibly-missing properties and ?? supplies defaults.",tip:"Spread makes a shallow copy; nested objects are still shared.",m:"Destructure, spread, ?. and ?? — all fully typed.",c:`interface Profile { name: string; address?: { city: string; zip?: string } }  // address and zip are optional properties
+const p: Profile = { name: "Maya", address: { city: "Paris" } };  // no zip is given
 
-const { name, address: { city } = { city: "?" } } = p;
-console.log(name, city);
+const { name, address: { city } = { city: "?" } } = p;    // destructure name and city, with a default when address is missing
+console.log(name, city);                                  // print the two extracted values
 
-const updated = { ...p, name: "Maya L." };
-console.log(updated.name, p.name);
+const updated = { ...p, name: "Maya L." };                // copy p and override the name
+console.log(updated.name, p.name);                        // the copy changed, the original did not
 
-console.log(p.address?.zip ?? "no zip");
-const q: Profile = { name: "Arun" };
-console.log(q.address?.city ?? "unknown city");`},
-{g:"07 · Async & practical",t:"Runtime validation with type guards",e:"Types disappear at runtime, so data from APIs, files or users must be validated. Write a small parser that turns unknown data into a typed value or a clear error.",tip:"Libraries like Zod automate exactly this pattern.",m:"Types are compile-time only — validate untrusted input.",c:`interface Todo { id: number; title: string; done: boolean }
+console.log(p.address?.zip ?? "no zip");                  // optional chaining plus a default: prints "no zip"
+const q: Profile = { name: "Arun" };                      // a profile without an address
+console.log(q.address?.city ?? "unknown city");           // address is undefined, so the default text is used`},
+{g:"07 · Async & practical",t:"Runtime validation with type guards",e:"Types disappear at runtime, so data from APIs, files or users must be validated. Write a small parser that turns unknown data into a typed value or a clear error.",tip:"Libraries like Zod automate exactly this pattern.",m:"Types are compile-time only — validate untrusted input.",c:`interface Todo { id: number; title: string; done: boolean }  // the shape of a valid todo
 
-type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };  // result type: either a good value or an error message
 
-function parseTodo(input: unknown): Parsed<Todo> {
-  if (typeof input !== "object" || input === null) return { ok: false, error: "not an object" };
-  const o = input as Record<string, unknown>;
-  if (typeof o.id !== "number") return { ok: false, error: "id must be a number" };
-  if (typeof o.title !== "string") return { ok: false, error: "title must be a string" };
-  if (typeof o.done !== "boolean") return { ok: false, error: "done must be a boolean" };
-  return { ok: true, value: { id: o.id, title: o.title, done: o.done } };
+function parseTodo(input: unknown): Parsed<Todo> {        // checks unknown data and returns a typed result
+  if (typeof input !== "object" || input === null) return { ok: false, error: "not an object" };  // reject anything that is not an object
+  const o = input as Record<string, unknown>;             // treat the object as a record of unknown values
+  if (typeof o.id !== "number") return { ok: false, error: "id must be a number" };  // id must be a number
+  if (typeof o.title !== "string") return { ok: false, error: "title must be a string" };  // title must be a string
+  if (typeof o.done !== "boolean") return { ok: false, error: "done must be a boolean" };  // done must be a boolean
+  return { ok: true, value: { id: o.id, title: o.title, done: o.done } };  // all checks passed: build a typed Todo
 }
 
-const samples: unknown[] = [JSON.parse('{"id":1,"title":"Learn TS","done":false}'), { id: "x" }, 42];
-for (const s of samples) {
-  const r = parseTodo(s);
-  console.log(r.ok ? "OK: " + r.value.title : "ERROR: " + r.error);
+const samples: unknown[] = [JSON.parse('{"id":1,"title":"Learn TS","done":false}'), { id: "x" }, 42];  // one valid JSON todo, one wrong object, one number
+for (const s of samples) {                                // check every sample
+  const r = parseTodo(s);                                 // validate the sample
+  console.log(r.ok ? "OK: " + r.value.title : "ERROR: " + r.error);  // print the title on success, otherwise the error message
 }`},
-{g:"07 · Async & practical",t:"Mini project: typed event emitter",e:"Combine generics, mapped types and keyof to build an event emitter where each event name has its own payload type. Listening for or emitting the wrong event or payload is a compile error.",tip:"This is the pattern behind many typed libraries.",m:"Generics + keyof = APIs that are impossible to misuse.",c:`type Handler<T> = (payload: T) => void;
+{g:"07 · Async & practical",t:"Mini project: typed event emitter",e:"Combine generics, mapped types and keyof to build an event emitter where each event name has its own payload type. Listening for or emitting the wrong event or payload is a compile error.",tip:"This is the pattern behind many typed libraries.",m:"Generics + keyof = APIs that are impossible to misuse.",c:`type Handler<T> = (payload: T) => void;                   // a handler is a function that receives a payload
 
-class Emitter<Events extends object> {
-  private handlers: { [K in keyof Events]?: Handler<Events[K]>[] } = {};
+class Emitter<Events extends object> {                    // an emitter whose event names and payload types come from Events
+  private handlers: { [K in keyof Events]?: Handler<Events[K]>[] } = {};  // for each event name, a list of handlers (none registered yet)
 
-  on<K extends keyof Events>(event: K, fn: Handler<Events[K]>): void {
-    (this.handlers[event] ??= []).push(fn);
+  on<K extends keyof Events>(event: K, fn: Handler<Events[K]>): void {  // register a handler for one event
+    (this.handlers[event] ??= []).push(fn);               // create the list if needed, then add the handler
   }
-  emit<K extends keyof Events>(event: K, payload: Events[K]): void {
-    this.handlers[event]?.forEach((fn) => fn(payload));
-  }
-}
-
-interface AppEvents {
-  login: { user: string };
-  logout: undefined;
-  error: Error;
-}
-
-const bus = new Emitter<AppEvents>();
-bus.on("login", (p) => console.log("welcome", p.user.toUpperCase()));
-bus.on("error", (e) => console.log("failed:", e.message));
-bus.emit("login", { user: "maya" });
-bus.emit("error", new Error("network down"));`},
-{g:"07 · Async & practical",t:"Mini project: typed todo store",e:"A small state container: an immutable list, actions modelled as a discriminated union, and a reducer function. This is the same structure used by Redux-style libraries.",tip:"Add a new action type and let the compiler show you where to handle it.",m:"Discriminated unions + pure functions = predictable state.",c:`interface Todo { id: number; title: string; done: boolean }
-
-type Action =
-  | { type: "add"; title: string }
-  | { type: "toggle"; id: number }
-  | { type: "remove"; id: number };
-
-function reducer(state: readonly Todo[], action: Action): readonly Todo[] {
-  switch (action.type) {
-    case "add":
-      return [...state, { id: state.length + 1, title: action.title, done: false }];
-    case "toggle":
-      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));
-    case "remove":
-      return state.filter((t) => t.id !== action.id);
+  emit<K extends keyof Events>(event: K, payload: Events[K]): void {  // trigger an event with a payload of the matching type
+    this.handlers[event]?.forEach((fn) => fn(payload));   // call every handler registered for that event
   }
 }
 
-let state: readonly Todo[] = [];
-const actions: Action[] = [
-  { type: "add", title: "Learn generics" },
-  { type: "add", title: "Build a project" },
-  { type: "toggle", id: 1 },
-  { type: "remove", id: 2 },
+interface AppEvents {                                     // map each event name to its payload type
+  login: { user: string };                                // login carries the user name
+  logout: undefined;                                      // logout carries no payload
+  error: Error;                                           // error carries an Error object
+}
+
+const bus = new Emitter<AppEvents>();                     // create an emitter that knows AppEvents
+bus.on("login", (p) => console.log("welcome", p.user.toUpperCase()));  // p is typed as { user: string }
+bus.on("error", (e) => console.log("failed:", e.message));  // e is typed as Error
+bus.emit("login", { user: "maya" });                      // fires the login handler
+bus.emit("error", new Error("network down"));             // fires the error handler`},
+{g:"07 · Async & practical",t:"Mini project: typed todo store",e:"A small state container: an immutable list, actions modelled as a discriminated union, and a reducer function. This is the same structure used by Redux-style libraries.",tip:"Add a new action type and let the compiler show you where to handle it.",m:"Discriminated unions + pure functions = predictable state.",c:`interface Todo { id: number; title: string; done: boolean }  // the shape of one todo
+
+type Action =                                             // every action the store understands
+  | { type: "add"; title: string }                        // add a todo with this title
+  | { type: "toggle"; id: number }                        // toggle the todo with this id
+  | { type: "remove"; id: number };                       // remove the todo with this id
+
+function reducer(state: readonly Todo[], action: Action): readonly Todo[] {  // a pure function: old state + action = new state
+  switch (action.type) {                                  // choose the branch from the action type
+    case "add":                                           // add: append a new todo
+      return [...state, { id: state.length + 1, title: action.title, done: false }];  // new array, so the old state is not changed
+    case "toggle":                                        // toggle: flip done for the matching todo
+      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));  // copy the matching todo with done reversed
+    case "remove":                                        // remove: drop the matching todo
+      return state.filter((t) => t.id !== action.id);     // keep every todo except the removed one
+  }
+}
+
+let state: readonly Todo[] = [];                          // start with an empty list
+const actions: Action[] = [                               // a list of actions to apply in order
+  { type: "add", title: "Learn generics" },               // add the first todo
+  { type: "add", title: "Build a project" },              // add the second todo
+  { type: "toggle", id: 1 },                              // mark todo 1 as done
+  { type: "remove", id: 2 },                              // remove todo 2
 ];
-for (const a of actions) state = reducer(state, a);
-console.log(state);`},
-{g:"07 · Async & practical",t:"tsconfig.json essentials",e:"tsconfig.json tells the compiler how strictly to check and what JavaScript to emit. Always enable strict. This lesson prints a sensible starting config you can copy into a real project (run tsc --init to generate one).",tip:"In a real project: npm i -D typescript, then npx tsc --init and npx tsc to compile.",m:"strict: true is the most important setting.",c:`const tsconfig = {
-  compilerOptions: {
+for (const a of actions) state = reducer(state, a);       // apply each action to the state
+console.log(state);                                       // print the final list`},
+{g:"07 · Async & practical",t:"tsconfig.json essentials",e:"tsconfig.json tells the compiler how strictly to check and what JavaScript to emit. Always enable strict. This lesson prints a sensible starting config you can copy into a real project (run tsc --init to generate one).",tip:"In a real project: npm i -D typescript, then npx tsc --init and npx tsc to compile.",m:"strict: true is the most important setting.",c:`const tsconfig = {                               // a tsconfig.json written as a plain object
+  compilerOptions: {                             // the compiler options
     target: "ES2020",           // JavaScript version to emit
     module: "ESNext",           // module system
-    moduleResolution: "Bundler",
+    moduleResolution: "Bundler",                 // how imports are looked up
     strict: true,               // all strict checks (recommended)
-    noUncheckedIndexedAccess: true,
-    noImplicitOverride: true,
-    esModuleInterop: true,
-    skipLibCheck: true,
-    outDir: "dist",
-    rootDir: "src",
+    noUncheckedIndexedAccess: true,              // array[index] may be undefined, so check it
+    noImplicitOverride: true,                    // require the override keyword when overriding
+    esModuleInterop: true,                       // smoother imports of CommonJS packages
+    skipLibCheck: true,                          // skip type checks inside .d.ts files
+    outDir: "dist",                              // folder for the compiled JavaScript
+    rootDir: "src",                              // folder that holds the source files
   },
-  include: ["src"],
+  include: ["src"],                              // which files to compile
 };
-console.log(JSON.stringify(tsconfig, null, 2));`},
+console.log(JSON.stringify(tsconfig, null, 2));  // print it as formatted JSON`},
 /* 08 PROJECTS */
-{g:"08 · Projects",t:"P1. Todo list manager",e:"A small todo manager that combines classes, union types, interfaces and array methods. It tracks priorities, completion and a summary.",tip:"🏷️ Level: Beginner · 🧩 Concepts: class, union literals, find/filter/map",m:"Small classes with typed methods are the building block of real apps.",c:`type Priority = "low" | "medium" | "high";
-interface Todo { id: number; title: string; priority: Priority; done: boolean }
+{g:"08 · Projects",t:"P1. Todo list manager",e:"A small todo manager that combines classes, union types, interfaces and array methods. It tracks priorities, completion and a summary.",tip:"🏷️ Level: Beginner · 🧩 Concepts: class, union literals, find/filter/map",m:"Small classes with typed methods are the building block of real apps.",c:`type Priority = "low" | "medium" | "high";                // only these three priority values are allowed
+interface Todo { id: number; title: string; priority: Priority; done: boolean }  // the shape of one todo
 
-class TodoList {
-  private todos: Todo[] = [];
-  private nextId = 1;
+class TodoList {                                          // a class that manages a list of todos
+  private todos: Todo[] = [];                             // private: only the class can touch the list
+  private nextId = 1;                                     // counter used to give each todo a unique id
 
-  add(title: string, priority: Priority = "medium"): Todo {
-    const todo: Todo = { id: this.nextId++, title, priority, done: false };
-    this.todos.push(todo);
-    return todo;
+  add(title: string, priority: Priority = "medium"): Todo {  // add a todo; priority defaults to "medium"
+    const todo: Todo = { id: this.nextId++, title, priority, done: false };  // build the todo and increase the id counter
+    this.todos.push(todo);                                // store it in the list
+    return todo;                                          // return the new todo to the caller
   }
-  complete(id: number): boolean {
-    const t = this.todos.find((x) => x.id === id);
-    if (!t) return false;
-    t.done = true;
-    return true;
+  complete(id: number): boolean {                         // mark a todo as done; true if it was found
+    const t = this.todos.find((x) => x.id === id);        // look for the todo with this id
+    if (!t) return false;                                 // not found: report failure
+    t.done = true;                                        // found: mark it done
+    return true;                                          // report success
   }
-  byPriority(p: Priority): Todo[] { return this.todos.filter((t) => t.priority === p); }
-  list(): string[] {
-    return this.todos.map((t) => (t.done ? "[x] " : "[ ] ") + t.title + " (" + t.priority + ")");
+  byPriority(p: Priority): Todo[] { return this.todos.filter((t) => t.priority === p); }  // return the todos that have the given priority
+  list(): string[] {                                      // format every todo as a line of text
+    return this.todos.map((t) => (t.done ? "[x] " : "[ ] ") + t.title + " (" + t.priority + ")");  // [x] for done, [ ] for open, then title and priority
   }
-  summary(): string {
-    return this.todos.filter((t) => t.done).length + "/" + this.todos.length + " done";
-  }
-}
-
-const list = new TodoList();
-list.add("Learn types", "high");
-list.add("Build a project");
-list.add("Take the quiz", "low");
-list.complete(1);
-console.log(list.list());
-console.log(list.byPriority("high").map((t) => t.title));
-console.log(list.summary(), "| missing id:", list.complete(99));`},
-{g:"08 · Projects",t:"P2. Bank account with custom errors",e:"Model a bank account with validation, a transaction history and custom error classes. Shows encapsulation, discriminated unions and safe error handling.",tip:"🏷️ Level: Beginner · 🧩 Concepts: private fields, custom Error, union types",m:"Custom errors make failures explicit and easy to handle.",c:`class InsufficientFundsError extends Error {
-  constructor(public needed: number, public available: number) {
-    super("Need " + needed + " but only " + available + " available");
-    this.name = "InsufficientFundsError";
+  summary(): string {                                     // a short progress summary
+    return this.todos.filter((t) => t.done).length + "/" + this.todos.length + " done";  // number of done todos / total todos
   }
 }
 
-type Transaction =
-  | { type: "deposit"; amount: number }
-  | { type: "withdraw"; amount: number };
-
-class Account {
-  private balance = 0;
-  private history: Transaction[] = [];
-  constructor(public readonly owner: string) {}
-
-  deposit(amount: number): void {
-    if (amount <= 0) throw new RangeError("Deposit must be positive");
-    this.balance += amount;
-    this.history.push({ type: "deposit", amount });
-  }
-  withdraw(amount: number): void {
-    if (amount > this.balance) throw new InsufficientFundsError(amount, this.balance);
-    this.balance -= amount;
-    this.history.push({ type: "withdraw", amount });
-  }
-  get total(): number { return this.balance; }
-  statement(): string[] {
-    return this.history.map((t) => (t.type === "deposit" ? "+" : "-") + t.amount);
+const list = new TodoList();                              // create a new list
+list.add("Learn types", "high");                          // add a high-priority todo
+list.add("Build a project");                              // add a todo with the default priority
+list.add("Take the quiz", "low");                         // add a low-priority todo
+list.complete(1);                                         // complete todo number 1
+console.log(list.list());                                 // print the formatted list
+console.log(list.byPriority("high").map((t) => t.title));  // print the titles of the high-priority todos
+console.log(list.summary(), "| missing id:", list.complete(99));  // print the summary and the result of completing a missing id`},
+{g:"08 · Projects",t:"P2. Bank account with custom errors",e:"Model a bank account with validation, a transaction history and custom error classes. Shows encapsulation, discriminated unions and safe error handling.",tip:"🏷️ Level: Beginner · 🧩 Concepts: private fields, custom Error, union types",m:"Custom errors make failures explicit and easy to handle.",c:`class InsufficientFundsError extends Error {              // a custom error for withdrawals that are too large
+  constructor(public needed: number, public available: number) {  // public parameters become properties automatically
+    super("Need " + needed + " but only " + available + " available");  // build a clear error message
+    this.name = "InsufficientFundsError";                 // set a readable error name
   }
 }
 
-const acc = new Account("Maya");
-acc.deposit(100);
-acc.withdraw(30);
-try {
-  acc.withdraw(500);
-} catch (e) {
-  if (e instanceof InsufficientFundsError) console.log(e.name + ": " + e.message);
-}
-console.log(acc.owner, acc.total, acc.statement());`},
-{g:"08 · Projects",t:"P3. Generic inventory",e:"A reusable inventory that works for any item with a sku, quantity and price. Uses generics with constraints, Map for fast lookup and reduce for totals.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: generic class, constraint, Map, reduce",m:"Generics + constraints give reusable code that stays type-safe.",c:`interface Item { sku: string; qty: number; price: number }
+type Transaction =                                        // every kind of transaction that can be recorded
+  | { type: "deposit"; amount: number }                   // a deposit with an amount
+  | { type: "withdraw"; amount: number };                 // a withdrawal with an amount
 
-class Inventory<T extends Item> {
-  private items = new Map<string, T>();
+class Account {                                           // a bank account class
+  private balance = 0;                                    // private: the balance cannot be changed from outside
+  private history: Transaction[] = [];                    // a log of all transactions
+  constructor(public readonly owner: string) {}           // readonly owner is set once in the constructor
 
-  add(item: T): void {
-    const existing = this.items.get(item.sku);
-    if (existing) existing.qty += item.qty;
-    else this.items.set(item.sku, { ...item });
+  deposit(amount: number): void {                         // add money to the account
+    if (amount <= 0) throw new RangeError("Deposit must be positive");  // reject zero or negative amounts
+    this.balance += amount;                               // increase the balance
+    this.history.push({ type: "deposit", amount });       // record the deposit
   }
-  remove(sku: string, qty: number): boolean {
-    const item = this.items.get(sku);
-    if (!item || item.qty < qty) return false;
-    item.qty -= qty;
-    return true;
+  withdraw(amount: number): void {                        // take money out of the account
+    if (amount > this.balance) throw new InsufficientFundsError(amount, this.balance);  // reject withdrawals larger than the balance
+    this.balance -= amount;                               // decrease the balance
+    this.history.push({ type: "withdraw", amount });      // record the withdrawal
   }
-  totalValue(): number {
-    return [...this.items.values()].reduce((sum, i) => sum + i.qty * i.price, 0);
-  }
-  lowStock(threshold: number): T[] {
-    return [...this.items.values()].filter((i) => i.qty <= threshold);
+  get total(): number { return this.balance; }            // read-only property for the current balance
+  statement(): string[] {                                 // describe every transaction as text
+    return this.history.map((t) => (t.type === "deposit" ? "+" : "-") + t.amount);  // + for a deposit, - for a withdrawal, then the amount
   }
 }
 
-interface Laptop extends Item { brand: string }
-const inv = new Inventory<Laptop>();
-inv.add({ sku: "L1", qty: 5, price: 900, brand: "Acme" });
-inv.add({ sku: "L2", qty: 2, price: 1500, brand: "Zeta" });
-inv.add({ sku: "L1", qty: 3, price: 900, brand: "Acme" });
-console.log("sold 4 of L2:", inv.remove("L2", 4), "| sold 1 of L2:", inv.remove("L2", 1));
-console.log("value:", inv.totalValue());
-console.log("low stock:", inv.lowStock(2).map((i) => i.brand));`},
-{g:"08 · Projects",t:"P4. Text analyzer",e:"Analyze a block of text: word count, most frequent words, longest word and estimated reading time. A practical use of Map, regular expressions and sorting.",tip:"🏷️ Level: Beginner · 🧩 Concepts: regex, Map, sort, return types",m:"Break a task into small typed functions and compose them.",c:`interface Report {
-  words: number;
-  unique: number;
-  longest: string;
-  top: [string, number][];
-  readingSeconds: number;
+const acc = new Account("Maya");                          // open an account for Maya
+acc.deposit(100);                                         // put in 100
+acc.withdraw(30);                                         // take out 30, leaving 70
+try {                                                     // try an impossible withdrawal
+  acc.withdraw(500);                                      // 500 is more than the balance, so this throws
+} catch (e) {                                             // catch the error
+  if (e instanceof InsufficientFundsError) console.log(e.name + ": " + e.message);  // use the custom error type to read its name and message
+}
+console.log(acc.owner, acc.total, acc.statement());       // print the owner, the balance and the statement`},
+{g:"08 · Projects",t:"P3. Generic inventory",e:"A reusable inventory that works for any item with a sku, quantity and price. Uses generics with constraints, Map for fast lookup and reduce for totals.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: generic class, constraint, Map, reduce",m:"Generics + constraints give reusable code that stays type-safe.",c:`interface Item { sku: string; qty: number; price: number }  // every inventory item has a sku, a quantity and a price
+
+class Inventory<T extends Item> {                         // a generic inventory: T can be Item or any subtype of Item
+  private items = new Map<string, T>();                   // private Map from sku to item
+
+  add(item: T): void {                                    // add stock for an item
+    const existing = this.items.get(item.sku);            // look for an item with the same sku
+    if (existing) existing.qty += item.qty;               // already stocked: increase the quantity
+    else this.items.set(item.sku, { ...item });           // new sku: store a copy of the item
+  }
+  remove(sku: string, qty: number): boolean {             // take stock out; true if enough was available
+    const item = this.items.get(sku);                     // look up the item
+    if (!item || item.qty < qty) return false;            // unknown sku or not enough stock: fail
+    item.qty -= qty;                                      // reduce the quantity
+    return true;                                          // report success
+  }
+  totalValue(): number {                                  // total money value of everything in stock
+    return [...this.items.values()].reduce((sum, i) => sum + i.qty * i.price, 0);  // add up quantity x price for every item
+  }
+  lowStock(threshold: number): T[] {                      // items with this many units or fewer
+    return [...this.items.values()].filter((i) => i.qty <= threshold);  // keep only the items at or below the threshold
+  }
 }
 
-function analyze(text: string, topN = 3): Report {
-  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
-  const freq = new Map<string, number>();
-  for (const w of words) freq.set(w, (freq.get(w) ?? 0) + 1);
-
-  const top = [...freq.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, topN);
-  const longest = words.reduce((a, b) => (b.length > a.length ? b : a), "");
-  return { words: words.length, unique: freq.size, longest, top, readingSeconds: Math.round((words.length / 200) * 60) };
+interface Laptop extends Item { brand: string }           // a more specific item type with a brand
+const inv = new Inventory<Laptop>();                      // an inventory that only accepts Laptop objects
+inv.add({ sku: "L1", qty: 5, price: 900, brand: "Acme" });  // add 5 Acme laptops
+inv.add({ sku: "L2", qty: 2, price: 1500, brand: "Zeta" });  // add 2 Zeta laptops
+inv.add({ sku: "L1", qty: 3, price: 900, brand: "Acme" });  // add 3 more Acme laptops (quantity becomes 8)
+console.log("sold 4 of L2:", inv.remove("L2", 4), "| sold 1 of L2:", inv.remove("L2", 1));  // selling 4 of L2 fails (only 2 left), selling 1 works
+console.log("value:", inv.totalValue());                  // print the total value of the stock
+console.log("low stock:", inv.lowStock(2).map((i) => i.brand));  // print the brands that are low on stock`},
+{g:"08 · Projects",t:"P4. Text analyzer",e:"Analyze a block of text: word count, most frequent words, longest word and estimated reading time. A practical use of Map, regular expressions and sorting.",tip:"🏷️ Level: Beginner · 🧩 Concepts: regex, Map, sort, return types",m:"Break a task into small typed functions and compose them.",c:`interface Report {                                        // the shape of the analysis result
+  words: number;                                          // total number of words
+  unique: number;                                         // number of different words
+  longest: string;                                        // the longest word
+  top: [string, number][];                                // most common words as [word, count] pairs
+  readingSeconds: number;                                 // estimated reading time in seconds
 }
 
-const sample = "TypeScript adds types to JavaScript. Types catch bugs early, and types make code easier to read.";
-console.log(analyze(sample));`},
-{g:"08 · Projects",t:"P5. Order state machine",e:"Model an order lifecycle where only legal transitions are allowed. The state names and the transition table are fully typed, so an illegal move is caught.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: Record, union literals, type-safe transitions",m:"Typed state machines make invalid states unrepresentable.",c:`type OrderState = "created" | "paid" | "shipped" | "delivered" | "cancelled";
+function analyze(text: string, topN = 3): Report {        // analyze text and return the top N words
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];  // lower-case the text and find all the words
+  const freq = new Map<string, number>();                 // count how often each word appears
+  for (const w of words) freq.set(w, (freq.get(w) ?? 0) + 1);  // add 1 to the count of every word
 
-const transitions: Record<OrderState, OrderState[]> = {
-  created: ["paid", "cancelled"],
-  paid: ["shipped", "cancelled"],
-  shipped: ["delivered"],
-  delivered: [],
-  cancelled: [],
+  const top = [...freq.entries()]                         // turn the counts into an array
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))  // sort by count, highest first, then alphabetically
+    .slice(0, topN);                                      // keep only the first topN entries
+  const longest = words.reduce((a, b) => (b.length > a.length ? b : a), "");  // find the longest word
+  return { words: words.length, unique: freq.size, longest, top, readingSeconds: Math.round((words.length / 200) * 60) };  // build the report (reading speed: 200 words per minute)
+}
+
+const sample = "TypeScript adds types to JavaScript. Types catch bugs early, and types make code easier to read.";  // a sample sentence
+console.log(analyze(sample));                             // print the report`},
+{g:"08 · Projects",t:"P5. Order state machine",e:"Model an order lifecycle where only legal transitions are allowed. The state names and the transition table are fully typed, so an illegal move is caught.",tip:"🏷️ Level: Intermediate · 🧩 Concepts: Record, union literals, type-safe transitions",m:"Typed state machines make invalid states unrepresentable.",c:`type OrderState = "created" | "paid" | "shipped" | "delivered" | "cancelled";  // every state an order can be in
+
+const transitions: Record<OrderState, OrderState[]> = {   // which states an order may move to from each state
+  created: ["paid", "cancelled"],                         // a new order can be paid or cancelled
+  paid: ["shipped", "cancelled"],                         // a paid order can be shipped or cancelled
+  shipped: ["delivered"],                                 // a shipped order can only be delivered
+  delivered: [],                                          // delivered is a final state
+  cancelled: [],                                          // cancelled is a final state
 };
 
-class Order {
-  private state: OrderState = "created";
-  private log: string[] = ["created"];
+class Order {                                             // an order that follows the state rules
+  private state: OrderState = "created";                  // private: the state can only change through move()
+  private log: string[] = ["created"];                    // keeps the history of states
 
-  move(next: OrderState): this {
-    if (!transitions[this.state].includes(next)) {
-      throw new Error("Illegal transition: " + this.state + " -> " + next);
+  move(next: OrderState): this {                          // move to the next state; returns this so calls can be chained
+    if (!transitions[this.state].includes(next)) {        // check that the move is allowed
+      throw new Error("Illegal transition: " + this.state + " -> " + next);  // illegal move: throw an error
     }
-    this.state = next;
-    this.log.push(next);
-    return this;
+    this.state = next;                                    // legal move: change the state
+    this.log.push(next);                                  // record it in the history
+    return this;                                          // return the order itself (enables chaining)
   }
-  get current(): OrderState { return this.state; }
-  get history(): string { return this.log.join(" > "); }
+  get current(): OrderState { return this.state; }        // read-only view of the current state
+  get history(): string { return this.log.join(" > "); }  // the history as text, for example "created > paid"
 }
 
-const order = new Order();
-order.move("paid").move("shipped").move("delivered");
-console.log(order.current, "|", order.history);
+const order = new Order();                                // create a new order (state: created)
+order.move("paid").move("shipped").move("delivered");     // chain three legal moves
+console.log(order.current, "|", order.history);           // print the final state and the history
 
-try { new Order().move("shipped"); } catch (e) { console.log((e as Error).message); }`},
-{g:"08 · Projects",t:"P6. Async task runner with concurrency limit",e:"Run many async tasks but only a few at a time, collecting results in order. A realistic pattern for API calls and file processing, built with generics and Promise.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generics, async/await, Promise, workers pattern",m:"Control concurrency to avoid overloading servers.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+try { new Order().move("shipped"); } catch (e) { console.log((e as Error).message); }  // an illegal move throws; print the error message`},
+{g:"08 · Projects",t:"P6. Async task runner with concurrency limit",e:"Run many async tasks but only a few at a time, collecting results in order. A realistic pattern for API calls and file processing, built with generics and Promise.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generics, async/await, Promise, workers pattern",m:"Control concurrency to avoid overloading servers.",c:`const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));  // helper: a Promise that resolves after ms milliseconds
 
-async function runLimited<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {
-  const results: T[] = new Array(tasks.length);
-  let next = 0;
-  async function worker(id: number): Promise<void> {
-    while (next < tasks.length) {
-      const i = next++;
-      results[i] = await tasks[i]();
-      console.log("worker " + id + " finished task " + i);
+async function runLimited<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]> {  // run all tasks, but only \`limit\` of them at the same time
+  const results: T[] = new Array(tasks.length);           // an array to keep results in the original task order
+  let next = 0;                                           // index of the next task to start
+  async function worker(id: number): Promise<void> {      // a worker keeps taking tasks until none are left
+    while (next < tasks.length) {                         // repeat while there are tasks left
+      const i = next++;                                   // take the next task number
+      results[i] = await tasks[i]();                      // run the task and save its result in the right slot
+      console.log("worker " + id + " finished task " + i);  // show which worker finished which task
     }
   }
-  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, (_, i) => worker(i + 1)));
-  return results;
+  await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, (_, i) => worker(i + 1)));  // start the workers and wait until all are done
+  return results;                                         // return the results in order
 }
 
-const tasks = [40, 10, 30, 20, 10].map((ms, i) => async () => {
-  await sleep(ms);
-  return "result-" + i;
+const tasks = [40, 10, 30, 20, 10].map((ms, i) => async () => {  // five tasks that wait 40, 10, 30, 20 and 10 ms
+  await sleep(ms);                                        // simulate work by waiting
+  return "result-" + i;                                   // each task returns a result label
 });
 
-const out = await runLimited(tasks, 2);
-console.log(out);`},
-{g:"08 · Projects",t:"P7. Mini validation library",e:"Build a tiny Zod-like library: validators are type predicates, and a combinator infers the TypeScript type from the schema automatically — runtime validation and static types from one definition.",tip:"🏷️ Level: Advanced · 🧩 Concepts: type predicates, mapped types, infer",m:"One schema can give both runtime checks and compile-time types.",c:`type Validator<T> = (v: unknown) => v is T;
-type Infer<V> = V extends Validator<infer T> ? T : never;
+const out = await runLimited(tasks, 2);                   // run them with at most 2 at a time
+console.log(out);                                         // print the results in task order`},
+{g:"08 · Projects",t:"P7. Mini validation library",e:"Build a tiny Zod-like library: validators are type predicates, and a combinator infers the TypeScript type from the schema automatically — runtime validation and static types from one definition.",tip:"🏷️ Level: Advanced · 🧩 Concepts: type predicates, mapped types, infer",m:"One schema can give both runtime checks and compile-time types.",c:`type Validator<T> = (v: unknown) => v is T;               // a validator checks a value and narrows its type
+type Infer<V> = V extends Validator<infer T> ? T : never;  // get the type T that a validator checks for
 
-const str: Validator<string> = (v): v is string => typeof v === "string";
-const num: Validator<number> = (v): v is number => typeof v === "number";
-const bool: Validator<boolean> = (v): v is boolean => typeof v === "boolean";
+const str: Validator<string> = (v): v is string => typeof v === "string";  // validator for strings
+const num: Validator<number> = (v): v is number => typeof v === "number";  // validator for numbers
+const bool: Validator<boolean> = (v): v is boolean => typeof v === "boolean";  // validator for booleans
 
-function arrayOf<T>(item: Validator<T>): Validator<T[]> {
-  return (v): v is T[] => Array.isArray(v) && v.every(item);
+function arrayOf<T>(item: Validator<T>): Validator<T[]> {  // build a validator for arrays of T
+  return (v): v is T[] => Array.isArray(v) && v.every(item);  // must be an array and every item must pass
 }
-function obj<S extends Record<string, Validator<any>>>(shape: S): Validator<{ [K in keyof S]: Infer<S[K]> }> {
-  return (v): v is { [K in keyof S]: Infer<S[K]> } =>
-    typeof v === "object" && v !== null &&
-    Object.keys(shape).every((k) => shape[k]((v as Record<string, unknown>)[k]));
+function obj<S extends Record<string, Validator<any>>>(shape: S): Validator<{ [K in keyof S]: Infer<S[K]> }> {  // build a validator for objects from a shape
+  return (v): v is { [K in keyof S]: Infer<S[K]> } =>     // the validator narrows to an object type built from the shape
+    typeof v === "object" && v !== null &&                // must be a non-null object
+    Object.keys(shape).every((k) => shape[k]((v as Record<string, unknown>)[k]));  // every key in the shape must pass its own validator
 }
 
-const User = obj({ name: str, age: num, tags: arrayOf(str), admin: bool });
+const User = obj({ name: str, age: num, tags: arrayOf(str), admin: bool });  // describe a user with the validators above
 type User = Infer<typeof User>;     // { name: string; age: number; ... }
 
-const input: unknown = JSON.parse('{"name":"Maya","age":16,"tags":["ts"],"admin":false}');
-if (User(input)) {
-  const u: User = input;
-  console.log("valid:", u.name, u.age + 1, u.tags.length);
+const input: unknown = JSON.parse('{"name":"Maya","age":16,"tags":["ts"],"admin":false}');  // JSON from outside the program, type unknown
+if (User(input)) {                                        // check it at runtime
+  const u: User = input;                                  // inside the if, input is known to be a User
+  console.log("valid:", u.name, u.age + 1, u.tags.length);  // use the typed fields safely
 }
-console.log("bad input valid?", User({ name: "x" }));`},
-{g:"08 · Projects",t:"P8. Generic LRU cache",e:"An LRU (least recently used) cache evicts the oldest unused entry when it is full. A Map keeps insertion order, which makes a compact, fully generic implementation.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generic class, Map ordering, undefined handling",m:"Understanding data-structure behaviour plus generics = reusable utilities.",c:`class LRUCache<K, V> {
-  private map = new Map<K, V>();
-  constructor(private capacity: number) {}
+console.log("bad input valid?", User({ name: "x" }));     // an invalid object fails the check (prints false)`},
+{g:"08 · Projects",t:"P8. Generic LRU cache",e:"An LRU (least recently used) cache evicts the oldest unused entry when it is full. A Map keeps insertion order, which makes a compact, fully generic implementation.",tip:"🏷️ Level: Advanced · 🧩 Concepts: generic class, Map ordering, undefined handling",m:"Understanding data-structure behaviour plus generics = reusable utilities.",c:`class LRUCache<K, V> {                                   // a generic cache that drops the least recently used entry
+  private map = new Map<K, V>();                         // a Map remembers insertion order
+  constructor(private capacity: number) {}               // the maximum number of entries
 
-  get(key: K): V | undefined {
-    if (!this.map.has(key)) return undefined;
-    const value = this.map.get(key) as V;
+  get(key: K): V | undefined {                           // read a value and mark it as recently used
+    if (!this.map.has(key)) return undefined;            // missing key: nothing to return
+    const value = this.map.get(key) as V;                // read the value
     this.map.delete(key);        // refresh: move to the end
-    this.map.set(key, value);
-    return value;
+    this.map.set(key, value);                            // put it back at the end of the Map
+    return value;                                        // return the value
   }
-  set(key: K, value: V): void {
-    if (this.map.has(key)) this.map.delete(key);
-    else if (this.map.size >= this.capacity) {
-      const oldest = this.map.keys().next().value as K;
-      this.map.delete(oldest);
-      console.log("evicted:", oldest);
+  set(key: K, value: V): void {                          // store a value
+    if (this.map.has(key)) this.map.delete(key);         // key exists: remove it so it can move to the end
+    else if (this.map.size >= this.capacity) {           // cache is full and this is a new key
+      const oldest = this.map.keys().next().value as K;  // the first key in the Map is the oldest
+      this.map.delete(oldest);                           // remove the oldest entry
+      console.log("evicted:", oldest);                   // show what was evicted
     }
-    this.map.set(key, value);
+    this.map.set(key, value);                            // insert (or re-insert) as the most recent
   }
-  keys(): K[] { return [...this.map.keys()]; }
+  keys(): K[] { return [...this.map.keys()]; }           // keys from oldest to newest
 }
 
-const cache = new LRUCache<string, number>(2);
-cache.set("a", 1);
-cache.set("b", 2);
+const cache = new LRUCache<string, number>(2);           // a cache for 2 entries
+cache.set("a", 1);                                       // store a
+cache.set("b", 2);                                       // store b
 cache.get("a");          // "a" is now most recent
 cache.set("c", 3);       // evicts "b"
-console.log(cache.keys(), cache.get("b"));`},
+console.log(cache.keys(), cache.get("b"));               // print the keys; "b" was evicted, so get("b") is undefined`},
 
 /* 09 INTERVIEW */
-{g:"09 · Interview Q&A · Basics",t:"B1. interface vs type",e:"❓ Interview question: What is the difference between interface and type?\n\n✅ Answer: Both describe shapes. Interfaces can be extended with extends and merged by declaring them again (declaration merging); they are best for object shapes and public APIs. Type aliases can name any type — unions, tuples, primitives, mapped and conditional types — but cannot be re-opened. For plain objects they are almost interchangeable.",tip:"🎤 Follow-up: 'Which do you prefer?' Answer: interface for objects/classes, type for unions and computed types — and stay consistent.",m:"interface = extendable/mergeable object shape; type = any type alias.",c:`interface A { x: number }
+{g:"09 · Interview Q&A · Basics",t:"B1. interface vs type",e:"❓ Interview question: What is the difference between interface and type?\n\n✅ Answer: Both describe shapes. Interfaces can be extended with extends and merged by declaring them again (declaration merging); they are best for object shapes and public APIs. Type aliases can name any type — unions, tuples, primitives, mapped and conditional types — but cannot be re-opened. For plain objects they are almost interchangeable.",tip:"🎤 Follow-up: 'Which do you prefer?' Answer: interface for objects/classes, type for unions and computed types — and stay consistent.",m:"interface = extendable/mergeable object shape; type = any type alias.",c:`interface A { x: number }                     // first declaration of interface A
 interface A { y: number }          // merged with the first A
-const a: A = { x: 1, y: 2 };
+const a: A = { x: 1, y: 2 };                  // A now has both x and y
 
 type Id = string | number;         // only a type alias can name a union
 type Pair = [string, number];      // ...or a tuple
-console.log(a, "union and tuple need type");`},
-{g:"09 · Interview Q&A · Basics",t:"B2. any vs unknown",e:"❓ Interview question: What is the difference between any and unknown?\n\n✅ Answer: any disables type checking — you can do anything with it and errors slip through. unknown also accepts any value, but you must narrow it (typeof, instanceof, a type guard) before you use it, so it stays type-safe. Prefer unknown for data of uncertain type.",tip:"🎤 Mention that the compiler option noImplicitAny stops accidental any.",m:"unknown is the safe any: assign anything, use only after narrowing.",x:1,c:`let a: any = "hello";
+console.log(a, "union and tuple need type");  // print the object; only type can name a union or a tuple`},
+{g:"09 · Interview Q&A · Basics",t:"B2. any vs unknown",e:"❓ Interview question: What is the difference between any and unknown?\n\n✅ Answer: any disables type checking — you can do anything with it and errors slip through. unknown also accepts any value, but you must narrow it (typeof, instanceof, a type guard) before you use it, so it stays type-safe. Prefer unknown for data of uncertain type.",tip:"🎤 Mention that the compiler option noImplicitAny stops accidental any.",m:"unknown is the safe any: assign anything, use only after narrowing.",x:1,c:`let a: any = "hello";                                    // any switches type checking off
 try { console.log(a.nothing.here); }   // compiles fine...
-catch (e) { console.log("...but crashes at runtime"); }
+catch (e) { console.log("...but crashes at runtime"); }  // the runtime error is caught here
 
-let u: unknown = "hello";
+let u: unknown = "hello";                                // unknown: you must check the type before using it
 // console.log(u.length);           // error: 'u' is of type unknown
 if (typeof u === "string") console.log(u.length);   // OK after narrowing
 const n: number = u;                // error: unknown is not assignable to number`},
-{g:"09 · Interview Q&A · Basics",t:"B3. const, readonly and as const",e:"❓ Interview question: What is the difference between const, readonly and as const?\n\n✅ Answer: const stops a variable from being reassigned (the object it points to can still change). readonly is a compile-time modifier on a property or array that blocks mutation through that reference. as const makes a whole literal deeply readonly with the narrowest literal types.",tip:"🎤 Remember: none of these freeze the object at runtime — use Object.freeze for that.",m:"const = binding; readonly = property; as const = deep literal + readonly.",x:1,c:`const user = { name: "Maya" };
+{g:"09 · Interview Q&A · Basics",t:"B3. const, readonly and as const",e:"❓ Interview question: What is the difference between const, readonly and as const?\n\n✅ Answer: const stops a variable from being reassigned (the object it points to can still change). readonly is a compile-time modifier on a property or array that blocks mutation through that reference. as const makes a whole literal deeply readonly with the narrowest literal types.",tip:"🎤 Remember: none of these freeze the object at runtime — use Object.freeze for that.",m:"const = binding; readonly = property; as const = deep literal + readonly.",x:1,c:`const user = { name: "Maya" };       // const stops reassigning the variable, not changing the object
 user.name = "Arun";                 // allowed: const doesn't freeze the object
 
-interface P { readonly id: number }
-const p: P = { id: 1 };
+interface P { readonly id: number }  // readonly stops assignment to this property
+const p: P = { id: 1 };              // create an object of that type
 p.id = 2;                           // error: read-only property
 
 const dirs = ["up", "down"] as const;   // readonly ["up", "down"]
@@ -1208,164 +1213,164 @@ dirs.push("left");                  // error: readonly tuple`},
 {g:"09 · Interview Q&A · Basics",t:"B4. enum vs union of literals",e:"❓ Interview question: When would you use an enum vs a union of string literals?\n\n✅ Answer: A string-literal union (type Dir = 'up' | 'down') adds no runtime code, works well with JSON and is easy to use. An enum creates a real runtime object, supports reverse mapping (numeric enums) and a named namespace. Many teams prefer unions or as const objects; use enums when you need the runtime object or interop with existing code.",tip:"🎤 Mention const enum and why it can be problematic with isolatedModules.",m:"Literal unions are lighter; enums exist at runtime.",c:`enum Role { Admin = "ADMIN", User = "USER" }       // emits a runtime object
 type Level = "debug" | "info" | "error";            // erased at compile time
 
-const r: Role = Role.Admin;
-const l: Level = "info";
-console.log(r, l, Object.values(Role));`},
-{g:"09 · Interview Q&A · Basics",t:"B5. Optional chaining & nullish coalescing",e:"❓ Interview question: What do ?. and ?? do, and how is ?? different from ||?\n\n✅ Answer: ?. short-circuits to undefined if the value before it is null or undefined. ?? returns the right side only when the left is null or undefined. || returns the right side for any falsy value (0, '', false), which can be a bug.",tip:"🎤 Classic bug: count || 10 turns 0 into 10; count ?? 10 keeps 0.",m:"Use ?? for defaults; || treats 0 and '' as missing.",c:`const settings: { volume?: number; user?: { name?: string } } = { volume: 0 };
+const r: Role = Role.Admin;              // enum value (exists at runtime)
+const l: Level = "info";                 // string literal (checked only at compile time)
+console.log(r, l, Object.values(Role));  // print both values and the enum's runtime values`},
+{g:"09 · Interview Q&A · Basics",t:"B5. Optional chaining & nullish coalescing",e:"❓ Interview question: What do ?. and ?? do, and how is ?? different from ||?\n\n✅ Answer: ?. short-circuits to undefined if the value before it is null or undefined. ?? returns the right side only when the left is null or undefined. || returns the right side for any falsy value (0, '', false), which can be a bug.",tip:"🎤 Classic bug: count || 10 turns 0 into 10; count ?? 10 keeps 0.",m:"Use ?? for defaults; || treats 0 and '' as missing.",c:`const settings: { volume?: number; user?: { name?: string } } = { volume: 0 };  // volume is 0 here, which is a real value
 
 console.log(settings.volume || 50);      // 50  (0 is falsy: probably a bug)
 console.log(settings.volume ?? 50);      // 0   (only null/undefined fall back)
 console.log(settings.user?.name);        // undefined, no crash
-console.log(settings.user?.name ?? "anonymous");`},
-{g:"09 · Interview Q&A · Basics",t:"B6. Structural typing",e:"❓ Interview question: What is structural typing?\n\n✅ Answer: TypeScript compares types by their shape, not their names. If an object has all the required properties with compatible types it is assignable, even if it was never declared as that type. This is sometimes called 'duck typing' checked at compile time. (Fresh object literals also get excess property checks.)",tip:"🎤 Contrast with nominal typing in Java/C#, where the declared name must match.",m:"If it has the right shape, it fits.",x:1,c:`interface Point { x: number; y: number }
-function show(p: Point) { console.log(p.x + "," + p.y); }
+console.log(settings.user?.name ?? "anonymous");          // use ?. and then ?? to give a default name`},
+{g:"09 · Interview Q&A · Basics",t:"B6. Structural typing",e:"❓ Interview question: What is structural typing?\n\n✅ Answer: TypeScript compares types by their shape, not their names. If an object has all the required properties with compatible types it is assignable, even if it was never declared as that type. This is sometimes called 'duck typing' checked at compile time. (Fresh object literals also get excess property checks.)",tip:"🎤 Contrast with nominal typing in Java/C#, where the declared name must match.",m:"If it has the right shape, it fits.",x:1,c:`interface Point { x: number; y: number }                  // the shape a point must have
+function show(p: Point) { console.log(p.x + "," + p.y); }  // accepts anything that has numeric x and y
 
-const three = { x: 1, y: 2, z: 3 };
+const three = { x: 1, y: 2, z: 3 };                       // a variable with an extra property z
 show(three);                         // OK: extra property z is fine for a variable
 show({ x: 1, y: 2, z: 3 });          // error: excess property check on fresh literal
 
-class Coord { constructor(public x: number, public y: number) {} }
+class Coord { constructor(public x: number, public y: number) {} }  // a class with the same x and y members
 show(new Coord(5, 6));               // OK: same shape, different name`},
-{g:"09 · Interview Q&A · Intermediate",t:"I1. Generic constraints",e:"❓ Interview question: How do generic constraints work, and why use them?\n\n✅ Answer: T extends X limits what a type parameter can be, so inside the function you can safely use X's members. Without a constraint T is treated as unknown-like and you can do almost nothing with it.",tip:"🎤 Show keyof: K extends keyof T ties a key to its object.",m:"Constraints give generics both flexibility and the members you need.",x:1,c:`function logLength<T extends { length: number }>(x: T): T {
-  console.log("length:", x.length);
-  return x;
+{g:"09 · Interview Q&A · Intermediate",t:"I1. Generic constraints",e:"❓ Interview question: How do generic constraints work, and why use them?\n\n✅ Answer: T extends X limits what a type parameter can be, so inside the function you can safely use X's members. Without a constraint T is treated as unknown-like and you can do almost nothing with it.",tip:"🎤 Show keyof: K extends keyof T ties a key to its object.",m:"Constraints give generics both flexibility and the members you need.",x:1,c:`function logLength<T extends { length: number }>(x: T): T {  // T must have a numeric length property
+  console.log("length:", x.length);                       // length is safe to read because of the constraint
+  return x;                                               // return the same value with its original type
 }
-logLength("hello");
-logLength([1, 2, 3]);
+logLength("hello");                                       // strings have a length
+logLength([1, 2, 3]);                                     // arrays have a length
 logLength(42);                       // error: number has no length
 
-function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {
-  return items.map((i) => i[key]);
+function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {  // K must be a key of T, so the result type is exact
+  return items.map((i) => i[key]);                        // collect that property from every item
 }
-console.log(pluck([{ id: 1 }, { id: 2 }], "id"));`},
-{g:"09 · Interview Q&A · Intermediate",t:"I2. Discriminated unions & narrowing",e:"❓ Interview question: What is a discriminated union and why is it useful?\n\n✅ Answer: A union whose members share a literal-typed property (the discriminant, like kind or type). Checking that property narrows the object to one member, so each branch sees the correct fields. It models states and results safely and pairs with never for exhaustive checks.",tip:"🎤 Compare with enums + optional fields, which allow invalid combinations.",m:"One tag property = automatic narrowing.",c:`type Result<T> =
-  | { status: "ok"; data: T }
-  | { status: "error"; message: string }
-  | { status: "loading" };
+console.log(pluck([{ id: 1 }, { id: 2 }], "id"));         // prints [1, 2]`},
+{g:"09 · Interview Q&A · Intermediate",t:"I2. Discriminated unions & narrowing",e:"❓ Interview question: What is a discriminated union and why is it useful?\n\n✅ Answer: A union whose members share a literal-typed property (the discriminant, like kind or type). Checking that property narrows the object to one member, so each branch sees the correct fields. It models states and results safely and pairs with never for exhaustive checks.",tip:"🎤 Compare with enums + optional fields, which allow invalid combinations.",m:"One tag property = automatic narrowing.",c:`type Result<T> =                                          // a result is in exactly one of three states
+  | { status: "ok"; data: T }                             // success: carries the data
+  | { status: "error"; message: string }                  // failure: carries a message
+  | { status: "loading" };                                // still loading: carries nothing
 
-function render(r: Result<string[]>): string {
-  switch (r.status) {
-    case "ok": return r.data.length + " items";
-    case "error": return "Failed: " + r.message;
-    case "loading": return "Loading...";
+function render(r: Result<string[]>): string {            // turn any Result into text
+  switch (r.status) {                                     // switch on the discriminant property "status"
+    case "ok": return r.data.length + " items";           // here TypeScript knows r has data
+    case "error": return "Failed: " + r.message;          // here TypeScript knows r has message
+    case "loading": return "Loading...";                  // loading has neither data nor message
   }
 }
-console.log(render({ status: "ok", data: ["a", "b"] }));
-console.log(render({ status: "error", message: "timeout" }));
-console.log(render({ status: "loading" }));`},
-{g:"09 · Interview Q&A · Intermediate",t:"I3. Common utility types",e:"❓ Interview question: Name some built-in utility types and when you use them.\n\n✅ Answer: Partial<T> (all optional, e.g. update payloads), Required<T>, Readonly<T>, Pick<T,K> and Omit<T,K> (derive subsets), Record<K,V> (lookup tables), ReturnType<F> and Parameters<F> (derive from functions), NonNullable<T>, and Awaited<T>.",tip:"🎤 Offer to implement Partial yourself with a mapped type: { [K in keyof T]?: T[K] }.",m:"Utility types derive new types from existing ones.",c:`interface User { id: number; name: string; email: string; password: string }
+console.log(render({ status: "ok", data: ["a", "b"] }));  // prints 2 items
+console.log(render({ status: "error", message: "timeout" }));  // prints Failed: timeout
+console.log(render({ status: "loading" }));               // prints Loading...`},
+{g:"09 · Interview Q&A · Intermediate",t:"I3. Common utility types",e:"❓ Interview question: Name some built-in utility types and when you use them.\n\n✅ Answer: Partial<T> (all optional, e.g. update payloads), Required<T>, Readonly<T>, Pick<T,K> and Omit<T,K> (derive subsets), Record<K,V> (lookup tables), ReturnType<F> and Parameters<F> (derive from functions), NonNullable<T>, and Awaited<T>.",tip:"🎤 Offer to implement Partial yourself with a mapped type: { [K in keyof T]?: T[K] }.",m:"Utility types derive new types from existing ones.",c:`interface User { id: number; name: string; email: string; password: string }  // a user with four properties
 
-type Draft = Partial<User>;
-type Safe = Omit<User, "password">;
-type Id = Pick<User, "id">;
-type Lookup = Record<string, User>;
-type Maybe = NonNullable<string | null | undefined>;
+type Draft = Partial<User>;                               // every property becomes optional
+type Safe = Omit<User, "password">;                       // everything except password
+type Id = Pick<User, "id">;                               // only the id property
+type Lookup = Record<string, User>;                       // an object with string keys and User values
+type Maybe = NonNullable<string | null | undefined>;      // removes null and undefined from the union
 
-const d: Draft = { name: "Maya" };
-const s: Safe = { id: 1, name: "Maya", email: "m@e.com" };
-const i: Id = { id: 1 };
-const m: Maybe = "text";
-const lookup: Lookup = {};
-console.log(d, s, i, m, Object.keys(lookup).length);
+const d: Draft = { name: "Maya" };                        // a partial user is fine
+const s: Safe = { id: 1, name: "Maya", email: "m@e.com" };  // safe user: no password allowed or needed
+const i: Id = { id: 1 };                                  // just the id
+const m: Maybe = "text";                                  // a plain string
+const lookup: Lookup = {};                                // an empty lookup table
+console.log(d, s, i, m, Object.keys(lookup).length);      // print all of them and the number of lookup keys
 
 type MyPartial<T> = { [K in keyof T]?: T[K] };   // build your own
-const mp: MyPartial<User> = { id: 3 };
-console.log(mp);`},
-{g:"09 · Interview Q&A · Intermediate",t:"I4. Union vs intersection",e:"❓ Interview question: Explain union (|) vs intersection (&) types.\n\n✅ Answer: A union is 'one of' — the value is A or B, so only members common to both are usable until narrowed. An intersection is 'all of' — the value has everything from A and B. Intersecting incompatible primitives gives never.",tip:"🎤 Intuition: union widens the set of allowed values, intersection narrows it (but combines properties).",m:"| = either; & = both.",x:1,c:`type A = { a: number };
-type B = { b: string };
+const mp: MyPartial<User> = { id: 3 };                    // a custom Partial: a hand-made mapped type
+console.log(mp);                                          // print the partial user`},
+{g:"09 · Interview Q&A · Intermediate",t:"I4. Union vs intersection",e:"❓ Interview question: Explain union (|) vs intersection (&) types.\n\n✅ Answer: A union is 'one of' — the value is A or B, so only members common to both are usable until narrowed. An intersection is 'all of' — the value has everything from A and B. Intersecting incompatible primitives gives never.",tip:"🎤 Intuition: union widens the set of allowed values, intersection narrows it (but combines properties).",m:"| = either; & = both.",x:1,c:`type A = { a: number };     // type A has a number
+type B = { b: string };     // type B has a string
 
 const both: A & B = { a: 1, b: "x" };          // must have both
 const either: A | B = { a: 1 };                 // one of them is enough
-console.log(both, either);
+console.log(both, either);  // print both objects
 
 console.log(either.a);                          // error: 'a' is not on every member
 type Impossible = string & number;              // never
 const nope: Impossible = "x";                   // error`},
-{g:"09 · Interview Q&A · Intermediate",t:"I5. Type assertion vs type guard",e:"❓ Interview question: What is the difference between a type assertion (as) and a type guard?\n\n✅ Answer: as only tells the compiler to treat a value as a type — there is no runtime check, so a wrong assertion causes bugs. A type guard (typeof, instanceof, in, or a user predicate 'x is T') actually checks at runtime, and the compiler narrows based on the check. Prefer guards for untrusted data.",tip:"🎤 Also mention satisfies: it validates a type without changing the inferred type.",m:"as = trust me; guard = prove it.",c:`const data: unknown = JSON.parse('{"id": "oops"}');
+{g:"09 · Interview Q&A · Intermediate",t:"I5. Type assertion vs type guard",e:"❓ Interview question: What is the difference between a type assertion (as) and a type guard?\n\n✅ Answer: as only tells the compiler to treat a value as a type — there is no runtime check, so a wrong assertion causes bugs. A type guard (typeof, instanceof, in, or a user predicate 'x is T') actually checks at runtime, and the compiler narrows based on the check. Prefer guards for untrusted data.",tip:"🎤 Also mention satisfies: it validates a type without changing the inferred type.",m:"as = trust me; guard = prove it.",c:`const data: unknown = JSON.parse('{"id": "oops"}');       // JSON.parse returns data we know nothing about
 
-const unsafe = data as { id: number };
-console.log(typeof unsafe.id, "<- compiler believed number!");
+const unsafe = data as { id: number };                    // an assertion only tells the compiler to trust us
+console.log(typeof unsafe.id, "<- compiler believed number!");  // prints string: the compiler was wrong
 
-function isIdObject(v: unknown): v is { id: number } {
-  return typeof v === "object" && v !== null && typeof (v as { id?: unknown }).id === "number";
+function isIdObject(v: unknown): v is { id: number } {    // a type guard actually checks the value at runtime
+  return typeof v === "object" && v !== null && typeof (v as { id?: unknown }).id === "number";  // an object with a numeric id passes; anything else fails
 }
-console.log(isIdObject(data) ? "valid" : "rejected by the guard");`},
-{g:"09 · Interview Q&A · Intermediate",t:"I6. Function overloads vs union parameters",e:"❓ Interview question: When do you use overloads instead of a union parameter?\n\n✅ Answer: Use a union when the return type does not depend on the input. Use overloads when each input shape maps to a different return type, so callers get the precise type. Only the overload signatures are visible; the implementation signature is hidden.",tip:"🎤 Often a generic with a conditional type is an alternative to overloads.",m:"Overloads preserve input→output relationships.",c:`function parse(input: string): number;
-function parse(input: string[]): number[];
-function parse(input: string | string[]): number | number[] {
-  return Array.isArray(input) ? input.map(Number) : Number(input);
+console.log(isIdObject(data) ? "valid" : "rejected by the guard");  // prints "rejected by the guard" for the bad data`},
+{g:"09 · Interview Q&A · Intermediate",t:"I6. Function overloads vs union parameters",e:"❓ Interview question: When do you use overloads instead of a union parameter?\n\n✅ Answer: Use a union when the return type does not depend on the input. Use overloads when each input shape maps to a different return type, so callers get the precise type. Only the overload signatures are visible; the implementation signature is hidden.",tip:"🎤 Often a generic with a conditional type is an alternative to overloads.",m:"Overloads preserve input→output relationships.",c:`function parse(input: string): number;                    // overload 1: a string gives a number
+function parse(input: string[]): number[];                // overload 2: a string array gives a number array
+function parse(input: string | string[]): number | number[] {  // the implementation signature handles both cases
+  return Array.isArray(input) ? input.map(Number) : Number(input);  // convert one value or map over the array
 }
 
 const one = parse("42");            // number
 const many = parse(["1", "2"]);     // number[]
-console.log(one + 1, many.map((n) => n * 2));`},
-{g:"09 · Interview Q&A · Advanced",t:"A1. Conditional types & infer",e:"❓ Interview question: What are conditional types and what does infer do?\n\n✅ Answer: T extends U ? X : Y picks a type based on a relationship. They are distributive over unions. infer lets you capture a part of the matched type in the true branch — for example the element type of an array or the resolved value of a Promise. ReturnType and Awaited are built this way.",tip:"🎤 Mention distribution: ToArray<string | number> becomes string[] | number[].",m:"Conditional types are if/else for types; infer extracts pieces.",c:`type ElementType<T> = T extends (infer U)[] ? U : T;
-type Resolved<T> = T extends Promise<infer R> ? R : T;
-type MyReturn<F> = F extends (...args: any[]) => infer R ? R : never;
+console.log(one + 1, many.map((n) => n * 2));             // prints 43 and [2, 4]`},
+{g:"09 · Interview Q&A · Advanced",t:"A1. Conditional types & infer",e:"❓ Interview question: What are conditional types and what does infer do?\n\n✅ Answer: T extends U ? X : Y picks a type based on a relationship. They are distributive over unions. infer lets you capture a part of the matched type in the true branch — for example the element type of an array or the resolved value of a Promise. ReturnType and Awaited are built this way.",tip:"🎤 Mention distribution: ToArray<string | number> becomes string[] | number[].",m:"Conditional types are if/else for types; infer extracts pieces.",c:`type ElementType<T> = T extends (infer U)[] ? U : T;      // if T is an array, give its element type
+type Resolved<T> = T extends Promise<infer R> ? R : T;    // if T is a Promise, give the value it resolves to
+type MyReturn<F> = F extends (...args: any[]) => infer R ? R : never;  // give the return type of a function type
 
-const e: ElementType<string[]> = "x";
-const r: Resolved<Promise<number>> = 1;
-const m: MyReturn<() => boolean> = true;
+const e: ElementType<string[]> = "x";                     // string[] gives string
+const r: Resolved<Promise<number>> = 1;                   // Promise<number> gives number
+const m: MyReturn<() => boolean> = true;                  // a function returning boolean gives boolean
 
 type ToArray<T> = T extends unknown ? T[] : never;     // distributive
-const arr: ToArray<string | number> = [1, 2];
-console.log(e, r, m, arr);`},
-{g:"09 · Interview Q&A · Advanced",t:"A2. Mapped types & key remapping",e:"❓ Interview question: How do mapped types work? Can you rename keys?\n\n✅ Answer: { [K in keyof T]: ... } loops over keys to build a new type; modifiers can be added or removed (?, readonly, -?, -readonly). With 'as' you can remap or filter keys, using template literal types to rename them.",tip:"🎤 Filtering: map a key to never in the 'as' clause to drop it.",m:"Mapped types transform every key; 'as' renames or removes them.",c:`type Getters<T> = { [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K] };
-type OnlyStrings<T> = { [K in keyof T as T[K] extends string ? K : never]: T[K] };
-type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+const arr: ToArray<string | number> = [1, 2];             // a union is spread: string[] | number[]
+console.log(e, r, m, arr);                                // print all four values`},
+{g:"09 · Interview Q&A · Advanced",t:"A2. Mapped types & key remapping",e:"❓ Interview question: How do mapped types work? Can you rename keys?\n\n✅ Answer: { [K in keyof T]: ... } loops over keys to build a new type; modifiers can be added or removed (?, readonly, -?, -readonly). With 'as' you can remap or filter keys, using template literal types to rename them.",tip:"🎤 Filtering: map a key to never in the 'as' clause to drop it.",m:"Mapped types transform every key; 'as' renames or removes them.",c:`type Getters<T> = { [K in keyof T as \`get\${Capitalize<string & K>}\`]: () => T[K] };  // rename each key to getX and make each value a getter function
+type OnlyStrings<T> = { [K in keyof T as T[K] extends string ? K : never]: T[K] };  // keep only the keys whose value is a string
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };     // remove readonly from every property
 
-interface User { readonly id: number; name: string; email: string }
+interface User { readonly id: number; name: string; email: string }  // a user with a readonly id
 
-const g: Getters<User> = { getId: () => 1, getName: () => "Maya", getEmail: () => "m@e.com" };
-const s: OnlyStrings<User> = { name: "Maya", email: "m@e.com" };
-const m: Mutable<User> = { id: 1, name: "x", email: "y" };
-m.id = 2;
-console.log(g.getName(), s, m.id);`},
-{g:"09 · Interview Q&A · Advanced",t:"A3. Branded (nominal) types",e:"❓ Interview question: TypeScript is structural — how can you make two string types incompatible, like UserId and OrderId?\n\n✅ Answer: Use a brand: intersect the base type with a unique phantom property, e.g. string & { __brand: 'UserId' }. The brand exists only at compile time, so you create values through a small constructor function. It prevents mixing up IDs.",tip:"🎤 Zero runtime cost: the brand is erased.",m:"Brands give structural TypeScript nominal behaviour.",x:1,c:`type Brand<T, B extends string> = T & { readonly __brand: B };
-type UserId = Brand<string, "UserId">;
-type OrderId = Brand<string, "OrderId">;
+const g: Getters<User> = { getId: () => 1, getName: () => "Maya", getEmail: () => "m@e.com" };  // an object with getId, getName and getEmail functions
+const s: OnlyStrings<User> = { name: "Maya", email: "m@e.com" };  // only name and email remain (both are strings)
+const m: Mutable<User> = { id: 1, name: "x", email: "y" };  // a copy of the type where id is writable
+m.id = 2;                                                 // allowed because Mutable removed readonly
+console.log(g.getName(), s, m.id);                        // print a getter result, the object and the new id`},
+{g:"09 · Interview Q&A · Advanced",t:"A3. Branded (nominal) types",e:"❓ Interview question: TypeScript is structural — how can you make two string types incompatible, like UserId and OrderId?\n\n✅ Answer: Use a brand: intersect the base type with a unique phantom property, e.g. string & { __brand: 'UserId' }. The brand exists only at compile time, so you create values through a small constructor function. It prevents mixing up IDs.",tip:"🎤 Zero runtime cost: the brand is erased.",m:"Brands give structural TypeScript nominal behaviour.",x:1,c:`type Brand<T, B extends string> = T & { readonly __brand: B };  // a brand: a string that also carries a hidden label
+type UserId = Brand<string, "UserId">;                    // a string that counts as a user id
+type OrderId = Brand<string, "OrderId">;                  // a string that counts as an order id
 
-const userId = (s: string) => s as UserId;
-const orderId = (s: string) => s as OrderId;
+const userId = (s: string) => s as UserId;                // helper that labels a string as a UserId
+const orderId = (s: string) => s as OrderId;              // helper that labels a string as an OrderId
 
-function loadUser(id: UserId) { console.log("loading user", id); }
+function loadUser(id: UserId) { console.log("loading user", id); }  // only accepts a UserId
 
-loadUser(userId("u-1"));
+loadUser(userId("u-1"));                                  // OK: the value was branded as a UserId
 loadUser(orderId("o-9"));        // error: OrderId is not assignable to UserId
 loadUser("u-2");                 // error: plain string is not a UserId`},
-{g:"09 · Interview Q&A · Advanced",t:"A4. Declaration merging",e:"❓ Interview question: What is declaration merging?\n\n✅ Answer: When you declare an interface (or namespace, or enum) several times with the same name, TypeScript merges them into one. It is how you augment existing types — for example adding fields to a library's interface or to Express's Request — through module augmentation.",tip:"🎤 type aliases cannot merge: a duplicate name is an error.",m:"Same-named interfaces combine; useful for extending third-party types.",c:`interface Config { host: string }
+{g:"09 · Interview Q&A · Advanced",t:"A4. Declaration merging",e:"❓ Interview question: What is declaration merging?\n\n✅ Answer: When you declare an interface (or namespace, or enum) several times with the same name, TypeScript merges them into one. It is how you augment existing types — for example adding fields to a library's interface or to Express's Request — through module augmentation.",tip:"🎤 type aliases cannot merge: a duplicate name is an error.",m:"Same-named interfaces combine; useful for extending third-party types.",c:`interface Config { host: string }                       // first declaration of Config
 interface Config { port: number }          // merged
 interface Config { debug?: boolean }       // merged again
 
-const cfg: Config = { host: "localhost", port: 8080 };
-console.log(cfg);
+const cfg: Config = { host: "localhost", port: 8080 };  // the merged Config has host, port and an optional debug
+console.log(cfg);                                       // print the object
 
 // In real projects you augment a library type like this:
 //   declare module "express" { interface Request { userId?: string } }`},
-{g:"09 · Interview Q&A · Advanced",t:"A5. Recursive & deep types",e:"❓ Interview question: How would you write DeepReadonly<T> or DeepPartial<T>?\n\n✅ Answer: Use a mapped type that applies itself recursively to object properties, stopping at primitives and functions. TypeScript supports recursive type aliases, so the type refers to itself in the mapped property.",tip:"🎤 Mention the compiler's recursion depth limits for extremely deep types.",m:"Recursive mapped types transform nested structures.",x:1,c:`type DeepReadonly<T> = T extends (infer U)[]
-  ? ReadonlyArray<DeepReadonly<U>>
-  : T extends object
-    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
-    : T;
+{g:"09 · Interview Q&A · Advanced",t:"A5. Recursive & deep types",e:"❓ Interview question: How would you write DeepReadonly<T> or DeepPartial<T>?\n\n✅ Answer: Use a mapped type that applies itself recursively to object properties, stopping at primitives and functions. TypeScript supports recursive type aliases, so the type refers to itself in the mapped property.",tip:"🎤 Mention the compiler's recursion depth limits for extremely deep types.",m:"Recursive mapped types transform nested structures.",x:1,c:`type DeepReadonly<T> = T extends (infer U)[]              // if T is an array, make a readonly array of deep-readonly items
+  ? ReadonlyArray<DeepReadonly<U>>                        // the array case
+  : T extends object                                      // otherwise, if T is an object...
+    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }     // ...make every property readonly, recursively
+    : T;                                                  // primitives are left as they are
 
-interface Settings { ui: { theme: string; sizes: number[] }; version: number }
-const s: DeepReadonly<Settings> = { ui: { theme: "dark", sizes: [1, 2] }, version: 1 };
+interface Settings { ui: { theme: string; sizes: number[] }; version: number }  // settings with a nested object and an array
+const s: DeepReadonly<Settings> = { ui: { theme: "dark", sizes: [1, 2] }, version: 1 };  // a deeply read-only copy of the type
 
-console.log(s.ui.theme);
+console.log(s.ui.theme);                                  // reading is allowed: prints dark
 s.ui.theme = "light";            // error: read-only
 s.ui.sizes.push(3);              // error: readonly array`},
-{g:"09 · Interview Q&A · Advanced",t:"A6. Variance & strictFunctionTypes",e:"❓ Interview question: What are covariance and contravariance in TypeScript?\n\n✅ Answer: Covariance: a more specific type can be used where a general one is expected (a Dog[] where Animal[] is expected for reading). Contravariance: function parameters work in reverse — a function that accepts Animal can be used where a function accepting Dog is expected, but not the other way round. With strictFunctionTypes the compiler enforces this for function-type parameters.",tip:"🎤 Method-style declarations stay bivariant for compatibility; property-style function types are checked strictly.",m:"Return types are covariant; parameter types are contravariant.",x:1,c:`class Animal { name = "animal" }
-class Dog extends Animal { bark() { return "woof"; } }
+{g:"09 · Interview Q&A · Advanced",t:"A6. Variance & strictFunctionTypes",e:"❓ Interview question: What are covariance and contravariance in TypeScript?\n\n✅ Answer: Covariance: a more specific type can be used where a general one is expected (a Dog[] where Animal[] is expected for reading). Contravariance: function parameters work in reverse — a function that accepts Animal can be used where a function accepting Dog is expected, but not the other way round. With strictFunctionTypes the compiler enforces this for function-type parameters.",tip:"🎤 Method-style declarations stay bivariant for compatibility; property-style function types are checked strictly.",m:"Return types are covariant; parameter types are contravariant.",x:1,c:`class Animal { name = "animal" }                          // a base class with a name
+class Dog extends Animal { bark() { return "woof"; } }    // a subclass with an extra method
 
-type Handler<T> = (value: T) => void;
+type Handler<T> = (value: T) => void;                     // a function type that accepts a value of type T
 
-const handleAnimal: Handler<Animal> = (a) => console.log(a.name);
-const handleDog: Handler<Dog> = (d) => console.log(d.bark());
+const handleAnimal: Handler<Animal> = (a) => console.log(a.name);  // a handler that only uses Animal features
+const handleDog: Handler<Dog> = (d) => console.log(d.bark());  // a handler that needs a Dog (it calls bark)
 
 const ok: Handler<Dog> = handleAnimal;        // OK: accepts more than needed
 const bad: Handler<Animal> = handleDog;       // error: needs a Dog, may get any Animal
 
-ok(new Dog());`}
+ok(new Dog());                                            // handleAnimal safely receives a Dog`}
 
 ];
 let current=0, tsReady=false, loading=null;
@@ -1394,13 +1399,28 @@ function openPanel(name){
 function titleFor(t,sub,label){$("gtag").textContent=label;$("title").textContent=t;$("subtitle").textContent=sub;$("progressText").textContent=label;$("progress").style.width="0%";renderNav($("search").value);window.scrollTo({top:0});}
 const GH_BASE="https://github.com/srinipusuluri/typescript_live_tutor/blob/main/";
 const GH_PATHS=["01_basics/01_01_hello_typescript.ts","01_basics/01_02_let_const_and_var.ts","01_basics/01_03_primitive_types.ts","01_basics/01_04_type_annotations_and_inference.ts","01_basics/01_05_type_errors_safety_before_running.ts","01_basics/01_06_arrays.ts","01_basics/01_07_tuples.ts","01_basics/01_08_enums.ts","01_basics/01_09_any_unknown_void_and_never.ts","01_basics/01_10_type_assertions.ts","01_basics/01_11_null_undefined_and_strict_mode.ts","02_functions/02_01_typed_functions.ts","02_functions/02_02_optional_and_default_parameters.ts","02_functions/02_03_rest_parameters_and_spread.ts","02_functions/02_04_function_types_and_callbacks.ts","02_functions/02_05_function_overloads.ts","02_functions/02_06_closures_and_typed_factories.ts","03_object_types/03_01_interfaces.ts","03_object_types/03_02_type_aliases.ts","03_object_types/03_03_optional_and_readonly_properties.ts","03_object_types/03_04_index_signatures.ts","03_object_types/03_05_extending_and_intersection_types.ts","03_object_types/03_06_union_types.ts","03_object_types/03_07_literal_types.ts","03_object_types/03_08_discriminated_unions.ts","03_object_types/03_09_type_narrowing.ts","03_object_types/03_10_custom_type_guards.ts","03_object_types/03_11_exhaustive_checks_with_never.ts","04_classes/04_01_classes.ts","04_classes/04_02_public_private_and_protected.ts","04_classes/04_03_parameter_properties.ts","04_classes/04_04_getters_setters_and_static_members.ts","04_classes/04_05_inheritance.ts","04_classes/04_06_abstract_classes.ts","04_classes/04_07_implementing_interfaces.ts","05_generics/05_01_generic_functions.ts","05_generics/05_02_generic_interfaces_and_types.ts","05_generics/05_03_generic_constraints.ts","05_generics/05_04_keyof_and_safe_property_access.ts","05_generics/05_05_generic_classes.ts","05_generics/05_06_default_type_parameters.ts","06_utility_and_advanced_types/06_01_partial_required_and_readonly.ts","06_utility_and_advanced_types/06_02_pick_and_omit.ts","06_utility_and_advanced_types/06_03_record.ts","06_utility_and_advanced_types/06_04_returntype_parameters_and_awaited.ts","06_utility_and_advanced_types/06_05_mapped_types.ts","06_utility_and_advanced_types/06_06_conditional_types_and_infer.ts","06_utility_and_advanced_types/06_07_template_literal_types.ts","06_utility_and_advanced_types/06_08_as_const_and_satisfies.ts","06_utility_and_advanced_types/06_09_typeof_and_indexed_access_types.ts","07_async_and_practical/07_01_promises.ts","07_async_and_practical/07_02_async_await.ts","07_async_and_practical/07_03_error_handling.ts","07_async_and_practical/07_04_map_and_set.ts","07_async_and_practical/07_05_typed_array_methods.ts","07_async_and_practical/07_06_destructuring_spread_and_optional_chaining.ts","07_async_and_practical/07_07_runtime_validation_with_type_guards.ts","07_async_and_practical/07_08_mini_project_typed_event_emitter.ts","07_async_and_practical/07_09_mini_project_typed_todo_store.ts","07_async_and_practical/07_10_tsconfig_json_essentials.ts","08_projects/08_P1_todo_list_manager.ts","08_projects/08_P2_bank_account_with_custom_errors.ts","08_projects/08_P3_generic_inventory.ts","08_projects/08_P4_text_analyzer.ts","08_projects/08_P5_order_state_machine.ts","08_projects/08_P6_async_task_runner_with_concurrency_limit.ts","08_projects/08_P7_mini_validation_library.ts","08_projects/08_P8_generic_lru_cache.ts","09A_interview_basics/09A_B1_interface_vs_type.ts","09A_interview_basics/09A_B2_any_vs_unknown.ts","09A_interview_basics/09A_B3_const_readonly_and_as_const.ts","09A_interview_basics/09A_B4_enum_vs_union_of_literals.ts","09A_interview_basics/09A_B5_optional_chaining_and_nullish_coalescing.ts","09A_interview_basics/09A_B6_structural_typing.ts","09B_interview_intermediate/09B_I1_generic_constraints.ts","09B_interview_intermediate/09B_I2_discriminated_unions_and_narrowing.ts","09B_interview_intermediate/09B_I3_common_utility_types.ts","09B_interview_intermediate/09B_I4_union_vs_intersection.ts","09B_interview_intermediate/09B_I5_type_assertion_vs_type_guard.ts","09B_interview_intermediate/09B_I6_function_overloads_vs_union_parameters.ts","09C_interview_advanced/09C_A1_conditional_types_and_infer.ts","09C_interview_advanced/09C_A2_mapped_types_and_key_remapping.ts","09C_interview_advanced/09C_A3_branded_nominal_types.ts","09C_interview_advanced/09C_A4_declaration_merging.ts","09C_interview_advanced/09C_A5_recursive_and_deep_types.ts","09C_interview_advanced/09C_A6_variance_and_strictfunctiontypes.ts"];
+const escHtml=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function highlightTS(src){
+ let out="",i=0,n=src.length,q=null;
+ const span=t=>'<span class="comment">'+escHtml(t)+"</span>";
+ while(i<n){
+  const ch=src[i],two=src.substr(i,2);
+  if(q){out+=escHtml(ch);if(ch==="\\"&&i+1<n){out+=escHtml(src[i+1]);i+=2;continue;}if(ch===q)q=null;i++;continue;}
+  if(ch==='"'||ch==="'"||ch==="`"){q=ch;out+=escHtml(ch);i++;continue;}
+  if(two==="//"){let e=src.indexOf("\n",i);if(e<0)e=n;out+=span(src.slice(i,e));i=e;continue;}
+  if(two==="/*"){let e=src.indexOf("*/",i+2);e=e<0?n:e+2;out+=span(src.slice(i,e));i=e;continue;}
+  out+=escHtml(ch);i++;
+ }
+ return out;
+}
+function paintCode(){const t=$("code"),h=$("hl");h.innerHTML=highlightTS(t.value)+"\n";h.scrollTop=t.scrollTop;h.scrollLeft=t.scrollLeft;}
 function show(i){
  openPanel("lessonContent");
  current=Math.max(0,Math.min(lessons.length-1,i));const l=lessons[current];
  $("gtag").textContent=l.g;$("title").textContent=l.t;
  $("subtitle").textContent=`Lesson ${current+1} of ${lessons.length}. Read, edit the code, run it, then continue.`;
  $("explanation").textContent=l.e;$("tip").textContent="💡 Tip: "+l.tip;
- $("code").value=l.c;$("output").textContent="Press “Compile & run”.";$("remember").textContent=l.m;
+ $("code").value=l.c;paintCode();$("output").textContent="Press “Compile & run”.";$("remember").textContent=l.m;
  $("ghBtn").style.display=$("ghHow").style.display=GH_PATHS[current]?"":"none";
  $("diag").className="diag";$("diag").textContent="";$("js").textContent="Run the code to see what TypeScript emits.";
  $("progress").style.width=((current+1)/lessons.length*100)+"%";$("progressText").textContent=`Lesson ${current+1} of ${lessons.length}`;
@@ -1576,10 +1596,13 @@ $("run").onclick=async()=>{
 };
 $("ghBtn").onclick=()=>{const p=GH_PATHS[current];if(p)window.open(GH_BASE+p,"_blank","noopener");};
 $("ghHow").onclick=()=>{const p=GH_PATHS[current];if(p)window.open(GH_BASE+p.split("/")[0]+"/README.md","_blank","noopener");};
-$("reset").onclick=()=>{$("code").value=lessons[current].c;$("output").textContent="Press “Compile & run”.";$("diag").className="diag";};
+$("reset").onclick=()=>{$("code").value=lessons[current].c;paintCode();$("output").textContent="Press “Compile & run”.";$("diag").className="diag";};
 $("prev").onclick=()=>show(current-1);$("next").onclick=()=>{if(current===lessons.length-1)showQuiz();else show(current+1);};
 $("search").addEventListener("input",e=>renderNav(e.target.value));
-$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target;t.setRangeText("  ",t.selectionStart,t.selectionEnd,"end");}
+$("code").addEventListener("input",paintCode);
+$("code").addEventListener("scroll",()=>{$("hl").scrollTop=$("code").scrollTop;$("hl").scrollLeft=$("code").scrollLeft;});
+new ResizeObserver(()=>paintCode()).observe($("code"));
+$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target;t.setRangeText("  ",t.selectionStart,t.selectionEnd,"end");paintCode();}
  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){$("run").click();}});
 $("lessonCount").textContent=lessons.length+" guided lessons";
 $("aboutTab").onclick=showAbout;$("pathTab").onclick=showPath;$("envTab").onclick=showEnv;$("quizTab").onclick=showQuiz;

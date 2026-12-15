@@ -16,11 +16,11 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-const user = { name: "Maya" };
+const user = { name: "Maya" };       // const stops reassigning the variable, not changing the object
 user.name = "Arun";                 // allowed: const doesn't freeze the object
 
-interface P { readonly id: number }
-const p: P = { id: 1 };
+interface P { readonly id: number }  // readonly stops assignment to this property
+const p: P = { id: 1 };              // create an object of that type
 p.id = 2;                           // error: read-only property
 
 const dirs = ["up", "down"] as const;   // readonly ["up", "down"]

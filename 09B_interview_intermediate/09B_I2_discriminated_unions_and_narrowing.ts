@@ -16,20 +16,20 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type Result<T> =
-  | { status: "ok"; data: T }
-  | { status: "error"; message: string }
-  | { status: "loading" };
+type Result<T> =                                          // a result is in exactly one of three states
+  | { status: "ok"; data: T }                             // success: carries the data
+  | { status: "error"; message: string }                  // failure: carries a message
+  | { status: "loading" };                                // still loading: carries nothing
 
-function render(r: Result<string[]>): string {
-  switch (r.status) {
-    case "ok": return r.data.length + " items";
-    case "error": return "Failed: " + r.message;
-    case "loading": return "Loading...";
+function render(r: Result<string[]>): string {            // turn any Result into text
+  switch (r.status) {                                     // switch on the discriminant property "status"
+    case "ok": return r.data.length + " items";           // here TypeScript knows r has data
+    case "error": return "Failed: " + r.message;          // here TypeScript knows r has message
+    case "loading": return "Loading...";                  // loading has neither data nor message
   }
 }
-console.log(render({ status: "ok", data: ["a", "b"] }));
-console.log(render({ status: "error", message: "timeout" }));
-console.log(render({ status: "loading" }));
+console.log(render({ status: "ok", data: ["a", "b"] }));  // prints 2 items
+console.log(render({ status: "error", message: "timeout" }));  // prints Failed: timeout
+console.log(render({ status: "loading" }));               // prints Loading...
 
 export {};  // makes this file a module so names do not clash with other lessons

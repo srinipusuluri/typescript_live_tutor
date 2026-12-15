@@ -13,16 +13,16 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type Getters<T> = { [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K] };
-type OnlyStrings<T> = { [K in keyof T as T[K] extends string ? K : never]: T[K] };
-type Mutable<T> = { -readonly [K in keyof T]: T[K] };
+type Getters<T> = { [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K] };  // rename each key to getX and make each value a getter function
+type OnlyStrings<T> = { [K in keyof T as T[K] extends string ? K : never]: T[K] };  // keep only the keys whose value is a string
+type Mutable<T> = { -readonly [K in keyof T]: T[K] };     // remove readonly from every property
 
-interface User { readonly id: number; name: string; email: string }
+interface User { readonly id: number; name: string; email: string }  // a user with a readonly id
 
-const g: Getters<User> = { getId: () => 1, getName: () => "Maya", getEmail: () => "m@e.com" };
-const s: OnlyStrings<User> = { name: "Maya", email: "m@e.com" };
-const m: Mutable<User> = { id: 1, name: "x", email: "y" };
-m.id = 2;
-console.log(g.getName(), s, m.id);
+const g: Getters<User> = { getId: () => 1, getName: () => "Maya", getEmail: () => "m@e.com" };  // an object with getId, getName and getEmail functions
+const s: OnlyStrings<User> = { name: "Maya", email: "m@e.com" };  // only name and email remain (both are strings)
+const m: Mutable<User> = { id: 1, name: "x", email: "y" };  // a copy of the type where id is writable
+m.id = 2;                                                 // allowed because Mutable removed readonly
+console.log(g.getName(), s, m.id);                        // print a getter result, the object and the new id
 
 export {};  // makes this file a module so names do not clash with other lessons

@@ -16,16 +16,16 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-type DeepReadonly<T> = T extends (infer U)[]
-  ? ReadonlyArray<DeepReadonly<U>>
-  : T extends object
-    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
-    : T;
+type DeepReadonly<T> = T extends (infer U)[]              // if T is an array, make a readonly array of deep-readonly items
+  ? ReadonlyArray<DeepReadonly<U>>                        // the array case
+  : T extends object                                      // otherwise, if T is an object...
+    ? { readonly [K in keyof T]: DeepReadonly<T[K]> }     // ...make every property readonly, recursively
+    : T;                                                  // primitives are left as they are
 
-interface Settings { ui: { theme: string; sizes: number[] }; version: number }
-const s: DeepReadonly<Settings> = { ui: { theme: "dark", sizes: [1, 2] }, version: 1 };
+interface Settings { ui: { theme: string; sizes: number[] }; version: number }  // settings with a nested object and an array
+const s: DeepReadonly<Settings> = { ui: { theme: "dark", sizes: [1, 2] }, version: 1 };  // a deeply read-only copy of the type
 
-console.log(s.ui.theme);
+console.log(s.ui.theme);                                  // reading is allowed: prints dark
 s.ui.theme = "light";            // error: read-only
 s.ui.sizes.push(3);              // error: readonly array
 

@@ -14,14 +14,14 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-function parse(input: string): number;
-function parse(input: string[]): number[];
-function parse(input: string | string[]): number | number[] {
-  return Array.isArray(input) ? input.map(Number) : Number(input);
+function parse(input: string): number;                    // overload 1: a string gives a number
+function parse(input: string[]): number[];                // overload 2: a string array gives a number array
+function parse(input: string | string[]): number | number[] {  // the implementation signature handles both cases
+  return Array.isArray(input) ? input.map(Number) : Number(input);  // convert one value or map over the array
 }
 
 const one = parse("42");            // number
 const many = parse(["1", "2"]);     // number[]
-console.log(one + 1, many.map((n) => n * 2));
+console.log(one + 1, many.map((n) => n * 2));             // prints 43 and [2, 4]
 
 export {};  // makes this file a module so names do not clash with other lessons

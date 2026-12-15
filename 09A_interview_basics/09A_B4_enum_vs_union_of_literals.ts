@@ -18,8 +18,8 @@
 enum Role { Admin = "ADMIN", User = "USER" }       // emits a runtime object
 type Level = "debug" | "info" | "error";            // erased at compile time
 
-const r: Role = Role.Admin;
-const l: Level = "info";
-console.log(r, l, Object.values(Role));
+const r: Role = Role.Admin;              // enum value (exists at runtime)
+const l: Level = "info";                 // string literal (checked only at compile time)
+console.log(r, l, Object.values(Role));  // print both values and the enum's runtime values
 
 export {};  // makes this file a module so names do not clash with other lessons

@@ -12,7 +12,7 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-class Temperature {
+class Temperature {  // a class with a static member, a getter and a setter
   static instances = 0;                // shared by the whole class
   private _celsius = 0;                // backing field for celsius
 

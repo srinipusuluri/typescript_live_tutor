@@ -18,11 +18,11 @@
  * Type-check: npx tsc --noEmit   (from the repo root)
  */
 
-let a: any = "hello";
+let a: any = "hello";                                    // any switches type checking off
 try { console.log(a.nothing.here); }   // compiles fine...
-catch (e) { console.log("...but crashes at runtime"); }
+catch (e) { console.log("...but crashes at runtime"); }  // the runtime error is caught here
 
-let u: unknown = "hello";
+let u: unknown = "hello";                                // unknown: you must check the type before using it
 // console.log(u.length);           // error: 'u' is of type unknown
 if (typeof u === "string") console.log(u.length);   // OK after narrowing
 const n: number = u;                // error: unknown is not assignable to number
