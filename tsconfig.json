@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ES2022"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "01_basics/01_05_type_errors_safety_before_running.ts",
+    "03_object_types/03_03_optional_and_readonly_properties.ts",
+    "03_object_types/03_07_literal_types.ts",
+    "04_classes/04_02_public_private_and_protected.ts",
+    "05_generics/05_03_generic_constraints.ts",
+    "05_generics/05_04_keyof_and_safe_property_access.ts",
+    "06_utility_and_advanced_types/06_07_template_literal_types.ts",
+    "09A_interview_basics/09A_B2_any_vs_unknown.ts",
+    "09A_interview_basics/09A_B3_const_readonly_and_as_const.ts",
+    "09A_interview_basics/09A_B6_structural_typing.ts",
+    "09B_interview_intermediate/09B_I1_generic_constraints.ts",
+    "09B_interview_intermediate/09B_I4_union_vs_intersection.ts",
+    "09C_interview_advanced/09C_A3_branded_nominal_types.ts",
+    "09C_interview_advanced/09C_A5_recursive_and_deep_types.ts",
+    "09C_interview_advanced/09C_A6_variance_and_strictfunctiontypes.ts"
+  ]
+}

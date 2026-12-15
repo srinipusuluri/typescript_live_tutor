@@ -1,0 +1,32 @@
+/**
+ * TypeScript Zero-to-Practice | 07 Async & practical | Lesson 02: async / await
+ *
+ * async functions always return a Promise; await pauses until a promise
+ * settles. The code reads top to bottom like synchronous code while remaining
+ * non-blocking.
+ *
+ * Sample output (Node):
+ *     sequential: { id: 1, name: 'User1' }
+ *     parallel: User2 User3 User4
+ *
+ * Run:        npx tsx 07_02_async_await.ts
+ * Type-check: npx tsc --noEmit   (from the repo root)
+ */
+
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+async function getUser(id: number): Promise<{ id: number; name: string }> {
+  await sleep(30);
+  return { id, name: "User" + id };
+}
+
+async function main() {
+  const one = await getUser(1);
+  console.log("sequential:", one);
+
+  const [a, b, c] = await Promise.all([getUser(2), getUser(3), getUser(4)]);
+  console.log("parallel:", a.name, b.name, c.name);
+}
+await main();   // top-level await is supported here
+
+export {};  // makes this file a module so names do not clash with other lessons
